@@ -1,0 +1,798 @@
+id,coverage,prefix,west,south,east,north,url,compressed,n_ways,size_bytes
+tile_x005_y029,Great Britain,gb,-7.75,56.75,-7.5,57,terrain_tiles/gb/tile_x005_y029.json.gz,TRUE,272,13843
+tile_x005_y030,Great Britain,gb,-7.75,57,-7.5,57.25,terrain_tiles/gb/tile_x005_y030.json.gz,TRUE,17,2111
+tile_x005_y032,Great Britain,gb,-7.75,57.5,-7.5,57.75,terrain_tiles/gb/tile_x005_y032.json.gz,TRUE,88,6273
+tile_x005_y035,Great Britain,gb,-7.75,58.25,-7.5,58.5,terrain_tiles/gb/tile_x005_y035.json.gz,TRUE,6,398
+tile_x006_y029,Great Britain,gb,-7.5,56.75,-7.25,57,terrain_tiles/gb/tile_x006_y029.json.gz,TRUE,399,17291
+tile_x006_y030,Great Britain,gb,-7.5,57,-7.25,57.25,terrain_tiles/gb/tile_x006_y030.json.gz,TRUE,1568,71240
+tile_x006_y031,Great Britain,gb,-7.5,57.25,-7.25,57.5,terrain_tiles/gb/tile_x006_y031.json.gz,TRUE,2042,90019
+tile_x006_y032,Great Britain,gb,-7.5,57.5,-7.25,57.75,terrain_tiles/gb/tile_x006_y032.json.gz,TRUE,1307,59334
+tile_x007_y030,Great Britain,gb,-7.25,57,-7,57.25,terrain_tiles/gb/tile_x007_y030.json.gz,TRUE,1,331
+tile_x007_y031,Great Britain,gb,-7.25,57.25,-7,57.5,terrain_tiles/gb/tile_x007_y031.json.gz,TRUE,164,10644
+tile_x007_y032,Great Britain,gb,-7.25,57.5,-7,57.75,terrain_tiles/gb/tile_x007_y032.json.gz,TRUE,875,42791
+tile_x007_y033,Great Britain,gb,-7.25,57.75,-7,58,terrain_tiles/gb/tile_x007_y033.json.gz,TRUE,529,23459
+tile_x007_y034,Great Britain,gb,-7.25,58,-7,58.25,terrain_tiles/gb/tile_x007_y034.json.gz,TRUE,349,21784
+tile_x008_y027,Great Britain,gb,-7,56.25,-6.75,56.5,terrain_tiles/gb/tile_x008_y027.json.gz,TRUE,312,17825
+tile_x008_y028,Great Britain,gb,-7,56.5,-6.75,56.75,terrain_tiles/gb/tile_x008_y028.json.gz,TRUE,362,20180
+tile_x008_y031,Great Britain,gb,-7,57.25,-6.75,57.5,terrain_tiles/gb/tile_x008_y031.json.gz,TRUE,71,3635
+tile_x008_y032,Great Britain,gb,-7,57.5,-6.75,57.75,terrain_tiles/gb/tile_x008_y032.json.gz,TRUE,83,4422
+tile_x008_y033,Great Britain,gb,-7,57.75,-6.75,58,terrain_tiles/gb/tile_x008_y033.json.gz,TRUE,1768,87708
+tile_x008_y034,Great Britain,gb,-7,58,-6.75,58.25,terrain_tiles/gb/tile_x008_y034.json.gz,TRUE,869,55742
+tile_x008_y035,Great Britain,gb,-7,58.25,-6.75,58.5,terrain_tiles/gb/tile_x008_y035.json.gz,TRUE,405,17869
+tile_x009_y024,Great Britain,gb,-6.75,55.5,-6.5,55.75,terrain_tiles/gb/tile_x009_y024.json.gz,TRUE,124,5431
+tile_x009_y028,Great Britain,gb,-6.75,56.5,-6.5,56.75,terrain_tiles/gb/tile_x009_y028.json.gz,TRUE,345,22596
+tile_x009_y029,Great Britain,gb,-6.75,56.75,-6.5,57,terrain_tiles/gb/tile_x009_y029.json.gz,TRUE,6,335
+tile_x009_y030,Great Britain,gb,-6.75,57,-6.5,57.25,terrain_tiles/gb/tile_x009_y030.json.gz,TRUE,31,4641
+tile_x009_y031,Great Britain,gb,-6.75,57.25,-6.5,57.5,terrain_tiles/gb/tile_x009_y031.json.gz,TRUE,1407,72885
+tile_x009_y032,Great Britain,gb,-6.75,57.5,-6.5,57.75,terrain_tiles/gb/tile_x009_y032.json.gz,TRUE,409,19687
+tile_x009_y033,Great Britain,gb,-6.75,57.75,-6.5,58,terrain_tiles/gb/tile_x009_y033.json.gz,TRUE,513,24802
+tile_x009_y034,Great Britain,gb,-6.75,58,-6.5,58.25,terrain_tiles/gb/tile_x009_y034.json.gz,TRUE,1125,60711
+tile_x009_y035,Great Britain,gb,-6.75,58.25,-6.5,58.5,terrain_tiles/gb/tile_x009_y035.json.gz,TRUE,911,43539
+tile_x010_y001,Great Britain,gb,-6.5,49.75,-6.25,50,terrain_tiles/gb/tile_x010_y001.json.gz,TRUE,1456,67676
+tile_x010_y024,Great Britain,gb,-6.5,55.5,-6.25,55.75,terrain_tiles/gb/tile_x010_y024.json.gz,TRUE,606,32896
+tile_x010_y025,Great Britain,gb,-6.5,55.75,-6.25,56,terrain_tiles/gb/tile_x010_y025.json.gz,TRUE,942,44679
+tile_x010_y026,Great Britain,gb,-6.5,56,-6.25,56.25,terrain_tiles/gb/tile_x010_y026.json.gz,TRUE,31,3407
+tile_x010_y027,Great Britain,gb,-6.5,56.25,-6.25,56.5,terrain_tiles/gb/tile_x010_y027.json.gz,TRUE,264,19935
+tile_x010_y028,Great Britain,gb,-6.5,56.5,-6.25,56.75,terrain_tiles/gb/tile_x010_y028.json.gz,TRUE,157,13352
+tile_x010_y029,Great Britain,gb,-6.5,56.75,-6.25,57,terrain_tiles/gb/tile_x010_y029.json.gz,TRUE,38,8243
+tile_x010_y030,Great Britain,gb,-6.5,57,-6.25,57.25,terrain_tiles/gb/tile_x010_y030.json.gz,TRUE,265,31734
+tile_x010_y031,Great Britain,gb,-6.5,57.25,-6.25,57.5,terrain_tiles/gb/tile_x010_y031.json.gz,TRUE,2201,117500
+tile_x010_y032,Great Britain,gb,-6.5,57.5,-6.25,57.75,terrain_tiles/gb/tile_x010_y032.json.gz,TRUE,1110,68383
+tile_x010_y034,Great Britain,gb,-6.5,58,-6.25,58.25,terrain_tiles/gb/tile_x010_y034.json.gz,TRUE,4826,174766
+tile_x010_y035,Great Britain,gb,-6.5,58.25,-6.25,58.5,terrain_tiles/gb/tile_x010_y035.json.gz,TRUE,1759,71731
+tile_x010_y036,Great Britain,gb,-6.5,58.5,-6.25,58.75,terrain_tiles/gb/tile_x010_y036.json.gz,TRUE,85,3623
+tile_x011_y024,Great Britain,gb,-6.25,55.5,-6,55.75,terrain_tiles/gb/tile_x011_y024.json.gz,TRUE,938,43940
+tile_x011_y025,Great Britain,gb,-6.25,55.75,-6,56,terrain_tiles/gb/tile_x011_y025.json.gz,TRUE,651,52547
+tile_x011_y026,Great Britain,gb,-6.25,56,-6,56.25,terrain_tiles/gb/tile_x011_y026.json.gz,TRUE,259,17882
+tile_x011_y027,Great Britain,gb,-6.25,56.25,-6,56.5,terrain_tiles/gb/tile_x011_y027.json.gz,TRUE,528,45843
+tile_x011_y028,Great Britain,gb,-6.25,56.5,-6,56.75,terrain_tiles/gb/tile_x011_y028.json.gz,TRUE,1026,80952
+tile_x011_y029,Great Britain,gb,-6.25,56.75,-6,57,terrain_tiles/gb/tile_x011_y029.json.gz,TRUE,245,21571
+tile_x011_y030,Great Britain,gb,-6.25,57,-6,57.25,terrain_tiles/gb/tile_x011_y030.json.gz,TRUE,627,55516
+tile_x011_y031,Great Britain,gb,-6.25,57.25,-6,57.5,terrain_tiles/gb/tile_x011_y031.json.gz,TRUE,2068,118464
+tile_x011_y032,Great Britain,gb,-6.25,57.5,-6,57.75,terrain_tiles/gb/tile_x011_y032.json.gz,TRUE,454,26615
+tile_x011_y034,Great Britain,gb,-6.25,58,-6,58.25,terrain_tiles/gb/tile_x011_y034.json.gz,TRUE,809,28768
+tile_x011_y035,Great Britain,gb,-6.25,58.25,-6,58.5,terrain_tiles/gb/tile_x011_y035.json.gz,TRUE,656,32436
+tile_x011_y036,Great Britain,gb,-6.25,58.5,-6,58.75,terrain_tiles/gb/tile_x011_y036.json.gz,TRUE,15,961
+tile_x012_y023,Great Britain,gb,-6,55.25,-5.75,55.5,terrain_tiles/gb/tile_x012_y023.json.gz,TRUE,44,5579
+tile_x012_y024,Great Britain,gb,-6,55.5,-5.75,55.75,terrain_tiles/gb/tile_x012_y024.json.gz,TRUE,35,4134
+tile_x012_y025,Great Britain,gb,-6,55.75,-5.75,56,terrain_tiles/gb/tile_x012_y025.json.gz,TRUE,221,28765
+tile_x012_y026,Great Britain,gb,-6,56,-5.75,56.25,terrain_tiles/gb/tile_x012_y026.json.gz,TRUE,53,11732
+tile_x012_y027,Great Britain,gb,-6,56.25,-5.75,56.5,terrain_tiles/gb/tile_x012_y027.json.gz,TRUE,322,35175
+tile_x012_y028,Great Britain,gb,-6,56.5,-5.75,56.75,terrain_tiles/gb/tile_x012_y028.json.gz,TRUE,967,92702
+tile_x012_y029,Great Britain,gb,-6,56.75,-5.75,57,terrain_tiles/gb/tile_x012_y029.json.gz,TRUE,817,60335
+tile_x012_y030,Great Britain,gb,-6,57,-5.75,57.25,terrain_tiles/gb/tile_x012_y030.json.gz,TRUE,2284,117542
+tile_x012_y031,Great Britain,gb,-6,57.25,-5.75,57.5,terrain_tiles/gb/tile_x012_y031.json.gz,TRUE,382,31835
+tile_x012_y032,Great Britain,gb,-6,57.5,-5.75,57.75,terrain_tiles/gb/tile_x012_y032.json.gz,TRUE,341,27716
+tile_x012_y033,Great Britain,gb,-6,57.75,-5.75,58,terrain_tiles/gb/tile_x012_y033.json.gz,TRUE,124,9954
+tile_x012_y038,Great Britain,gb,-6,59,-5.75,59.25,terrain_tiles/gb/tile_x012_y038.json.gz,TRUE,1,266
+tile_x013_y002,Great Britain,gb,-5.75,50,-5.5,50.25,terrain_tiles/gb/tile_x013_y002.json.gz,TRUE,6861,310526
+tile_x013_y023,Great Britain,gb,-5.75,55.25,-5.5,55.5,terrain_tiles/gb/tile_x013_y023.json.gz,TRUE,1794,107466
+tile_x013_y024,Great Britain,gb,-5.75,55.5,-5.5,55.75,terrain_tiles/gb/tile_x013_y024.json.gz,TRUE,921,86998
+tile_x013_y025,Great Britain,gb,-5.75,55.75,-5.5,56,terrain_tiles/gb/tile_x013_y025.json.gz,TRUE,620,65925
+tile_x013_y026,Great Britain,gb,-5.75,56,-5.5,56.25,terrain_tiles/gb/tile_x013_y026.json.gz,TRUE,841,79674
+tile_x013_y027,Great Britain,gb,-5.75,56.25,-5.5,56.5,terrain_tiles/gb/tile_x013_y027.json.gz,TRUE,828,72026
+tile_x013_y028,Great Britain,gb,-5.75,56.5,-5.5,56.75,terrain_tiles/gb/tile_x013_y028.json.gz,TRUE,909,81454
+tile_x013_y029,Great Britain,gb,-5.75,56.75,-5.5,57,terrain_tiles/gb/tile_x013_y029.json.gz,TRUE,378,52350
+tile_x013_y030,Great Britain,gb,-5.75,57,-5.5,57.25,terrain_tiles/gb/tile_x013_y030.json.gz,TRUE,608,69690
+tile_x013_y031,Great Britain,gb,-5.75,57.25,-5.5,57.5,terrain_tiles/gb/tile_x013_y031.json.gz,TRUE,1417,111827
+tile_x013_y032,Great Britain,gb,-5.75,57.5,-5.5,57.75,terrain_tiles/gb/tile_x013_y032.json.gz,TRUE,1039,92412
+tile_x013_y033,Great Britain,gb,-5.75,57.75,-5.5,58,terrain_tiles/gb/tile_x013_y033.json.gz,TRUE,644,47746
+tile_x014_y001,Great Britain,gb,-5.5,49.75,-5.25,50,terrain_tiles/gb/tile_x014_y001.json.gz,TRUE,21,1437
+tile_x014_y002,Great Britain,gb,-5.5,50,-5.25,50.25,terrain_tiles/gb/tile_x014_y002.json.gz,TRUE,15547,617453
+tile_x014_y003,Great Britain,gb,-5.5,50.25,-5.25,50.5,terrain_tiles/gb/tile_x014_y003.json.gz,TRUE,568,21961
+tile_x014_y008,Great Britain,gb,-5.5,51.5,-5.25,51.75,terrain_tiles/gb/tile_x014_y008.json.gz,TRUE,53,4172
+tile_x014_y009,Great Britain,gb,-5.5,51.75,-5.25,52,terrain_tiles/gb/tile_x014_y009.json.gz,TRUE,777,38617
+tile_x014_y023,Great Britain,gb,-5.5,55.25,-5.25,55.5,terrain_tiles/gb/tile_x014_y023.json.gz,TRUE,132,10658
+tile_x014_y024,Great Britain,gb,-5.5,55.5,-5.25,55.75,terrain_tiles/gb/tile_x014_y024.json.gz,TRUE,936,74246
+tile_x014_y025,Great Britain,gb,-5.5,55.75,-5.25,56,terrain_tiles/gb/tile_x014_y025.json.gz,TRUE,918,94446
+tile_x014_y026,Great Britain,gb,-5.5,56,-5.25,56.25,terrain_tiles/gb/tile_x014_y026.json.gz,TRUE,1633,150724
+tile_x014_y027,Great Britain,gb,-5.5,56.25,-5.25,56.5,terrain_tiles/gb/tile_x014_y027.json.gz,TRUE,2527,179934
+tile_x014_y028,Great Britain,gb,-5.5,56.5,-5.25,56.75,terrain_tiles/gb/tile_x014_y028.json.gz,TRUE,1053,86041
+tile_x014_y029,Great Britain,gb,-5.5,56.75,-5.25,57,terrain_tiles/gb/tile_x014_y029.json.gz,TRUE,776,84291
+tile_x014_y030,Great Britain,gb,-5.5,57,-5.25,57.25,terrain_tiles/gb/tile_x014_y030.json.gz,TRUE,640,117259
+tile_x014_y031,Great Britain,gb,-5.5,57.25,-5.25,57.5,terrain_tiles/gb/tile_x014_y031.json.gz,TRUE,787,95858
+tile_x014_y032,Great Britain,gb,-5.5,57.5,-5.25,57.75,terrain_tiles/gb/tile_x014_y032.json.gz,TRUE,656,91673
+tile_x014_y033,Great Britain,gb,-5.5,57.75,-5.25,58,terrain_tiles/gb/tile_x014_y033.json.gz,TRUE,301,37911
+tile_x014_y034,Great Britain,gb,-5.5,58,-5.25,58.25,terrain_tiles/gb/tile_x014_y034.json.gz,TRUE,759,59947
+tile_x014_y035,Great Britain,gb,-5.5,58.25,-5.25,58.5,terrain_tiles/gb/tile_x014_y035.json.gz,TRUE,29,3385
+tile_x015_y001,Great Britain,gb,-5.25,49.75,-5,50,terrain_tiles/gb/tile_x015_y001.json.gz,TRUE,780,32580
+tile_x015_y002,Great Britain,gb,-5.25,50,-5,50.25,terrain_tiles/gb/tile_x015_y002.json.gz,TRUE,16053,677440
+tile_x015_y003,Great Britain,gb,-5.25,50.25,-5,50.5,terrain_tiles/gb/tile_x015_y003.json.gz,TRUE,14940,586214
+tile_x015_y004,Great Britain,gb,-5.25,50.5,-5,50.75,terrain_tiles/gb/tile_x015_y004.json.gz,TRUE,664,25883
+tile_x015_y008,Great Britain,gb,-5.25,51.5,-5,51.75,terrain_tiles/gb/tile_x015_y008.json.gz,TRUE,2170,109104
+tile_x015_y009,Great Britain,gb,-5.25,51.75,-5,52,terrain_tiles/gb/tile_x015_y009.json.gz,TRUE,3253,190641
+tile_x015_y010,Great Britain,gb,-5.25,52,-5,52.25,terrain_tiles/gb/tile_x015_y010.json.gz,TRUE,259,18221
+tile_x015_y021,Great Britain,gb,-5.25,54.75,-5,55,terrain_tiles/gb/tile_x015_y021.json.gz,TRUE,2719,126318
+tile_x015_y022,Great Britain,gb,-5.25,55,-5,55.25,terrain_tiles/gb/tile_x015_y022.json.gz,TRUE,251,17585
+tile_x015_y023,Great Britain,gb,-5.25,55.25,-5,55.5,terrain_tiles/gb/tile_x015_y023.json.gz,TRUE,444,32006
+tile_x015_y024,Great Britain,gb,-5.25,55.5,-5,55.75,terrain_tiles/gb/tile_x015_y024.json.gz,TRUE,1211,85545
+tile_x015_y025,Great Britain,gb,-5.25,55.75,-5,56,terrain_tiles/gb/tile_x015_y025.json.gz,TRUE,1687,117280
+tile_x015_y026,Great Britain,gb,-5.25,56,-5,56.25,terrain_tiles/gb/tile_x015_y026.json.gz,TRUE,1069,111743
+tile_x015_y027,Great Britain,gb,-5.25,56.25,-5,56.5,terrain_tiles/gb/tile_x015_y027.json.gz,TRUE,968,100535
+tile_x015_y028,Great Britain,gb,-5.25,56.5,-5,56.75,terrain_tiles/gb/tile_x015_y028.json.gz,TRUE,1539,137410
+tile_x015_y029,Great Britain,gb,-5.25,56.75,-5,57,terrain_tiles/gb/tile_x015_y029.json.gz,TRUE,3833,197967
+tile_x015_y030,Great Britain,gb,-5.25,57,-5,57.25,terrain_tiles/gb/tile_x015_y030.json.gz,TRUE,532,82265
+tile_x015_y031,Great Britain,gb,-5.25,57.25,-5,57.5,terrain_tiles/gb/tile_x015_y031.json.gz,TRUE,331,76402
+tile_x015_y032,Great Britain,gb,-5.25,57.5,-5,57.75,terrain_tiles/gb/tile_x015_y032.json.gz,TRUE,497,66836
+tile_x015_y033,Great Britain,gb,-5.25,57.75,-5,58,terrain_tiles/gb/tile_x015_y033.json.gz,TRUE,1082,93402
+tile_x015_y034,Great Britain,gb,-5.25,58,-5,58.25,terrain_tiles/gb/tile_x015_y034.json.gz,TRUE,603,70167
+tile_x015_y035,Great Britain,gb,-5.25,58.25,-5,58.5,terrain_tiles/gb/tile_x015_y035.json.gz,TRUE,516,45191
+tile_x015_y036,Great Britain,gb,-5.25,58.5,-5,58.75,terrain_tiles/gb/tile_x015_y036.json.gz,TRUE,28,5607
+tile_x016_y002,Great Britain,gb,-5,50,-4.75,50.25,terrain_tiles/gb/tile_x016_y002.json.gz,TRUE,1684,79104
+tile_x016_y003,Great Britain,gb,-5,50.25,-4.75,50.5,terrain_tiles/gb/tile_x016_y003.json.gz,TRUE,13256,608066
+tile_x016_y004,Great Britain,gb,-5,50.5,-4.75,50.75,terrain_tiles/gb/tile_x016_y004.json.gz,TRUE,6468,266415
+tile_x016_y008,Great Britain,gb,-5,51.5,-4.75,51.75,terrain_tiles/gb/tile_x016_y008.json.gz,TRUE,4740,217919
+tile_x016_y009,Great Britain,gb,-5,51.75,-4.75,52,terrain_tiles/gb/tile_x016_y009.json.gz,TRUE,6115,327106
+tile_x016_y010,Great Britain,gb,-5,52,-4.75,52.25,terrain_tiles/gb/tile_x016_y010.json.gz,TRUE,1320,73756
+tile_x016_y012,Great Britain,gb,-5,52.5,-4.75,52.75,terrain_tiles/gb/tile_x016_y012.json.gz,TRUE,2,270
+tile_x016_y013,Great Britain,gb,-5,52.75,-4.75,53,terrain_tiles/gb/tile_x016_y013.json.gz,TRUE,73,5311
+tile_x016_y020,Great Britain,gb,-5,54.5,-4.75,54.75,terrain_tiles/gb/tile_x016_y020.json.gz,TRUE,381,28102
+tile_x016_y021,Great Britain,gb,-5,54.75,-4.75,55,terrain_tiles/gb/tile_x016_y021.json.gz,TRUE,1642,109933
+tile_x016_y022,Great Britain,gb,-5,55,-4.75,55.25,terrain_tiles/gb/tile_x016_y022.json.gz,TRUE,1925,134640
+tile_x016_y023,Great Britain,gb,-5,55.25,-4.75,55.5,terrain_tiles/gb/tile_x016_y023.json.gz,TRUE,1228,63027
+tile_x016_y024,Great Britain,gb,-5,55.5,-4.75,55.75,terrain_tiles/gb/tile_x016_y024.json.gz,TRUE,4134,155042
+tile_x016_y025,Great Britain,gb,-5,55.75,-4.75,56,terrain_tiles/gb/tile_x016_y025.json.gz,TRUE,5981,274799
+tile_x016_y026,Great Britain,gb,-5,56,-4.75,56.25,terrain_tiles/gb/tile_x016_y026.json.gz,TRUE,2710,198041
+tile_x016_y027,Great Britain,gb,-5,56.25,-4.75,56.5,terrain_tiles/gb/tile_x016_y027.json.gz,TRUE,680,83980
+tile_x016_y028,Great Britain,gb,-5,56.5,-4.75,56.75,terrain_tiles/gb/tile_x016_y028.json.gz,TRUE,904,106225
+tile_x016_y029,Great Britain,gb,-5,56.75,-4.75,57,terrain_tiles/gb/tile_x016_y029.json.gz,TRUE,1082,121983
+tile_x016_y030,Great Britain,gb,-5,57,-4.75,57.25,terrain_tiles/gb/tile_x016_y030.json.gz,TRUE,761,85055
+tile_x016_y031,Great Britain,gb,-5,57.25,-4.75,57.5,terrain_tiles/gb/tile_x016_y031.json.gz,TRUE,585,72161
+tile_x016_y032,Great Britain,gb,-5,57.5,-4.75,57.75,terrain_tiles/gb/tile_x016_y032.json.gz,TRUE,519,72132
+tile_x016_y033,Great Britain,gb,-5,57.75,-4.75,58,terrain_tiles/gb/tile_x016_y033.json.gz,TRUE,204,40463
+tile_x016_y034,Great Britain,gb,-5,58,-4.75,58.25,terrain_tiles/gb/tile_x016_y034.json.gz,TRUE,335,48572
+tile_x016_y035,Great Britain,gb,-5,58.25,-4.75,58.5,terrain_tiles/gb/tile_x016_y035.json.gz,TRUE,330,38289
+tile_x016_y036,Great Britain,gb,-5,58.5,-4.75,58.75,terrain_tiles/gb/tile_x016_y036.json.gz,TRUE,207,16395
+tile_x017_y003,Great Britain,gb,-4.75,50.25,-4.5,50.5,terrain_tiles/gb/tile_x017_y003.json.gz,TRUE,10150,470457
+tile_x017_y004,Great Britain,gb,-4.75,50.5,-4.5,50.75,terrain_tiles/gb/tile_x017_y004.json.gz,TRUE,6789,360828
+tile_x017_y005,Great Britain,gb,-4.75,50.75,-4.5,51,terrain_tiles/gb/tile_x017_y005.json.gz,TRUE,3440,154233
+tile_x017_y006,Great Britain,gb,-4.75,51,-4.5,51.25,terrain_tiles/gb/tile_x017_y006.json.gz,TRUE,305,16043
+tile_x017_y008,Great Britain,gb,-4.75,51.5,-4.5,51.75,terrain_tiles/gb/tile_x017_y008.json.gz,TRUE,3391,134533
+tile_x017_y009,Great Britain,gb,-4.75,51.75,-4.5,52,terrain_tiles/gb/tile_x017_y009.json.gz,TRUE,6010,321642
+tile_x017_y010,Great Britain,gb,-4.75,52,-4.5,52.25,terrain_tiles/gb/tile_x017_y010.json.gz,TRUE,4635,221971
+tile_x017_y013,Great Britain,gb,-4.75,52.75,-4.5,53,terrain_tiles/gb/tile_x017_y013.json.gz,TRUE,2540,143918
+tile_x017_y014,Great Britain,gb,-4.75,53,-4.5,53.25,terrain_tiles/gb/tile_x017_y014.json.gz,TRUE,471,21909
+tile_x017_y015,Great Britain,gb,-4.75,53.25,-4.5,53.5,terrain_tiles/gb/tile_x017_y015.json.gz,TRUE,3894,174691
+tile_x017_y020,Great Britain,gb,-4.75,54.5,-4.5,54.75,terrain_tiles/gb/tile_x017_y020.json.gz,TRUE,59,5009
+tile_x017_y021,Great Britain,gb,-4.75,54.75,-4.5,55,terrain_tiles/gb/tile_x017_y021.json.gz,TRUE,1115,95888
+tile_x017_y022,Great Britain,gb,-4.75,55,-4.5,55.25,terrain_tiles/gb/tile_x017_y022.json.gz,TRUE,1033,122417
+tile_x017_y023,Great Britain,gb,-4.75,55.25,-4.5,55.5,terrain_tiles/gb/tile_x017_y023.json.gz,TRUE,7563,339640
+tile_x017_y024,Great Britain,gb,-4.75,55.5,-4.5,55.75,terrain_tiles/gb/tile_x017_y024.json.gz,TRUE,15660,605436
+tile_x017_y025,Great Britain,gb,-4.75,55.75,-4.5,56,terrain_tiles/gb/tile_x017_y025.json.gz,TRUE,14376,577562
+tile_x017_y026,Great Britain,gb,-4.75,56,-4.5,56.25,terrain_tiles/gb/tile_x017_y026.json.gz,TRUE,3075,182312
+tile_x017_y027,Great Britain,gb,-4.75,56.25,-4.5,56.5,terrain_tiles/gb/tile_x017_y027.json.gz,TRUE,1071,105453
+tile_x017_y028,Great Britain,gb,-4.75,56.5,-4.5,56.75,terrain_tiles/gb/tile_x017_y028.json.gz,TRUE,314,54746
+tile_x017_y029,Great Britain,gb,-4.75,56.75,-4.5,57,terrain_tiles/gb/tile_x017_y029.json.gz,TRUE,529,71422
+tile_x017_y030,Great Britain,gb,-4.75,57,-4.5,57.25,terrain_tiles/gb/tile_x017_y030.json.gz,TRUE,1362,113823
+tile_x017_y031,Great Britain,gb,-4.75,57.25,-4.5,57.5,terrain_tiles/gb/tile_x017_y031.json.gz,TRUE,1232,123758
+tile_x017_y032,Great Britain,gb,-4.75,57.5,-4.5,57.75,terrain_tiles/gb/tile_x017_y032.json.gz,TRUE,1393,117234
+tile_x017_y033,Great Britain,gb,-4.75,57.75,-4.5,58,terrain_tiles/gb/tile_x017_y033.json.gz,TRUE,471,59764
+tile_x017_y034,Great Britain,gb,-4.75,58,-4.5,58.25,terrain_tiles/gb/tile_x017_y034.json.gz,TRUE,183,21748
+tile_x017_y035,Great Britain,gb,-4.75,58.25,-4.5,58.5,terrain_tiles/gb/tile_x017_y035.json.gz,TRUE,256,28777
+tile_x017_y036,Great Britain,gb,-4.75,58.5,-4.5,58.75,terrain_tiles/gb/tile_x017_y036.json.gz,TRUE,299,19431
+tile_x018_y003,Great Britain,gb,-4.5,50.25,-4.25,50.5,terrain_tiles/gb/tile_x018_y003.json.gz,TRUE,7190,332613
+tile_x018_y004,Great Britain,gb,-4.5,50.5,-4.25,50.75,terrain_tiles/gb/tile_x018_y004.json.gz,TRUE,6068,334058
+tile_x018_y005,Great Britain,gb,-4.5,50.75,-4.25,51,terrain_tiles/gb/tile_x018_y005.json.gz,TRUE,4932,276587
+tile_x018_y006,Great Britain,gb,-4.5,51,-4.25,51.25,terrain_tiles/gb/tile_x018_y006.json.gz,TRUE,457,23919
+tile_x018_y008,Great Britain,gb,-4.5,51.5,-4.25,51.75,terrain_tiles/gb/tile_x018_y008.json.gz,TRUE,2244,106792
+tile_x018_y009,Great Britain,gb,-4.5,51.75,-4.25,52,terrain_tiles/gb/tile_x018_y009.json.gz,TRUE,5984,312322
+tile_x018_y010,Great Britain,gb,-4.5,52,-4.25,52.25,terrain_tiles/gb/tile_x018_y010.json.gz,TRUE,5473,277272
+tile_x018_y013,Great Britain,gb,-4.5,52.75,-4.25,53,terrain_tiles/gb/tile_x018_y013.json.gz,TRUE,2835,149047
+tile_x018_y014,Great Britain,gb,-4.5,53,-4.25,53.25,terrain_tiles/gb/tile_x018_y014.json.gz,TRUE,5427,260751
+tile_x018_y015,Great Britain,gb,-4.5,53.25,-4.25,53.5,terrain_tiles/gb/tile_x018_y015.json.gz,TRUE,4583,233459
+tile_x018_y020,Great Britain,gb,-4.5,54.5,-4.25,54.75,terrain_tiles/gb/tile_x018_y020.json.gz,TRUE,352,26240
+tile_x018_y021,Great Britain,gb,-4.5,54.75,-4.25,55,terrain_tiles/gb/tile_x018_y021.json.gz,TRUE,2235,155818
+tile_x018_y022,Great Britain,gb,-4.5,55,-4.25,55.25,terrain_tiles/gb/tile_x018_y022.json.gz,TRUE,889,116887
+tile_x018_y023,Great Britain,gb,-4.5,55.25,-4.25,55.5,terrain_tiles/gb/tile_x018_y023.json.gz,TRUE,2913,171435
+tile_x018_y024,Great Britain,gb,-4.5,55.5,-4.25,55.75,terrain_tiles/gb/tile_x018_y024.json.gz,TRUE,8280,356018
+tile_x018_y025,Great Britain,gb,-4.5,55.75,-4.25,56,terrain_tiles/gb/tile_x018_y025.json.gz,TRUE,54809,1915697
+tile_x018_y026,Great Britain,gb,-4.5,56,-4.25,56.25,terrain_tiles/gb/tile_x018_y026.json.gz,TRUE,3334,237326
+tile_x018_y027,Great Britain,gb,-4.5,56.25,-4.25,56.5,terrain_tiles/gb/tile_x018_y027.json.gz,TRUE,1485,128884
+tile_x018_y028,Great Britain,gb,-4.5,56.5,-4.25,56.75,terrain_tiles/gb/tile_x018_y028.json.gz,TRUE,705,83134
+tile_x018_y029,Great Britain,gb,-4.5,56.75,-4.25,57,terrain_tiles/gb/tile_x018_y029.json.gz,TRUE,705,89053
+tile_x018_y030,Great Britain,gb,-4.5,57,-4.25,57.25,terrain_tiles/gb/tile_x018_y030.json.gz,TRUE,778,70739
+tile_x018_y031,Great Britain,gb,-4.5,57.25,-4.25,57.5,terrain_tiles/gb/tile_x018_y031.json.gz,TRUE,4545,272965
+tile_x018_y032,Great Britain,gb,-4.5,57.5,-4.25,57.75,terrain_tiles/gb/tile_x018_y032.json.gz,TRUE,5649,290382
+tile_x018_y033,Great Britain,gb,-4.5,57.75,-4.25,58,terrain_tiles/gb/tile_x018_y033.json.gz,TRUE,1235,102037
+tile_x018_y034,Great Britain,gb,-4.5,58,-4.25,58.25,terrain_tiles/gb/tile_x018_y034.json.gz,TRUE,983,62004
+tile_x018_y035,Great Britain,gb,-4.5,58.25,-4.25,58.5,terrain_tiles/gb/tile_x018_y035.json.gz,TRUE,479,43685
+tile_x018_y036,Great Britain,gb,-4.5,58.5,-4.25,58.75,terrain_tiles/gb/tile_x018_y036.json.gz,TRUE,293,23344
+tile_x018_y038,Great Britain,gb,-4.5,59,-4.25,59.25,terrain_tiles/gb/tile_x018_y038.json.gz,TRUE,2,226
+tile_x019_y003,Great Britain,gb,-4.25,50.25,-4,50.5,terrain_tiles/gb/tile_x019_y003.json.gz,TRUE,37932,1258660
+tile_x019_y004,Great Britain,gb,-4.25,50.5,-4,50.75,terrain_tiles/gb/tile_x019_y004.json.gz,TRUE,7447,388768
+tile_x019_y005,Great Britain,gb,-4.25,50.75,-4,51,terrain_tiles/gb/tile_x019_y005.json.gz,TRUE,4723,275482
+tile_x019_y006,Great Britain,gb,-4.25,51,-4,51.25,terrain_tiles/gb/tile_x019_y006.json.gz,TRUE,15282,624508
+tile_x019_y008,Great Britain,gb,-4.25,51.5,-4,51.75,terrain_tiles/gb/tile_x019_y008.json.gz,TRUE,15627,613766
+tile_x019_y009,Great Britain,gb,-4.25,51.75,-4,52,terrain_tiles/gb/tile_x019_y009.json.gz,TRUE,5930,341076
+tile_x019_y010,Great Britain,gb,-4.25,52,-4,52.25,terrain_tiles/gb/tile_x019_y010.json.gz,TRUE,3471,227069
+tile_x019_y011,Great Britain,gb,-4.25,52.25,-4,52.5,terrain_tiles/gb/tile_x019_y011.json.gz,TRUE,6138,257859
+tile_x019_y012,Great Britain,gb,-4.25,52.5,-4,52.75,terrain_tiles/gb/tile_x019_y012.json.gz,TRUE,2724,143271
+tile_x019_y013,Great Britain,gb,-4.25,52.75,-4,53,terrain_tiles/gb/tile_x019_y013.json.gz,TRUE,6978,362390
+tile_x019_y014,Great Britain,gb,-4.25,53,-4,53.25,terrain_tiles/gb/tile_x019_y014.json.gz,TRUE,12079,597869
+tile_x019_y015,Great Britain,gb,-4.25,53.25,-4,53.5,terrain_tiles/gb/tile_x019_y015.json.gz,TRUE,2333,114799
+tile_x019_y021,Great Britain,gb,-4.25,54.75,-4,55,terrain_tiles/gb/tile_x019_y021.json.gz,TRUE,1861,164011
+tile_x019_y022,Great Britain,gb,-4.25,55,-4,55.25,terrain_tiles/gb/tile_x019_y022.json.gz,TRUE,1919,178334
+tile_x019_y023,Great Britain,gb,-4.25,55.25,-4,55.5,terrain_tiles/gb/tile_x019_y023.json.gz,TRUE,1664,120872
+tile_x019_y024,Great Britain,gb,-4.25,55.5,-4,55.75,terrain_tiles/gb/tile_x019_y024.json.gz,TRUE,5165,234096
+tile_x019_y025,Great Britain,gb,-4.25,55.75,-4,56,terrain_tiles/gb/tile_x019_y025.json.gz,TRUE,60696,2135172
+tile_x019_y026,Great Britain,gb,-4.25,56,-4,56.25,terrain_tiles/gb/tile_x019_y026.json.gz,TRUE,3534,212337
+tile_x019_y027,Great Britain,gb,-4.25,56.25,-4,56.5,terrain_tiles/gb/tile_x019_y027.json.gz,TRUE,1113,101590
+tile_x019_y028,Great Britain,gb,-4.25,56.5,-4,56.75,terrain_tiles/gb/tile_x019_y028.json.gz,TRUE,1333,130777
+tile_x019_y029,Great Britain,gb,-4.25,56.75,-4,57,terrain_tiles/gb/tile_x019_y029.json.gz,TRUE,817,75967
+tile_x019_y030,Great Britain,gb,-4.25,57,-4,57.25,terrain_tiles/gb/tile_x019_y030.json.gz,TRUE,1717,130967
+tile_x019_y031,Great Britain,gb,-4.25,57.25,-4,57.5,terrain_tiles/gb/tile_x019_y031.json.gz,TRUE,9581,407281
+tile_x019_y032,Great Britain,gb,-4.25,57.5,-4,57.75,terrain_tiles/gb/tile_x019_y032.json.gz,TRUE,4981,234700
+tile_x019_y033,Great Britain,gb,-4.25,57.75,-4,58,terrain_tiles/gb/tile_x019_y033.json.gz,TRUE,2487,143683
+tile_x019_y034,Great Britain,gb,-4.25,58,-4,58.25,terrain_tiles/gb/tile_x019_y034.json.gz,TRUE,358,34425
+tile_x019_y035,Great Britain,gb,-4.25,58.25,-4,58.5,terrain_tiles/gb/tile_x019_y035.json.gz,TRUE,256,27274
+tile_x019_y036,Great Britain,gb,-4.25,58.5,-4,58.75,terrain_tiles/gb/tile_x019_y036.json.gz,TRUE,396,31113
+tile_x020_y002,Great Britain,gb,-4,50,-3.75,50.25,terrain_tiles/gb/tile_x020_y002.json.gz,TRUE,1248,50929
+tile_x020_y003,Great Britain,gb,-4,50.25,-3.75,50.5,terrain_tiles/gb/tile_x020_y003.json.gz,TRUE,9273,448666
+tile_x020_y004,Great Britain,gb,-4,50.5,-3.75,50.75,terrain_tiles/gb/tile_x020_y004.json.gz,TRUE,7009,426729
+tile_x020_y005,Great Britain,gb,-4,50.75,-3.75,51,terrain_tiles/gb/tile_x020_y005.json.gz,TRUE,5151,302460
+tile_x020_y006,Great Britain,gb,-4,51,-3.75,51.25,terrain_tiles/gb/tile_x020_y006.json.gz,TRUE,4960,285354
+tile_x020_y008,Great Britain,gb,-4,51.5,-3.75,51.75,terrain_tiles/gb/tile_x020_y008.json.gz,TRUE,20989,765351
+tile_x020_y009,Great Britain,gb,-4,51.75,-3.75,52,terrain_tiles/gb/tile_x020_y009.json.gz,TRUE,5871,328692
+tile_x020_y010,Great Britain,gb,-4,52,-3.75,52.25,terrain_tiles/gb/tile_x020_y010.json.gz,TRUE,2387,208959
+tile_x020_y011,Great Britain,gb,-4,52.25,-3.75,52.5,terrain_tiles/gb/tile_x020_y011.json.gz,TRUE,3507,268786
+tile_x020_y012,Great Britain,gb,-4,52.5,-3.75,52.75,terrain_tiles/gb/tile_x020_y012.json.gz,TRUE,4717,350742
+tile_x020_y013,Great Britain,gb,-4,52.75,-3.75,53,terrain_tiles/gb/tile_x020_y013.json.gz,TRUE,5049,346332
+tile_x020_y014,Great Britain,gb,-4,53,-3.75,53.25,terrain_tiles/gb/tile_x020_y014.json.gz,TRUE,6449,425029
+tile_x020_y015,Great Britain,gb,-4,53.25,-3.75,53.5,terrain_tiles/gb/tile_x020_y015.json.gz,TRUE,7646,310330
+tile_x020_y021,Great Britain,gb,-4,54.75,-3.75,55,terrain_tiles/gb/tile_x020_y021.json.gz,TRUE,3026,211289
+tile_x020_y022,Great Britain,gb,-4,55,-3.75,55.25,terrain_tiles/gb/tile_x020_y022.json.gz,TRUE,2112,165792
+tile_x020_y023,Great Britain,gb,-4,55.25,-3.75,55.5,terrain_tiles/gb/tile_x020_y023.json.gz,TRUE,2567,186344
+tile_x020_y024,Great Britain,gb,-4,55.5,-3.75,55.75,terrain_tiles/gb/tile_x020_y024.json.gz,TRUE,7974,348176
+tile_x020_y025,Great Britain,gb,-4,55.75,-3.75,56,terrain_tiles/gb/tile_x020_y025.json.gz,TRUE,22002,838420
+tile_x020_y026,Great Britain,gb,-4,56,-3.75,56.25,terrain_tiles/gb/tile_x020_y026.json.gz,TRUE,20050,813401
+tile_x020_y027,Great Britain,gb,-4,56.25,-3.75,56.5,terrain_tiles/gb/tile_x020_y027.json.gz,TRUE,3645,228634
+tile_x020_y028,Great Britain,gb,-4,56.5,-3.75,56.75,terrain_tiles/gb/tile_x020_y028.json.gz,TRUE,2727,207141
+tile_x020_y029,Great Britain,gb,-4,56.75,-3.75,57,terrain_tiles/gb/tile_x020_y029.json.gz,TRUE,1137,94637
+tile_x020_y030,Great Britain,gb,-4,57,-3.75,57.25,terrain_tiles/gb/tile_x020_y030.json.gz,TRUE,2872,209099
+tile_x020_y031,Great Britain,gb,-4,57.25,-3.75,57.5,terrain_tiles/gb/tile_x020_y031.json.gz,TRUE,1431,140643
+tile_x020_y032,Great Britain,gb,-4,57.5,-3.75,57.75,terrain_tiles/gb/tile_x020_y032.json.gz,TRUE,2655,139232
+tile_x020_y033,Great Britain,gb,-4,57.75,-3.75,58,terrain_tiles/gb/tile_x020_y033.json.gz,TRUE,1316,68180
+tile_x020_y034,Great Britain,gb,-4,58,-3.75,58.25,terrain_tiles/gb/tile_x020_y034.json.gz,TRUE,766,51855
+tile_x020_y035,Great Britain,gb,-4,58.25,-3.75,58.5,terrain_tiles/gb/tile_x020_y035.json.gz,TRUE,205,20265
+tile_x020_y036,Great Britain,gb,-4,58.5,-3.75,58.75,terrain_tiles/gb/tile_x020_y036.json.gz,TRUE,462,29946
+tile_x021_y002,Great Britain,gb,-3.75,50,-3.5,50.25,terrain_tiles/gb/tile_x021_y002.json.gz,TRUE,568,28377
+tile_x021_y003,Great Britain,gb,-3.75,50.25,-3.5,50.5,terrain_tiles/gb/tile_x021_y003.json.gz,TRUE,18364,726885
+tile_x021_y004,Great Britain,gb,-3.75,50.5,-3.5,50.75,terrain_tiles/gb/tile_x021_y004.json.gz,TRUE,23819,974147
+tile_x021_y005,Great Britain,gb,-3.75,50.75,-3.5,51,terrain_tiles/gb/tile_x021_y005.json.gz,TRUE,6637,362487
+tile_x021_y006,Great Britain,gb,-3.75,51,-3.5,51.25,terrain_tiles/gb/tile_x021_y006.json.gz,TRUE,4803,306386
+tile_x021_y007,Great Britain,gb,-3.75,51.25,-3.5,51.5,terrain_tiles/gb/tile_x021_y007.json.gz,TRUE,4023,165722
+tile_x021_y008,Great Britain,gb,-3.75,51.5,-3.5,51.75,terrain_tiles/gb/tile_x021_y008.json.gz,TRUE,14143,664737
+tile_x021_y009,Great Britain,gb,-3.75,51.75,-3.5,52,terrain_tiles/gb/tile_x021_y009.json.gz,TRUE,3279,238377
+tile_x021_y010,Great Britain,gb,-3.75,52,-3.5,52.25,terrain_tiles/gb/tile_x021_y010.json.gz,TRUE,2145,200969
+tile_x021_y011,Great Britain,gb,-3.75,52.25,-3.5,52.5,terrain_tiles/gb/tile_x021_y011.json.gz,TRUE,3469,248435
+tile_x021_y012,Great Britain,gb,-3.75,52.5,-3.5,52.75,terrain_tiles/gb/tile_x021_y012.json.gz,TRUE,3123,241391
+tile_x021_y013,Great Britain,gb,-3.75,52.75,-3.5,53,terrain_tiles/gb/tile_x021_y013.json.gz,TRUE,3215,234223
+tile_x021_y014,Great Britain,gb,-3.75,53,-3.5,53.25,terrain_tiles/gb/tile_x021_y014.json.gz,TRUE,3027,221523
+tile_x021_y015,Great Britain,gb,-3.75,53.25,-3.5,53.5,terrain_tiles/gb/tile_x021_y015.json.gz,TRUE,5310,218873
+tile_x021_y019,Great Britain,gb,-3.75,54.25,-3.5,54.5,terrain_tiles/gb/tile_x021_y019.json.gz,TRUE,1468,62764
+tile_x021_y020,Great Britain,gb,-3.75,54.5,-3.5,54.75,terrain_tiles/gb/tile_x021_y020.json.gz,TRUE,6611,249113
+tile_x021_y021,Great Britain,gb,-3.75,54.75,-3.5,55,terrain_tiles/gb/tile_x021_y021.json.gz,TRUE,959,63396
+tile_x021_y022,Great Britain,gb,-3.75,55,-3.5,55.25,terrain_tiles/gb/tile_x021_y022.json.gz,TRUE,6046,312267
+tile_x021_y023,Great Britain,gb,-3.75,55.25,-3.5,55.5,terrain_tiles/gb/tile_x021_y023.json.gz,TRUE,1152,126137
+tile_x021_y024,Great Britain,gb,-3.75,55.5,-3.5,55.75,terrain_tiles/gb/tile_x021_y024.json.gz,TRUE,3072,170477
+tile_x021_y025,Great Britain,gb,-3.75,55.75,-3.5,56,terrain_tiles/gb/tile_x021_y025.json.gz,TRUE,24466,916356
+tile_x021_y026,Great Britain,gb,-3.75,56,-3.5,56.25,terrain_tiles/gb/tile_x021_y026.json.gz,TRUE,10374,437995
+tile_x021_y027,Great Britain,gb,-3.75,56.25,-3.5,56.5,terrain_tiles/gb/tile_x021_y027.json.gz,TRUE,3357,195672
+tile_x021_y028,Great Britain,gb,-3.75,56.5,-3.5,56.75,terrain_tiles/gb/tile_x021_y028.json.gz,TRUE,5352,321617
+tile_x021_y029,Great Britain,gb,-3.75,56.75,-3.5,57,terrain_tiles/gb/tile_x021_y029.json.gz,TRUE,587,84748
+tile_x021_y030,Great Britain,gb,-3.75,57,-3.5,57.25,terrain_tiles/gb/tile_x021_y030.json.gz,TRUE,1179,121641
+tile_x021_y031,Great Britain,gb,-3.75,57.25,-3.5,57.5,terrain_tiles/gb/tile_x021_y031.json.gz,TRUE,1966,139643
+tile_x021_y032,Great Britain,gb,-3.75,57.5,-3.5,57.75,terrain_tiles/gb/tile_x021_y032.json.gz,TRUE,3755,202581
+tile_x021_y034,Great Britain,gb,-3.75,58,-3.5,58.25,terrain_tiles/gb/tile_x021_y034.json.gz,TRUE,404,31390
+tile_x021_y035,Great Britain,gb,-3.75,58.25,-3.5,58.5,terrain_tiles/gb/tile_x021_y035.json.gz,TRUE,214,24410
+tile_x021_y036,Great Britain,gb,-3.75,58.5,-3.5,58.75,terrain_tiles/gb/tile_x021_y036.json.gz,TRUE,1789,73950
+tile_x022_y003,Great Britain,gb,-3.5,50.25,-3.25,50.5,terrain_tiles/gb/tile_x022_y003.json.gz,TRUE,296,11672
+tile_x022_y004,Great Britain,gb,-3.5,50.5,-3.25,50.75,terrain_tiles/gb/tile_x022_y004.json.gz,TRUE,23902,835335
+tile_x022_y005,Great Britain,gb,-3.5,50.75,-3.25,51,terrain_tiles/gb/tile_x022_y005.json.gz,TRUE,18742,731514
+tile_x022_y006,Great Britain,gb,-3.5,51,-3.25,51.25,terrain_tiles/gb/tile_x022_y006.json.gz,TRUE,7963,406984
+tile_x022_y007,Great Britain,gb,-3.5,51.25,-3.25,51.5,terrain_tiles/gb/tile_x022_y007.json.gz,TRUE,14394,505616
+tile_x022_y008,Great Britain,gb,-3.5,51.5,-3.25,51.75,terrain_tiles/gb/tile_x022_y008.json.gz,TRUE,27846,1092145
+tile_x022_y009,Great Britain,gb,-3.5,51.75,-3.25,52,terrain_tiles/gb/tile_x022_y009.json.gz,TRUE,11223,492965
+tile_x022_y010,Great Britain,gb,-3.5,52,-3.25,52.25,terrain_tiles/gb/tile_x022_y010.json.gz,TRUE,4929,302579
+tile_x022_y011,Great Britain,gb,-3.5,52.25,-3.25,52.5,terrain_tiles/gb/tile_x022_y011.json.gz,TRUE,3908,261495
+tile_x022_y012,Great Britain,gb,-3.5,52.5,-3.25,52.75,terrain_tiles/gb/tile_x022_y012.json.gz,TRUE,6342,375574
+tile_x022_y013,Great Britain,gb,-3.5,52.75,-3.25,53,terrain_tiles/gb/tile_x022_y013.json.gz,TRUE,4248,297986
+tile_x022_y014,Great Britain,gb,-3.5,53,-3.25,53.25,terrain_tiles/gb/tile_x022_y014.json.gz,TRUE,7459,422863
+tile_x022_y015,Great Britain,gb,-3.5,53.25,-3.25,53.5,terrain_tiles/gb/tile_x022_y015.json.gz,TRUE,10226,385343
+tile_x022_y018,Great Britain,gb,-3.5,54,-3.25,54.25,terrain_tiles/gb/tile_x022_y018.json.gz,TRUE,2654,99861
+tile_x022_y019,Great Britain,gb,-3.5,54.25,-3.25,54.5,terrain_tiles/gb/tile_x022_y019.json.gz,TRUE,3923,263425
+tile_x022_y020,Great Britain,gb,-3.5,54.5,-3.25,54.75,terrain_tiles/gb/tile_x022_y020.json.gz,TRUE,7270,407714
+tile_x022_y021,Great Britain,gb,-3.5,54.75,-3.25,55,terrain_tiles/gb/tile_x022_y021.json.gz,TRUE,2865,133491
+tile_x022_y022,Great Britain,gb,-3.5,55,-3.25,55.25,terrain_tiles/gb/tile_x022_y022.json.gz,TRUE,2955,170428
+tile_x022_y023,Great Britain,gb,-3.5,55.25,-3.25,55.5,terrain_tiles/gb/tile_x022_y023.json.gz,TRUE,1473,137677
+tile_x022_y024,Great Britain,gb,-3.5,55.5,-3.25,55.75,terrain_tiles/gb/tile_x022_y024.json.gz,TRUE,2310,158659
+tile_x022_y025,Great Britain,gb,-3.5,55.75,-3.25,56,terrain_tiles/gb/tile_x022_y025.json.gz,TRUE,24950,946623
+tile_x022_y026,Great Britain,gb,-3.5,56,-3.25,56.25,terrain_tiles/gb/tile_x022_y026.json.gz,TRUE,23333,855302
+tile_x022_y027,Great Britain,gb,-3.5,56.25,-3.25,56.5,terrain_tiles/gb/tile_x022_y027.json.gz,TRUE,11093,476259
+tile_x022_y028,Great Britain,gb,-3.5,56.5,-3.25,56.75,terrain_tiles/gb/tile_x022_y028.json.gz,TRUE,3641,207109
+tile_x022_y029,Great Britain,gb,-3.5,56.75,-3.25,57,terrain_tiles/gb/tile_x022_y029.json.gz,TRUE,1060,114789
+tile_x022_y030,Great Britain,gb,-3.5,57,-3.25,57.25,terrain_tiles/gb/tile_x022_y030.json.gz,TRUE,1018,105617
+tile_x022_y031,Great Britain,gb,-3.5,57.25,-3.25,57.5,terrain_tiles/gb/tile_x022_y031.json.gz,TRUE,1796,140882
+tile_x022_y032,Great Britain,gb,-3.5,57.5,-3.25,57.75,terrain_tiles/gb/tile_x022_y032.json.gz,TRUE,8018,328663
+tile_x022_y034,Great Britain,gb,-3.5,58,-3.25,58.25,terrain_tiles/gb/tile_x022_y034.json.gz,TRUE,179,11316
+tile_x022_y035,Great Britain,gb,-3.5,58.25,-3.25,58.5,terrain_tiles/gb/tile_x022_y035.json.gz,TRUE,1765,85979
+tile_x022_y036,Great Britain,gb,-3.5,58.5,-3.25,58.75,terrain_tiles/gb/tile_x022_y036.json.gz,TRUE,1245,60949
+tile_x022_y037,Great Britain,gb,-3.5,58.75,-3.25,59,terrain_tiles/gb/tile_x022_y037.json.gz,TRUE,1431,56209
+tile_x022_y038,Great Britain,gb,-3.5,59,-3.25,59.25,terrain_tiles/gb/tile_x022_y038.json.gz,TRUE,1152,51876
+tile_x023_y004,Great Britain,gb,-3.25,50.5,-3,50.75,terrain_tiles/gb/tile_x023_y004.json.gz,TRUE,4609,190914
+tile_x023_y005,Great Britain,gb,-3.25,50.75,-3,51,terrain_tiles/gb/tile_x023_y005.json.gz,TRUE,13424,587770
+tile_x023_y006,Great Britain,gb,-3.25,51,-3,51.25,terrain_tiles/gb/tile_x023_y006.json.gz,TRUE,28662,1022233
+tile_x023_y007,Great Britain,gb,-3.25,51.25,-3,51.5,terrain_tiles/gb/tile_x023_y007.json.gz,TRUE,24845,714228
+tile_x023_y008,Great Britain,gb,-3.25,51.5,-3,51.75,terrain_tiles/gb/tile_x023_y008.json.gz,TRUE,46974,1707196
+tile_x023_y009,Great Britain,gb,-3.25,51.75,-3,52,terrain_tiles/gb/tile_x023_y009.json.gz,TRUE,12549,619571
+tile_x023_y010,Great Britain,gb,-3.25,52,-3,52.25,terrain_tiles/gb/tile_x023_y010.json.gz,TRUE,5613,338611
+tile_x023_y011,Great Britain,gb,-3.25,52.25,-3,52.5,terrain_tiles/gb/tile_x023_y011.json.gz,TRUE,3904,269448
+tile_x023_y012,Great Britain,gb,-3.25,52.5,-3,52.75,terrain_tiles/gb/tile_x023_y012.json.gz,TRUE,7899,410860
+tile_x023_y013,Great Britain,gb,-3.25,52.75,-3,53,terrain_tiles/gb/tile_x023_y013.json.gz,TRUE,12513,575393
+tile_x023_y014,Great Britain,gb,-3.25,53,-3,53.25,terrain_tiles/gb/tile_x023_y014.json.gz,TRUE,21163,888895
+tile_x023_y015,Great Britain,gb,-3.25,53.25,-3,53.5,terrain_tiles/gb/tile_x023_y015.json.gz,TRUE,25044,863152
+tile_x023_y016,Great Britain,gb,-3.25,53.5,-3,53.75,terrain_tiles/gb/tile_x023_y016.json.gz,TRUE,5167,199082
+tile_x023_y017,Great Britain,gb,-3.25,53.75,-3,54,terrain_tiles/gb/tile_x023_y017.json.gz,TRUE,14932,450132
+tile_x023_y018,Great Britain,gb,-3.25,54,-3,54.25,terrain_tiles/gb/tile_x023_y018.json.gz,TRUE,10702,414210
+tile_x023_y019,Great Britain,gb,-3.25,54.25,-3,54.5,terrain_tiles/gb/tile_x023_y019.json.gz,TRUE,8182,599646
+tile_x023_y020,Great Britain,gb,-3.25,54.5,-3,54.75,terrain_tiles/gb/tile_x023_y020.json.gz,TRUE,8677,531946
+tile_x023_y021,Great Britain,gb,-3.25,54.75,-3,55,terrain_tiles/gb/tile_x023_y021.json.gz,TRUE,4017,192526
+tile_x023_y022,Great Britain,gb,-3.25,55,-3,55.25,terrain_tiles/gb/tile_x023_y022.json.gz,TRUE,2045,149193
+tile_x023_y023,Great Britain,gb,-3.25,55.25,-3,55.5,terrain_tiles/gb/tile_x023_y023.json.gz,TRUE,1074,125782
+tile_x023_y024,Great Britain,gb,-3.25,55.5,-3,55.75,terrain_tiles/gb/tile_x023_y024.json.gz,TRUE,4222,264526
+tile_x023_y025,Great Britain,gb,-3.25,55.75,-3,56,terrain_tiles/gb/tile_x023_y025.json.gz,TRUE,48152,1636745
+tile_x023_y026,Great Britain,gb,-3.25,56,-3,56.25,terrain_tiles/gb/tile_x023_y026.json.gz,TRUE,19358,690266
+tile_x023_y027,Great Britain,gb,-3.25,56.25,-3,56.5,terrain_tiles/gb/tile_x023_y027.json.gz,TRUE,11585,465683
+tile_x023_y028,Great Britain,gb,-3.25,56.5,-3,56.75,terrain_tiles/gb/tile_x023_y028.json.gz,TRUE,3676,204036
+tile_x023_y029,Great Britain,gb,-3.25,56.75,-3,57,terrain_tiles/gb/tile_x023_y029.json.gz,TRUE,745,92957
+tile_x023_y030,Great Britain,gb,-3.25,57,-3,57.25,terrain_tiles/gb/tile_x023_y030.json.gz,TRUE,2252,182827
+tile_x023_y031,Great Britain,gb,-3.25,57.25,-3,57.5,terrain_tiles/gb/tile_x023_y031.json.gz,TRUE,1794,138334
+tile_x023_y032,Great Britain,gb,-3.25,57.5,-3,57.75,terrain_tiles/gb/tile_x023_y032.json.gz,TRUE,2919,171380
+tile_x023_y035,Great Britain,gb,-3.25,58.25,-3,58.5,terrain_tiles/gb/tile_x023_y035.json.gz,TRUE,1661,71241
+tile_x023_y036,Great Britain,gb,-3.25,58.5,-3,58.75,terrain_tiles/gb/tile_x023_y036.json.gz,TRUE,816,41771
+tile_x023_y037,Great Britain,gb,-3.25,58.75,-3,59,terrain_tiles/gb/tile_x023_y037.json.gz,TRUE,1868,80295
+tile_x023_y038,Great Britain,gb,-3.25,59,-3,59.25,terrain_tiles/gb/tile_x023_y038.json.gz,TRUE,1876,81806
+tile_x024_y004,Great Britain,gb,-3,50.5,-2.75,50.75,terrain_tiles/gb/tile_x024_y004.json.gz,TRUE,3639,140261
+tile_x024_y005,Great Britain,gb,-3,50.75,-2.75,51,terrain_tiles/gb/tile_x024_y005.json.gz,TRUE,12028,554153
+tile_x024_y006,Great Britain,gb,-3,51,-2.75,51.25,terrain_tiles/gb/tile_x024_y006.json.gz,TRUE,14060,561091
+tile_x024_y007,Great Britain,gb,-3,51.25,-2.75,51.5,terrain_tiles/gb/tile_x024_y007.json.gz,TRUE,29394,1012404
+tile_x024_y008,Great Britain,gb,-3,51.5,-2.75,51.75,terrain_tiles/gb/tile_x024_y008.json.gz,TRUE,16805,663858
+tile_x024_y009,Great Britain,gb,-3,51.75,-2.75,52,terrain_tiles/gb/tile_x024_y009.json.gz,TRUE,5419,317800
+tile_x024_y010,Great Britain,gb,-3,52,-2.75,52.25,terrain_tiles/gb/tile_x024_y010.json.gz,TRUE,5988,320037
+tile_x024_y011,Great Britain,gb,-3,52.25,-2.75,52.5,terrain_tiles/gb/tile_x024_y011.json.gz,TRUE,5064,298730
+tile_x024_y012,Great Britain,gb,-3,52.5,-2.75,52.75,terrain_tiles/gb/tile_x024_y012.json.gz,TRUE,14930,633237
+tile_x024_y013,Great Britain,gb,-3,52.75,-2.75,53,terrain_tiles/gb/tile_x024_y013.json.gz,TRUE,8411,399917
+tile_x024_y014,Great Britain,gb,-3,53,-2.75,53.25,terrain_tiles/gb/tile_x024_y014.json.gz,TRUE,24673,893491
+tile_x024_y015,Great Britain,gb,-3,53.25,-2.75,53.5,terrain_tiles/gb/tile_x024_y015.json.gz,TRUE,63800,2040869
+tile_x024_y016,Great Britain,gb,-3,53.5,-2.75,53.75,terrain_tiles/gb/tile_x024_y016.json.gz,TRUE,23970,863970
+tile_x024_y017,Great Britain,gb,-3,53.75,-2.75,54,terrain_tiles/gb/tile_x024_y017.json.gz,TRUE,16080,610128
+tile_x024_y018,Great Britain,gb,-3,54,-2.75,54.25,terrain_tiles/gb/tile_x024_y018.json.gz,TRUE,25789,848887
+tile_x024_y019,Great Britain,gb,-3,54.25,-2.75,54.5,terrain_tiles/gb/tile_x024_y019.json.gz,TRUE,11384,619922
+tile_x024_y020,Great Britain,gb,-3,54.5,-2.75,54.75,terrain_tiles/gb/tile_x024_y020.json.gz,TRUE,6813,376149
+tile_x024_y021,Great Britain,gb,-3,54.75,-2.75,55,terrain_tiles/gb/tile_x024_y021.json.gz,TRUE,11289,451489
+tile_x024_y022,Great Britain,gb,-3,55,-2.75,55.25,terrain_tiles/gb/tile_x024_y022.json.gz,TRUE,2723,195878
+tile_x024_y023,Great Britain,gb,-3,55.25,-2.75,55.5,terrain_tiles/gb/tile_x024_y023.json.gz,TRUE,3672,208595
+tile_x024_y024,Great Britain,gb,-3,55.5,-2.75,55.75,terrain_tiles/gb/tile_x024_y024.json.gz,TRUE,5131,286290
+tile_x024_y025,Great Britain,gb,-3,55.75,-2.75,56,terrain_tiles/gb/tile_x024_y025.json.gz,TRUE,8597,366410
+tile_x024_y026,Great Britain,gb,-3,56,-2.75,56.25,terrain_tiles/gb/tile_x024_y026.json.gz,TRUE,3691,158326
+tile_x024_y027,Great Britain,gb,-3,56.25,-2.75,56.5,terrain_tiles/gb/tile_x024_y027.json.gz,TRUE,20810,734487
+tile_x024_y028,Great Britain,gb,-3,56.5,-2.75,56.75,terrain_tiles/gb/tile_x024_y028.json.gz,TRUE,5776,259003
+tile_x024_y029,Great Britain,gb,-3,56.75,-2.75,57,terrain_tiles/gb/tile_x024_y029.json.gz,TRUE,1018,120137
+tile_x024_y030,Great Britain,gb,-3,57,-2.75,57.25,terrain_tiles/gb/tile_x024_y030.json.gz,TRUE,3631,248635
+tile_x024_y031,Great Britain,gb,-3,57.25,-2.75,57.5,terrain_tiles/gb/tile_x024_y031.json.gz,TRUE,2289,167294
+tile_x024_y032,Great Britain,gb,-3,57.5,-2.75,57.75,terrain_tiles/gb/tile_x024_y032.json.gz,TRUE,3981,186554
+tile_x024_y036,Great Britain,gb,-3,58.5,-2.75,58.75,terrain_tiles/gb/tile_x024_y036.json.gz,TRUE,77,3862
+tile_x024_y037,Great Britain,gb,-3,58.75,-2.75,59,terrain_tiles/gb/tile_x024_y037.json.gz,TRUE,4169,154921
+tile_x024_y038,Great Britain,gb,-3,59,-2.75,59.25,terrain_tiles/gb/tile_x024_y038.json.gz,TRUE,772,36838
+tile_x025_y004,Great Britain,gb,-2.75,50.5,-2.5,50.75,terrain_tiles/gb/tile_x025_y004.json.gz,TRUE,3376,161249
+tile_x025_y005,Great Britain,gb,-2.75,50.75,-2.5,51,terrain_tiles/gb/tile_x025_y005.json.gz,TRUE,12317,534335
+tile_x025_y006,Great Britain,gb,-2.75,51,-2.5,51.25,terrain_tiles/gb/tile_x025_y006.json.gz,TRUE,14607,619989
+tile_x025_y007,Great Britain,gb,-2.75,51.25,-2.5,51.5,terrain_tiles/gb/tile_x025_y007.json.gz,TRUE,49778,1688037
+tile_x025_y008,Great Britain,gb,-2.75,51.5,-2.5,51.75,terrain_tiles/gb/tile_x025_y008.json.gz,TRUE,29123,1055847
+tile_x025_y009,Great Britain,gb,-2.75,51.75,-2.5,52,terrain_tiles/gb/tile_x025_y009.json.gz,TRUE,13781,668159
+tile_x025_y010,Great Britain,gb,-2.75,52,-2.5,52.25,terrain_tiles/gb/tile_x025_y010.json.gz,TRUE,12181,530238
+tile_x025_y011,Great Britain,gb,-2.75,52.25,-2.5,52.5,terrain_tiles/gb/tile_x025_y011.json.gz,TRUE,6695,347333
+tile_x025_y012,Great Britain,gb,-2.75,52.5,-2.5,52.75,terrain_tiles/gb/tile_x025_y012.json.gz,TRUE,15232,593132
+tile_x025_y013,Great Britain,gb,-2.75,52.75,-2.5,53,terrain_tiles/gb/tile_x025_y013.json.gz,TRUE,11972,481111
+tile_x025_y014,Great Britain,gb,-2.75,53,-2.5,53.25,terrain_tiles/gb/tile_x025_y014.json.gz,TRUE,18704,723790
+tile_x025_y015,Great Britain,gb,-2.75,53.25,-2.5,53.5,terrain_tiles/gb/tile_x025_y015.json.gz,TRUE,69885,2291347
+tile_x025_y016,Great Britain,gb,-2.75,53.5,-2.5,53.75,terrain_tiles/gb/tile_x025_y016.json.gz,TRUE,45967,1651990
+tile_x025_y017,Great Britain,gb,-2.75,53.75,-2.5,54,terrain_tiles/gb/tile_x025_y017.json.gz,TRUE,17615,697383
+tile_x025_y018,Great Britain,gb,-2.75,54,-2.5,54.25,terrain_tiles/gb/tile_x025_y018.json.gz,TRUE,7964,392957
+tile_x025_y019,Great Britain,gb,-2.75,54.25,-2.5,54.5,terrain_tiles/gb/tile_x025_y019.json.gz,TRUE,8766,428433
+tile_x025_y020,Great Britain,gb,-2.75,54.5,-2.5,54.75,terrain_tiles/gb/tile_x025_y020.json.gz,TRUE,6952,326322
+tile_x025_y021,Great Britain,gb,-2.75,54.75,-2.5,55,terrain_tiles/gb/tile_x025_y021.json.gz,TRUE,3044,198119
+tile_x025_y022,Great Britain,gb,-2.75,55,-2.5,55.25,terrain_tiles/gb/tile_x025_y022.json.gz,TRUE,1312,123899
+tile_x025_y023,Great Britain,gb,-2.75,55.25,-2.5,55.5,terrain_tiles/gb/tile_x025_y023.json.gz,TRUE,3240,189820
+tile_x025_y024,Great Britain,gb,-2.75,55.5,-2.5,55.75,terrain_tiles/gb/tile_x025_y024.json.gz,TRUE,5951,284833
+tile_x025_y025,Great Britain,gb,-2.75,55.75,-2.5,56,terrain_tiles/gb/tile_x025_y025.json.gz,TRUE,3553,204084
+tile_x025_y026,Great Britain,gb,-2.75,56,-2.5,56.25,terrain_tiles/gb/tile_x025_y026.json.gz,TRUE,3384,135196
+tile_x025_y027,Great Britain,gb,-2.75,56.25,-2.5,56.5,terrain_tiles/gb/tile_x025_y027.json.gz,TRUE,2032,84060
+tile_x025_y028,Great Britain,gb,-2.75,56.5,-2.5,56.75,terrain_tiles/gb/tile_x025_y028.json.gz,TRUE,6887,275910
+tile_x025_y029,Great Britain,gb,-2.75,56.75,-2.5,57,terrain_tiles/gb/tile_x025_y029.json.gz,TRUE,2370,166164
+tile_x025_y030,Great Britain,gb,-2.75,57,-2.5,57.25,terrain_tiles/gb/tile_x025_y030.json.gz,TRUE,4647,290106
+tile_x025_y031,Great Britain,gb,-2.75,57.25,-2.5,57.5,terrain_tiles/gb/tile_x025_y031.json.gz,TRUE,2675,177273
+tile_x025_y032,Great Britain,gb,-2.75,57.5,-2.5,57.75,terrain_tiles/gb/tile_x025_y032.json.gz,TRUE,2497,133686
+tile_x025_y037,Great Britain,gb,-2.75,58.75,-2.5,59,terrain_tiles/gb/tile_x025_y037.json.gz,TRUE,170,7757
+tile_x025_y038,Great Britain,gb,-2.75,59,-2.5,59.25,terrain_tiles/gb/tile_x025_y038.json.gz,TRUE,547,24990
+tile_x026_y004,Great Britain,gb,-2.5,50.5,-2.25,50.75,terrain_tiles/gb/tile_x026_y004.json.gz,TRUE,15002,560267
+tile_x026_y005,Great Britain,gb,-2.5,50.75,-2.25,51,terrain_tiles/gb/tile_x026_y005.json.gz,TRUE,7917,383936
+tile_x026_y006,Great Britain,gb,-2.5,51,-2.25,51.25,terrain_tiles/gb/tile_x026_y006.json.gz,TRUE,12364,570446
+tile_x026_y007,Great Britain,gb,-2.5,51.25,-2.25,51.5,terrain_tiles/gb/tile_x026_y007.json.gz,TRUE,31104,1188561
+tile_x026_y008,Great Britain,gb,-2.5,51.5,-2.25,51.75,terrain_tiles/gb/tile_x026_y008.json.gz,TRUE,21938,869374
+tile_x026_y009,Great Britain,gb,-2.5,51.75,-2.25,52,terrain_tiles/gb/tile_x026_y009.json.gz,TRUE,17447,721201
+tile_x026_y010,Great Britain,gb,-2.5,52,-2.25,52.25,terrain_tiles/gb/tile_x026_y010.json.gz,TRUE,14573,655957
+tile_x026_y011,Great Britain,gb,-2.5,52.25,-2.25,52.5,terrain_tiles/gb/tile_x026_y011.json.gz,TRUE,12740,591042
+tile_x026_y012,Great Britain,gb,-2.5,52.5,-2.25,52.75,terrain_tiles/gb/tile_x026_y012.json.gz,TRUE,23425,879589
+tile_x026_y013,Great Britain,gb,-2.5,52.75,-2.25,53,terrain_tiles/gb/tile_x026_y013.json.gz,TRUE,8487,397104
+tile_x026_y014,Great Britain,gb,-2.5,53,-2.25,53.25,terrain_tiles/gb/tile_x026_y014.json.gz,TRUE,23875,908621
+tile_x026_y015,Great Britain,gb,-2.5,53.25,-2.25,53.5,terrain_tiles/gb/tile_x026_y015.json.gz,TRUE,62386,1977466
+tile_x026_y016,Great Britain,gb,-2.5,53.5,-2.25,53.75,terrain_tiles/gb/tile_x026_y016.json.gz,TRUE,59451,2023410
+tile_x026_y017,Great Britain,gb,-2.5,53.75,-2.25,54,terrain_tiles/gb/tile_x026_y017.json.gz,TRUE,21201,815207
+tile_x026_y018,Great Britain,gb,-2.5,54,-2.25,54.25,terrain_tiles/gb/tile_x026_y018.json.gz,TRUE,5366,300292
+tile_x026_y019,Great Britain,gb,-2.5,54.25,-2.25,54.5,terrain_tiles/gb/tile_x026_y019.json.gz,TRUE,4013,249929
+tile_x026_y020,Great Britain,gb,-2.5,54.5,-2.25,54.75,terrain_tiles/gb/tile_x026_y020.json.gz,TRUE,2832,178667
+tile_x026_y021,Great Britain,gb,-2.5,54.75,-2.25,55,terrain_tiles/gb/tile_x026_y021.json.gz,TRUE,3814,220814
+tile_x026_y022,Great Britain,gb,-2.5,55,-2.25,55.25,terrain_tiles/gb/tile_x026_y022.json.gz,TRUE,1434,121423
+tile_x026_y023,Great Britain,gb,-2.5,55.25,-2.25,55.5,terrain_tiles/gb/tile_x026_y023.json.gz,TRUE,1518,126366
+tile_x026_y024,Great Britain,gb,-2.5,55.5,-2.25,55.75,terrain_tiles/gb/tile_x026_y024.json.gz,TRUE,8496,335825
+tile_x026_y025,Great Britain,gb,-2.5,55.75,-2.25,56,terrain_tiles/gb/tile_x026_y025.json.gz,TRUE,2791,160748
+tile_x026_y028,Great Britain,gb,-2.5,56.5,-2.25,56.75,terrain_tiles/gb/tile_x026_y028.json.gz,TRUE,2165,76535
+tile_x026_y029,Great Britain,gb,-2.5,56.75,-2.25,57,terrain_tiles/gb/tile_x026_y029.json.gz,TRUE,3491,194569
+tile_x026_y030,Great Britain,gb,-2.5,57,-2.25,57.25,terrain_tiles/gb/tile_x026_y030.json.gz,TRUE,9379,429646
+tile_x026_y031,Great Britain,gb,-2.5,57.25,-2.25,57.5,terrain_tiles/gb/tile_x026_y031.json.gz,TRUE,5581,266001
+tile_x026_y032,Great Britain,gb,-2.5,57.5,-2.25,57.75,terrain_tiles/gb/tile_x026_y032.json.gz,TRUE,3042,151662
+tile_x027_y004,Great Britain,gb,-2.25,50.5,-2,50.75,terrain_tiles/gb/tile_x027_y004.json.gz,TRUE,11095,451223
+tile_x027_y005,Great Britain,gb,-2.25,50.75,-2,51,terrain_tiles/gb/tile_x027_y005.json.gz,TRUE,10736,462401
+tile_x027_y006,Great Britain,gb,-2.25,51,-2,51.25,terrain_tiles/gb/tile_x027_y006.json.gz,TRUE,9522,410756
+tile_x027_y007,Great Britain,gb,-2.25,51.25,-2,51.5,terrain_tiles/gb/tile_x027_y007.json.gz,TRUE,25970,968562
+tile_x027_y008,Great Britain,gb,-2.25,51.5,-2,51.75,terrain_tiles/gb/tile_x027_y008.json.gz,TRUE,14488,623922
+tile_x027_y009,Great Britain,gb,-2.25,51.75,-2,52,terrain_tiles/gb/tile_x027_y009.json.gz,TRUE,36437,1323530
+tile_x027_y010,Great Britain,gb,-2.25,52,-2,52.25,terrain_tiles/gb/tile_x027_y010.json.gz,TRUE,21600,816448
+tile_x027_y011,Great Britain,gb,-2.25,52.25,-2,52.5,terrain_tiles/gb/tile_x027_y011.json.gz,TRUE,40542,1412187
+tile_x027_y012,Great Britain,gb,-2.25,52.5,-2,52.75,terrain_tiles/gb/tile_x027_y012.json.gz,TRUE,60493,1957014
+tile_x027_y013,Great Britain,gb,-2.25,52.75,-2,53,terrain_tiles/gb/tile_x027_y013.json.gz,TRUE,25409,938309
+tile_x027_y014,Great Britain,gb,-2.25,53,-2,53.25,terrain_tiles/gb/tile_x027_y014.json.gz,TRUE,31917,1200080
+tile_x027_y015,Great Britain,gb,-2.25,53.25,-2,53.5,terrain_tiles/gb/tile_x027_y015.json.gz,TRUE,92318,2806760
+tile_x027_y016,Great Britain,gb,-2.25,53.5,-2,53.75,terrain_tiles/gb/tile_x027_y016.json.gz,TRUE,74414,2356394
+tile_x027_y017,Great Britain,gb,-2.25,53.75,-2,54,terrain_tiles/gb/tile_x027_y017.json.gz,TRUE,20747,811169
+tile_x027_y018,Great Britain,gb,-2.25,54,-2,54.25,terrain_tiles/gb/tile_x027_y018.json.gz,TRUE,3911,252048
+tile_x027_y019,Great Britain,gb,-2.25,54.25,-2,54.5,terrain_tiles/gb/tile_x027_y019.json.gz,TRUE,3313,226460
+tile_x027_y020,Great Britain,gb,-2.25,54.5,-2,54.75,terrain_tiles/gb/tile_x027_y020.json.gz,TRUE,4390,246238
+tile_x027_y021,Great Britain,gb,-2.25,54.75,-2,55,terrain_tiles/gb/tile_x027_y021.json.gz,TRUE,4655,253243
+tile_x027_y022,Great Britain,gb,-2.25,55,-2,55.25,terrain_tiles/gb/tile_x027_y022.json.gz,TRUE,2383,150509
+tile_x027_y023,Great Britain,gb,-2.25,55.25,-2,55.5,terrain_tiles/gb/tile_x027_y023.json.gz,TRUE,1401,132959
+tile_x027_y024,Great Britain,gb,-2.25,55.5,-2,55.75,terrain_tiles/gb/tile_x027_y024.json.gz,TRUE,2953,186014
+tile_x027_y025,Great Britain,gb,-2.25,55.75,-2,56,terrain_tiles/gb/tile_x027_y025.json.gz,TRUE,4108,181452
+tile_x027_y029,Great Britain,gb,-2.25,56.75,-2,57,terrain_tiles/gb/tile_x027_y029.json.gz,TRUE,1889,76325
+tile_x027_y030,Great Britain,gb,-2.25,57,-2,57.25,terrain_tiles/gb/tile_x027_y030.json.gz,TRUE,33213,1135765
+tile_x027_y031,Great Britain,gb,-2.25,57.25,-2,57.5,terrain_tiles/gb/tile_x027_y031.json.gz,TRUE,5149,244361
+tile_x027_y032,Great Britain,gb,-2.25,57.5,-2,57.75,terrain_tiles/gb/tile_x027_y032.json.gz,TRUE,4011,185622
+tile_x028_y004,Great Britain,gb,-2,50.5,-1.75,50.75,terrain_tiles/gb/tile_x028_y004.json.gz,TRUE,19241,640116
+tile_x028_y005,Great Britain,gb,-2,50.75,-1.75,51,terrain_tiles/gb/tile_x028_y005.json.gz,TRUE,22641,897160
+tile_x028_y006,Great Britain,gb,-2,51,-1.75,51.25,terrain_tiles/gb/tile_x028_y006.json.gz,TRUE,14033,533083
+tile_x028_y007,Great Britain,gb,-2,51.25,-1.75,51.5,terrain_tiles/gb/tile_x028_y007.json.gz,TRUE,12516,487900
+tile_x028_y008,Great Britain,gb,-2,51.5,-1.75,51.75,terrain_tiles/gb/tile_x028_y008.json.gz,TRUE,36935,1282852
+tile_x028_y009,Great Britain,gb,-2,51.75,-1.75,52,terrain_tiles/gb/tile_x028_y009.json.gz,TRUE,6302,304723
+tile_x028_y010,Great Britain,gb,-2,52,-1.75,52.25,terrain_tiles/gb/tile_x028_y010.json.gz,TRUE,14824,611301
+tile_x028_y011,Great Britain,gb,-2,52.25,-1.75,52.5,terrain_tiles/gb/tile_x028_y011.json.gz,TRUE,62950,2104898
+tile_x028_y012,Great Britain,gb,-2,52.5,-1.75,52.75,terrain_tiles/gb/tile_x028_y012.json.gz,TRUE,51006,1735118
+tile_x028_y013,Great Britain,gb,-2,52.75,-1.75,53,terrain_tiles/gb/tile_x028_y013.json.gz,TRUE,12900,542938
+tile_x028_y014,Great Britain,gb,-2,53,-1.75,53.25,terrain_tiles/gb/tile_x028_y014.json.gz,TRUE,11495,541738
+tile_x028_y015,Great Britain,gb,-2,53.25,-1.75,53.5,terrain_tiles/gb/tile_x028_y015.json.gz,TRUE,14167,640688
+tile_x028_y016,Great Britain,gb,-2,53.5,-1.75,53.75,terrain_tiles/gb/tile_x028_y016.json.gz,TRUE,36550,1375501
+tile_x028_y017,Great Britain,gb,-2,53.75,-1.75,54,terrain_tiles/gb/tile_x028_y017.json.gz,TRUE,33221,1270837
+tile_x028_y018,Great Britain,gb,-2,54,-1.75,54.25,terrain_tiles/gb/tile_x028_y018.json.gz,TRUE,3556,241767
+tile_x028_y019,Great Britain,gb,-2,54.25,-1.75,54.5,terrain_tiles/gb/tile_x028_y019.json.gz,TRUE,5120,300434
+tile_x028_y020,Great Britain,gb,-2,54.5,-1.75,54.75,terrain_tiles/gb/tile_x028_y020.json.gz,TRUE,7299,348514
+tile_x028_y021,Great Britain,gb,-2,54.75,-1.75,55,terrain_tiles/gb/tile_x028_y021.json.gz,TRUE,11713,497804
+tile_x028_y022,Great Britain,gb,-2,55,-1.75,55.25,terrain_tiles/gb/tile_x028_y022.json.gz,TRUE,3065,167957
+tile_x028_y023,Great Britain,gb,-2,55.25,-1.75,55.5,terrain_tiles/gb/tile_x028_y023.json.gz,TRUE,2670,180189
+tile_x028_y024,Great Britain,gb,-2,55.5,-1.75,55.75,terrain_tiles/gb/tile_x028_y024.json.gz,TRUE,2257,134161
+tile_x028_y025,Great Britain,gb,-2,55.75,-1.75,56,terrain_tiles/gb/tile_x028_y025.json.gz,TRUE,334,12992
+tile_x028_y031,Great Britain,gb,-2,57.25,-1.75,57.5,terrain_tiles/gb/tile_x028_y031.json.gz,TRUE,2236,108994
+tile_x028_y032,Great Britain,gb,-2,57.5,-1.75,57.75,terrain_tiles/gb/tile_x028_y032.json.gz,TRUE,3354,144030
+tile_x029_y004,Great Britain,gb,-1.75,50.5,-1.5,50.75,terrain_tiles/gb/tile_x029_y004.json.gz,TRUE,6066,213345
+tile_x029_y005,Great Britain,gb,-1.75,50.75,-1.5,51,terrain_tiles/gb/tile_x029_y005.json.gz,TRUE,22944,940552
+tile_x029_y006,Great Britain,gb,-1.75,51,-1.5,51.25,terrain_tiles/gb/tile_x029_y006.json.gz,TRUE,13303,526880
+tile_x029_y007,Great Britain,gb,-1.75,51.25,-1.5,51.5,terrain_tiles/gb/tile_x029_y007.json.gz,TRUE,9043,396117
+tile_x029_y008,Great Britain,gb,-1.75,51.5,-1.5,51.75,terrain_tiles/gb/tile_x029_y008.json.gz,TRUE,14860,574627
+tile_x029_y009,Great Britain,gb,-1.75,51.75,-1.5,52,terrain_tiles/gb/tile_x029_y009.json.gz,TRUE,11143,445921
+tile_x029_y010,Great Britain,gb,-1.75,52,-1.5,52.25,terrain_tiles/gb/tile_x029_y010.json.gz,TRUE,11802,487040
+tile_x029_y011,Great Britain,gb,-1.75,52.25,-1.5,52.5,terrain_tiles/gb/tile_x029_y011.json.gz,TRUE,53086,1715362
+tile_x029_y012,Great Britain,gb,-1.75,52.5,-1.5,52.75,terrain_tiles/gb/tile_x029_y012.json.gz,TRUE,21374,827539
+tile_x029_y013,Great Britain,gb,-1.75,52.75,-1.5,53,terrain_tiles/gb/tile_x029_y013.json.gz,TRUE,27368,1006689
+tile_x029_y014,Great Britain,gb,-1.75,53,-1.5,53.25,terrain_tiles/gb/tile_x029_y014.json.gz,TRUE,17165,719003
+tile_x029_y015,Great Britain,gb,-1.75,53.25,-1.5,53.5,terrain_tiles/gb/tile_x029_y015.json.gz,TRUE,18776,840308
+tile_x029_y016,Great Britain,gb,-1.75,53.5,-1.5,53.75,terrain_tiles/gb/tile_x029_y016.json.gz,TRUE,40101,1460644
+tile_x029_y017,Great Britain,gb,-1.75,53.75,-1.5,54,terrain_tiles/gb/tile_x029_y017.json.gz,TRUE,64659,2175312
+tile_x029_y018,Great Britain,gb,-1.75,54,-1.5,54.25,terrain_tiles/gb/tile_x029_y018.json.gz,TRUE,13039,552329
+tile_x029_y019,Great Britain,gb,-1.75,54.25,-1.5,54.5,terrain_tiles/gb/tile_x029_y019.json.gz,TRUE,9272,393559
+tile_x029_y020,Great Britain,gb,-1.75,54.5,-1.5,54.75,terrain_tiles/gb/tile_x029_y020.json.gz,TRUE,23199,843643
+tile_x029_y021,Great Britain,gb,-1.75,54.75,-1.5,55,terrain_tiles/gb/tile_x029_y021.json.gz,TRUE,66130,2200096
+tile_x029_y022,Great Britain,gb,-1.75,55,-1.5,55.25,terrain_tiles/gb/tile_x029_y022.json.gz,TRUE,35827,1253932
+tile_x029_y023,Great Britain,gb,-1.75,55.25,-1.5,55.5,terrain_tiles/gb/tile_x029_y023.json.gz,TRUE,5577,256739
+tile_x029_y024,Great Britain,gb,-1.75,55.5,-1.5,55.75,terrain_tiles/gb/tile_x029_y024.json.gz,TRUE,1261,63436
+tile_x030_y004,Great Britain,gb,-1.5,50.5,-1.25,50.75,terrain_tiles/gb/tile_x030_y004.json.gz,TRUE,12129,456718
+tile_x030_y005,Great Britain,gb,-1.5,50.75,-1.25,51,terrain_tiles/gb/tile_x030_y005.json.gz,TRUE,69895,2198949
+tile_x030_y006,Great Britain,gb,-1.5,51,-1.25,51.25,terrain_tiles/gb/tile_x030_y006.json.gz,TRUE,23296,834515
+tile_x030_y007,Great Britain,gb,-1.5,51.25,-1.25,51.5,terrain_tiles/gb/tile_x030_y007.json.gz,TRUE,14278,578727
+tile_x030_y008,Great Britain,gb,-1.5,51.5,-1.25,51.75,terrain_tiles/gb/tile_x030_y008.json.gz,TRUE,22899,801514
+tile_x030_y009,Great Britain,gb,-1.5,51.75,-1.25,52,terrain_tiles/gb/tile_x030_y009.json.gz,TRUE,21300,760876
+tile_x030_y010,Great Britain,gb,-1.5,52,-1.25,52.25,terrain_tiles/gb/tile_x030_y010.json.gz,TRUE,15376,604920
+tile_x030_y011,Great Britain,gb,-1.5,52.25,-1.25,52.5,terrain_tiles/gb/tile_x030_y011.json.gz,TRUE,27692,999233
+tile_x030_y012,Great Britain,gb,-1.5,52.5,-1.25,52.75,terrain_tiles/gb/tile_x030_y012.json.gz,TRUE,24467,918473
+tile_x030_y013,Great Britain,gb,-1.5,52.75,-1.25,53,terrain_tiles/gb/tile_x030_y013.json.gz,TRUE,51098,1697056
+tile_x030_y014,Great Britain,gb,-1.5,53,-1.25,53.25,terrain_tiles/gb/tile_x030_y014.json.gz,TRUE,40796,1414139
+tile_x030_y015,Great Britain,gb,-1.5,53.25,-1.25,53.5,terrain_tiles/gb/tile_x030_y015.json.gz,TRUE,71239,2376608
+tile_x030_y016,Great Britain,gb,-1.5,53.5,-1.25,53.75,terrain_tiles/gb/tile_x030_y016.json.gz,TRUE,42634,1518349
+tile_x030_y017,Great Britain,gb,-1.5,53.75,-1.25,54,terrain_tiles/gb/tile_x030_y017.json.gz,TRUE,27755,1012639
+tile_x030_y018,Great Britain,gb,-1.5,54,-1.25,54.25,terrain_tiles/gb/tile_x030_y018.json.gz,TRUE,10060,400988
+tile_x030_y019,Great Britain,gb,-1.5,54.25,-1.25,54.5,terrain_tiles/gb/tile_x030_y019.json.gz,TRUE,7795,353068
+tile_x030_y020,Great Britain,gb,-1.5,54.5,-1.25,54.75,terrain_tiles/gb/tile_x030_y020.json.gz,TRUE,30966,1078140
+tile_x030_y021,Great Britain,gb,-1.5,54.75,-1.25,55,terrain_tiles/gb/tile_x030_y021.json.gz,TRUE,37257,1242886
+tile_x030_y022,Great Britain,gb,-1.5,55,-1.25,55.25,terrain_tiles/gb/tile_x030_y022.json.gz,TRUE,7595,244727
+tile_x031_y004,Great Britain,gb,-1.25,50.5,-1,50.75,terrain_tiles/gb/tile_x031_y004.json.gz,TRUE,13888,470719
+tile_x031_y005,Great Britain,gb,-1.25,50.75,-1,51,terrain_tiles/gb/tile_x031_y005.json.gz,TRUE,39648,1355440
+tile_x031_y006,Great Britain,gb,-1.25,51,-1,51.25,terrain_tiles/gb/tile_x031_y006.json.gz,TRUE,12670,507893
+tile_x031_y007,Great Britain,gb,-1.25,51.25,-1,51.5,terrain_tiles/gb/tile_x031_y007.json.gz,TRUE,34431,1194439
+tile_x031_y008,Great Britain,gb,-1.25,51.5,-1,51.75,terrain_tiles/gb/tile_x031_y008.json.gz,TRUE,21808,797036
+tile_x031_y009,Great Britain,gb,-1.25,51.75,-1,52,terrain_tiles/gb/tile_x031_y009.json.gz,TRUE,21156,723635
+tile_x031_y010,Great Britain,gb,-1.25,52,-1,52.25,terrain_tiles/gb/tile_x031_y010.json.gz,TRUE,13400,510023
+tile_x031_y011,Great Britain,gb,-1.25,52.25,-1,52.5,terrain_tiles/gb/tile_x031_y011.json.gz,TRUE,14522,565793
+tile_x031_y012,Great Britain,gb,-1.25,52.5,-1,52.75,terrain_tiles/gb/tile_x031_y012.json.gz,TRUE,43595,1517136
+tile_x031_y013,Great Britain,gb,-1.25,52.75,-1,53,terrain_tiles/gb/tile_x031_y013.json.gz,TRUE,63112,1975539
+tile_x031_y014,Great Britain,gb,-1.25,53,-1,53.25,terrain_tiles/gb/tile_x031_y014.json.gz,TRUE,42212,1382884
+tile_x031_y015,Great Britain,gb,-1.25,53.25,-1,53.5,terrain_tiles/gb/tile_x031_y015.json.gz,TRUE,18336,700495
+tile_x031_y016,Great Britain,gb,-1.25,53.5,-1,53.75,terrain_tiles/gb/tile_x031_y016.json.gz,TRUE,16746,629840
+tile_x031_y017,Great Britain,gb,-1.25,53.75,-1,54,terrain_tiles/gb/tile_x031_y017.json.gz,TRUE,29420,1004537
+tile_x031_y018,Great Britain,gb,-1.25,54,-1,54.25,terrain_tiles/gb/tile_x031_y018.json.gz,TRUE,9966,405127
+tile_x031_y019,Great Britain,gb,-1.25,54.25,-1,54.5,terrain_tiles/gb/tile_x031_y019.json.gz,TRUE,5589,319345
+tile_x031_y020,Great Britain,gb,-1.25,54.5,-1,54.75,terrain_tiles/gb/tile_x031_y020.json.gz,TRUE,26074,862786
+tile_x032_y004,Great Britain,gb,-1,50.5,-0.75,50.75,terrain_tiles/gb/tile_x032_y004.json.gz,TRUE,884,31578
+tile_x032_y005,Great Britain,gb,-1,50.75,-0.75,51,terrain_tiles/gb/tile_x032_y005.json.gz,TRUE,22461,848210
+tile_x032_y006,Great Britain,gb,-1,51,-0.75,51.25,terrain_tiles/gb/tile_x032_y006.json.gz,TRUE,25790,1014841
+tile_x032_y007,Great Britain,gb,-1,51.25,-0.75,51.5,terrain_tiles/gb/tile_x032_y007.json.gz,TRUE,73100,2335301
+tile_x032_y008,Great Britain,gb,-1,51.5,-0.75,51.75,terrain_tiles/gb/tile_x032_y008.json.gz,TRUE,20870,833396
+tile_x032_y009,Great Britain,gb,-1,51.75,-0.75,52,terrain_tiles/gb/tile_x032_y009.json.gz,TRUE,24603,885733
+tile_x032_y010,Great Britain,gb,-1,52,-0.75,52.25,terrain_tiles/gb/tile_x032_y010.json.gz,TRUE,40102,1375907
+tile_x032_y011,Great Britain,gb,-1,52.25,-0.75,52.5,terrain_tiles/gb/tile_x032_y011.json.gz,TRUE,19402,701095
+tile_x032_y012,Great Britain,gb,-1,52.5,-0.75,52.75,terrain_tiles/gb/tile_x032_y012.json.gz,TRUE,4776,242582
+tile_x032_y013,Great Britain,gb,-1,52.75,-0.75,53,terrain_tiles/gb/tile_x032_y013.json.gz,TRUE,12209,468761
+tile_x032_y014,Great Britain,gb,-1,53,-0.75,53.25,terrain_tiles/gb/tile_x032_y014.json.gz,TRUE,15932,571146
+tile_x032_y015,Great Britain,gb,-1,53.25,-0.75,53.5,terrain_tiles/gb/tile_x032_y015.json.gz,TRUE,9365,365300
+tile_x032_y016,Great Britain,gb,-1,53.5,-0.75,53.75,terrain_tiles/gb/tile_x032_y016.json.gz,TRUE,7566,303131
+tile_x032_y017,Great Britain,gb,-1,53.75,-0.75,54,terrain_tiles/gb/tile_x032_y017.json.gz,TRUE,7219,309733
+tile_x032_y018,Great Britain,gb,-1,54,-0.75,54.25,terrain_tiles/gb/tile_x032_y018.json.gz,TRUE,8558,355673
+tile_x032_y019,Great Britain,gb,-1,54.25,-0.75,54.5,terrain_tiles/gb/tile_x032_y019.json.gz,TRUE,6011,324125
+tile_x032_y020,Great Britain,gb,-1,54.5,-0.75,54.75,terrain_tiles/gb/tile_x032_y020.json.gz,TRUE,3359,141709
+tile_x033_y005,Great Britain,gb,-0.75,50.75,-0.5,51,terrain_tiles/gb/tile_x033_y005.json.gz,TRUE,18705,740486
+tile_x033_y006,Great Britain,gb,-0.75,51,-0.5,51.25,terrain_tiles/gb/tile_x033_y006.json.gz,TRUE,26330,1033803
+tile_x033_y007,Great Britain,gb,-0.75,51.25,-0.5,51.5,terrain_tiles/gb/tile_x033_y007.json.gz,TRUE,64360,2150001
+tile_x033_y008,Great Britain,gb,-0.75,51.5,-0.5,51.75,terrain_tiles/gb/tile_x033_y008.json.gz,TRUE,37653,1385922
+tile_x033_y009,Great Britain,gb,-0.75,51.75,-0.5,52,terrain_tiles/gb/tile_x033_y009.json.gz,TRUE,27753,1030756
+tile_x033_y010,Great Britain,gb,-0.75,52,-0.5,52.25,terrain_tiles/gb/tile_x033_y010.json.gz,TRUE,29758,1091858
+tile_x033_y011,Great Britain,gb,-0.75,52.25,-0.5,52.5,terrain_tiles/gb/tile_x033_y011.json.gz,TRUE,32719,1062089
+tile_x033_y012,Great Britain,gb,-0.75,52.5,-0.5,52.75,terrain_tiles/gb/tile_x033_y012.json.gz,TRUE,9343,388599
+tile_x033_y013,Great Britain,gb,-0.75,52.75,-0.5,53,terrain_tiles/gb/tile_x033_y013.json.gz,TRUE,8890,353707
+tile_x033_y014,Great Britain,gb,-0.75,53,-0.5,53.25,terrain_tiles/gb/tile_x033_y014.json.gz,TRUE,17217,591746
+tile_x033_y015,Great Britain,gb,-0.75,53.25,-0.5,53.5,terrain_tiles/gb/tile_x033_y015.json.gz,TRUE,5164,217204
+tile_x033_y016,Great Britain,gb,-0.75,53.5,-0.5,53.75,terrain_tiles/gb/tile_x033_y016.json.gz,TRUE,11655,453770
+tile_x033_y017,Great Britain,gb,-0.75,53.75,-0.5,54,terrain_tiles/gb/tile_x033_y017.json.gz,TRUE,4349,202575
+tile_x033_y018,Great Britain,gb,-0.75,54,-0.5,54.25,terrain_tiles/gb/tile_x033_y018.json.gz,TRUE,3197,167235
+tile_x033_y019,Great Britain,gb,-0.75,54.25,-0.5,54.5,terrain_tiles/gb/tile_x033_y019.json.gz,TRUE,6525,341011
+tile_x033_y020,Great Britain,gb,-0.75,54.5,-0.5,54.75,terrain_tiles/gb/tile_x033_y020.json.gz,TRUE,233,13063
+tile_x034_y005,Great Britain,gb,-0.5,50.75,-0.25,51,terrain_tiles/gb/tile_x034_y005.json.gz,TRUE,22064,812357
+tile_x034_y006,Great Britain,gb,-0.5,51,-0.25,51.25,terrain_tiles/gb/tile_x034_y006.json.gz,TRUE,32245,1247571
+tile_x034_y007,Great Britain,gb,-0.5,51.25,-0.25,51.5,terrain_tiles/gb/tile_x034_y007.json.gz,TRUE,90797,2897481
+tile_x034_y008,Great Britain,gb,-0.5,51.5,-0.25,51.75,terrain_tiles/gb/tile_x034_y008.json.gz,TRUE,85369,2740470
+tile_x034_y009,Great Britain,gb,-0.5,51.75,-0.25,52,terrain_tiles/gb/tile_x034_y009.json.gz,TRUE,35597,1247881
+tile_x034_y010,Great Britain,gb,-0.5,52,-0.25,52.25,terrain_tiles/gb/tile_x034_y010.json.gz,TRUE,28517,1041001
+tile_x034_y011,Great Britain,gb,-0.5,52.25,-0.25,52.5,terrain_tiles/gb/tile_x034_y011.json.gz,TRUE,7510,330743
+tile_x034_y012,Great Britain,gb,-0.5,52.5,-0.25,52.75,terrain_tiles/gb/tile_x034_y012.json.gz,TRUE,23579,828380
+tile_x034_y013,Great Britain,gb,-0.5,52.75,-0.25,53,terrain_tiles/gb/tile_x034_y013.json.gz,TRUE,11568,400982
+tile_x034_y014,Great Britain,gb,-0.5,53,-0.25,53.25,terrain_tiles/gb/tile_x034_y014.json.gz,TRUE,8757,339836
+tile_x034_y015,Great Britain,gb,-0.5,53.25,-0.25,53.5,terrain_tiles/gb/tile_x034_y015.json.gz,TRUE,6008,254125
+tile_x034_y016,Great Britain,gb,-0.5,53.5,-0.25,53.75,terrain_tiles/gb/tile_x034_y016.json.gz,TRUE,12073,435256
+tile_x034_y017,Great Britain,gb,-0.5,53.75,-0.25,54,terrain_tiles/gb/tile_x034_y017.json.gz,TRUE,21805,757227
+tile_x034_y018,Great Britain,gb,-0.5,54,-0.25,54.25,terrain_tiles/gb/tile_x034_y018.json.gz,TRUE,7752,304713
+tile_x034_y019,Great Britain,gb,-0.5,54.25,-0.25,54.5,terrain_tiles/gb/tile_x034_y019.json.gz,TRUE,4969,193690
+tile_x035_y005,Great Britain,gb,-0.25,50.75,0,51,terrain_tiles/gb/tile_x035_y005.json.gz,TRUE,37811,1273420
+tile_x035_y006,Great Britain,gb,-0.25,51,0,51.25,terrain_tiles/gb/tile_x035_y006.json.gz,TRUE,49356,1713932
+tile_x035_y007,Great Britain,gb,-0.25,51.25,0,51.5,terrain_tiles/gb/tile_x035_y007.json.gz,TRUE,152802,4374652
+tile_x035_y008,Great Britain,gb,-0.25,51.5,0,51.75,terrain_tiles/gb/tile_x035_y008.json.gz,TRUE,201820,5513879
+tile_x035_y009,Great Britain,gb,-0.25,51.75,0,52,terrain_tiles/gb/tile_x035_y009.json.gz,TRUE,45071,1547232
+tile_x035_y010,Great Britain,gb,-0.25,52,0,52.25,terrain_tiles/gb/tile_x035_y010.json.gz,TRUE,18775,671798
+tile_x035_y011,Great Britain,gb,-0.25,52.25,0,52.5,terrain_tiles/gb/tile_x035_y011.json.gz,TRUE,17466,635676
+tile_x035_y012,Great Britain,gb,-0.25,52.5,0,52.75,terrain_tiles/gb/tile_x035_y012.json.gz,TRUE,11850,414712
+tile_x035_y013,Great Britain,gb,-0.25,52.75,0,53,terrain_tiles/gb/tile_x035_y013.json.gz,TRUE,11680,460802
+tile_x035_y014,Great Britain,gb,-0.25,53,0,53.25,terrain_tiles/gb/tile_x035_y014.json.gz,TRUE,9414,365581
+tile_x035_y015,Great Britain,gb,-0.25,53.25,0,53.5,terrain_tiles/gb/tile_x035_y015.json.gz,TRUE,5269,226677
+tile_x035_y016,Great Britain,gb,-0.25,53.5,0,53.75,terrain_tiles/gb/tile_x035_y016.json.gz,TRUE,15297,543482
+tile_x035_y017,Great Britain,gb,-0.25,53.75,0,54,terrain_tiles/gb/tile_x035_y017.json.gz,TRUE,3258,146641
+tile_x035_y018,Great Britain,gb,-0.25,54,0,54.25,terrain_tiles/gb/tile_x035_y018.json.gz,TRUE,3656,132134
+tile_x036_y004,Great Britain,gb,0,50.5,0.25,50.75,terrain_tiles/gb/tile_x036_y004.json.gz,TRUE,224,9115
+tile_x036_y005,Great Britain,gb,0,50.75,0.25,51,terrain_tiles/gb/tile_x036_y005.json.gz,TRUE,17277,687366
+tile_x036_y006,Great Britain,gb,0,51,0.25,51.25,terrain_tiles/gb/tile_x036_y006.json.gz,TRUE,16434,715526
+tile_x036_y007,Great Britain,gb,0,51.25,0.25,51.5,terrain_tiles/gb/tile_x036_y007.json.gz,TRUE,79003,2444220
+tile_x036_y008,Great Britain,gb,0,51.5,0.25,51.75,terrain_tiles/gb/tile_x036_y008.json.gz,TRUE,79060,2376559
+tile_x036_y009,Great Britain,gb,0,51.75,0.25,52,terrain_tiles/gb/tile_x036_y009.json.gz,TRUE,32461,1174660
+tile_x036_y010,Great Britain,gb,0,52,0.25,52.25,terrain_tiles/gb/tile_x036_y010.json.gz,TRUE,36586,1186234
+tile_x036_y011,Great Britain,gb,0,52.25,0.25,52.5,terrain_tiles/gb/tile_x036_y011.json.gz,TRUE,12418,458529
+tile_x036_y012,Great Britain,gb,0,52.5,0.25,52.75,terrain_tiles/gb/tile_x036_y012.json.gz,TRUE,10922,380564
+tile_x036_y013,Great Britain,gb,0,52.75,0.25,53,terrain_tiles/gb/tile_x036_y013.json.gz,TRUE,3909,168853
+tile_x036_y014,Great Britain,gb,0,53,0.25,53.25,terrain_tiles/gb/tile_x036_y014.json.gz,TRUE,5037,230155
+tile_x036_y015,Great Britain,gb,0,53.25,0.25,53.5,terrain_tiles/gb/tile_x036_y015.json.gz,TRUE,4882,216753
+tile_x036_y016,Great Britain,gb,0,53.5,0.25,53.75,terrain_tiles/gb/tile_x036_y016.json.gz,TRUE,1613,62933
+tile_x036_y017,Great Britain,gb,0,53.75,0.25,54,terrain_tiles/gb/tile_x036_y017.json.gz,TRUE,3,386
+tile_x037_y004,Great Britain,gb,0.25,50.5,0.5,50.75,terrain_tiles/gb/tile_x037_y004.json.gz,TRUE,125,5452
+tile_x037_y005,Great Britain,gb,0.25,50.75,0.5,51,terrain_tiles/gb/tile_x037_y005.json.gz,TRUE,19861,741404
+tile_x037_y006,Great Britain,gb,0.25,51,0.5,51.25,terrain_tiles/gb/tile_x037_y006.json.gz,TRUE,15405,653953
+tile_x037_y007,Great Britain,gb,0.25,51.25,0.5,51.5,terrain_tiles/gb/tile_x037_y007.json.gz,TRUE,43495,1518092
+tile_x037_y008,Great Britain,gb,0.25,51.5,0.5,51.75,terrain_tiles/gb/tile_x037_y008.json.gz,TRUE,34248,1244054
+tile_x037_y009,Great Britain,gb,0.25,51.75,0.5,52,terrain_tiles/gb/tile_x037_y009.json.gz,TRUE,13896,601353
+tile_x037_y010,Great Britain,gb,0.25,52,0.5,52.25,terrain_tiles/gb/tile_x037_y010.json.gz,TRUE,11939,465460
+tile_x037_y011,Great Britain,gb,0.25,52.25,0.5,52.5,terrain_tiles/gb/tile_x037_y011.json.gz,TRUE,12736,458652
+tile_x037_y012,Great Britain,gb,0.25,52.5,0.5,52.75,terrain_tiles/gb/tile_x037_y012.json.gz,TRUE,9039,338182
+tile_x037_y013,Great Britain,gb,0.25,52.75,0.5,53,terrain_tiles/gb/tile_x037_y013.json.gz,TRUE,7003,243275
+tile_x037_y014,Great Britain,gb,0.25,53,0.5,53.25,terrain_tiles/gb/tile_x037_y014.json.gz,TRUE,5471,189197
+tile_x037_y015,Great Britain,gb,0.25,53.25,0.5,53.5,terrain_tiles/gb/tile_x037_y015.json.gz,TRUE,2067,68360
+tile_x038_y005,Great Britain,gb,0.5,50.75,0.75,51,terrain_tiles/gb/tile_x038_y005.json.gz,TRUE,14422,544990
+tile_x038_y006,Great Britain,gb,0.5,51,0.75,51.25,terrain_tiles/gb/tile_x038_y006.json.gz,TRUE,12267,524054
+tile_x038_y007,Great Britain,gb,0.5,51.25,0.75,51.5,terrain_tiles/gb/tile_x038_y007.json.gz,TRUE,31884,1108397
+tile_x038_y008,Great Britain,gb,0.5,51.5,0.75,51.75,terrain_tiles/gb/tile_x038_y008.json.gz,TRUE,30507,1086131
+tile_x038_y009,Great Britain,gb,0.5,51.75,0.75,52,terrain_tiles/gb/tile_x038_y009.json.gz,TRUE,17903,743859
+tile_x038_y010,Great Britain,gb,0.5,52,0.75,52.25,terrain_tiles/gb/tile_x038_y010.json.gz,TRUE,12416,511670
+tile_x038_y011,Great Britain,gb,0.5,52.25,0.75,52.5,terrain_tiles/gb/tile_x038_y011.json.gz,TRUE,17575,615523
+tile_x038_y012,Great Britain,gb,0.5,52.5,0.75,52.75,terrain_tiles/gb/tile_x038_y012.json.gz,TRUE,6813,276848
+tile_x038_y013,Great Britain,gb,0.5,52.75,0.75,53,terrain_tiles/gb/tile_x038_y013.json.gz,TRUE,5488,229225
+tile_x039_y005,Great Britain,gb,0.75,50.75,1,51,terrain_tiles/gb/tile_x039_y005.json.gz,TRUE,3116,118503
+tile_x039_y006,Great Britain,gb,0.75,51,1,51.25,terrain_tiles/gb/tile_x039_y006.json.gz,TRUE,25880,887182
+tile_x039_y007,Great Britain,gb,0.75,51.25,1,51.5,terrain_tiles/gb/tile_x039_y007.json.gz,TRUE,10055,396892
+tile_x039_y008,Great Britain,gb,0.75,51.5,1,51.75,terrain_tiles/gb/tile_x039_y008.json.gz,TRUE,5726,233829
+tile_x039_y009,Great Britain,gb,0.75,51.75,1,52,terrain_tiles/gb/tile_x039_y009.json.gz,TRUE,23273,872264
+tile_x039_y010,Great Britain,gb,0.75,52,1,52.25,terrain_tiles/gb/tile_x039_y010.json.gz,TRUE,13733,566375
+tile_x039_y011,Great Britain,gb,0.75,52.25,1,52.5,terrain_tiles/gb/tile_x039_y011.json.gz,TRUE,11792,452688
+tile_x039_y012,Great Britain,gb,0.75,52.5,1,52.75,terrain_tiles/gb/tile_x039_y012.json.gz,TRUE,11469,448035
+tile_x039_y013,Great Britain,gb,0.75,52.75,1,53,terrain_tiles/gb/tile_x039_y013.json.gz,TRUE,6742,278599
+tile_x040_y006,Great Britain,gb,1,51,1.25,51.25,terrain_tiles/gb/tile_x040_y006.json.gz,TRUE,21275,750869
+tile_x040_y007,Great Britain,gb,1,51.25,1.25,51.5,terrain_tiles/gb/tile_x040_y007.json.gz,TRUE,17837,615453
+tile_x040_y009,Great Britain,gb,1,51.75,1.25,52,terrain_tiles/gb/tile_x040_y009.json.gz,TRUE,14666,558006
+tile_x040_y010,Great Britain,gb,1,52,1.25,52.25,terrain_tiles/gb/tile_x040_y010.json.gz,TRUE,26859,971638
+tile_x040_y011,Great Britain,gb,1,52.25,1.25,52.5,terrain_tiles/gb/tile_x040_y011.json.gz,TRUE,13378,516178
+tile_x040_y012,Great Britain,gb,1,52.5,1.25,52.75,terrain_tiles/gb/tile_x040_y012.json.gz,TRUE,26875,928407
+tile_x040_y013,Great Britain,gb,1,52.75,1.25,53,terrain_tiles/gb/tile_x040_y013.json.gz,TRUE,10669,422983
+tile_x041_y006,Great Britain,gb,1.25,51,1.5,51.25,terrain_tiles/gb/tile_x041_y006.json.gz,TRUE,8919,320053
+tile_x041_y007,Great Britain,gb,1.25,51.25,1.5,51.5,terrain_tiles/gb/tile_x041_y007.json.gz,TRUE,14191,455395
+tile_x041_y009,Great Britain,gb,1.25,51.75,1.5,52,terrain_tiles/gb/tile_x041_y009.json.gz,TRUE,5498,187548
+tile_x041_y010,Great Britain,gb,1.25,52,1.5,52.25,terrain_tiles/gb/tile_x041_y010.json.gz,TRUE,12880,543808
+tile_x041_y011,Great Britain,gb,1.25,52.25,1.5,52.5,terrain_tiles/gb/tile_x041_y011.json.gz,TRUE,9169,398926
+tile_x041_y012,Great Britain,gb,1.25,52.5,1.5,52.75,terrain_tiles/gb/tile_x041_y012.json.gz,TRUE,34739,1108502
+tile_x041_y013,Great Britain,gb,1.25,52.75,1.5,53,terrain_tiles/gb/tile_x041_y013.json.gz,TRUE,9987,365869
+tile_x042_y005,Great Britain,gb,1.5,50.75,1.75,51,terrain_tiles/gb/tile_x042_y005.json.gz,TRUE,24,861
+tile_x042_y006,Great Britain,gb,1.5,51,1.75,51.25,terrain_tiles/gb/tile_x042_y006.json.gz,TRUE,1,252
+tile_x042_y010,Great Britain,gb,1.5,52,1.75,52.25,terrain_tiles/gb/tile_x042_y010.json.gz,TRUE,4006,167619
+tile_x042_y011,Great Britain,gb,1.5,52.25,1.75,52.5,terrain_tiles/gb/tile_x042_y011.json.gz,TRUE,13933,529886
+tile_x042_y012,Great Britain,gb,1.5,52.5,1.75,52.75,terrain_tiles/gb/tile_x042_y012.json.gz,TRUE,17832,624704
+tile_x042_y013,Great Britain,gb,1.5,52.75,1.75,53,terrain_tiles/gb/tile_x042_y013.json.gz,TRUE,1684,63361
+tile_x043_y011,Great Britain,gb,1.75,52.25,2,52.5,terrain_tiles/gb/tile_x043_y011.json.gz,TRUE,578,16425
+tile_x043_y012,Great Britain,gb,1.75,52.5,2,52.75,terrain_tiles/gb/tile_x043_y012.json.gz,TRUE,37,1561
+nl_tile_x010_y002,Netherlands,nl,5.5,50.75,5.75,51,terrain_tiles/nl/nl_tile_x010_y002.json.gz,TRUE,18032,545576
+nl_tile_x011_y002,Netherlands,nl,5.75,50.75,6,51,terrain_tiles/nl/nl_tile_x011_y002.json.gz,TRUE,49134,1620946
+nl_tile_x012_y002,Netherlands,nl,6,50.75,6.25,51,terrain_tiles/nl/nl_tile_x012_y002.json.gz,TRUE,15013,481019
+nl_tile_x001_y003,Netherlands,nl,3.25,51,3.5,51.25,terrain_tiles/nl/nl_tile_x001_y003.json.gz,TRUE,99,3583
+nl_tile_x002_y003,Netherlands,nl,3.5,51,3.75,51.25,terrain_tiles/nl/nl_tile_x002_y003.json.gz,TRUE,36,1757
+nl_tile_x003_y003,Netherlands,nl,3.75,51,4,51.25,terrain_tiles/nl/nl_tile_x003_y003.json.gz,TRUE,2114,69231
+nl_tile_x004_y003,Netherlands,nl,4,51,4.25,51.25,terrain_tiles/nl/nl_tile_x004_y003.json.gz,TRUE,255,8802
+nl_tile_x009_y003,Netherlands,nl,5.25,51,5.5,51.25,terrain_tiles/nl/nl_tile_x009_y003.json.gz,TRUE,2,240
+nl_tile_x010_y003,Netherlands,nl,5.5,51,5.75,51.25,terrain_tiles/nl/nl_tile_x010_y003.json.gz,TRUE,4266,146500
+nl_tile_x011_y003,Netherlands,nl,5.75,51,6,51.25,terrain_tiles/nl/nl_tile_x011_y003.json.gz,TRUE,24866,834275
+nl_tile_x012_y003,Netherlands,nl,6,51,6.25,51.25,terrain_tiles/nl/nl_tile_x012_y003.json.gz,TRUE,8658,291360
+nl_tile_x001_y004,Netherlands,nl,3.25,51.25,3.5,51.5,terrain_tiles/nl/nl_tile_x001_y004.json.gz,TRUE,5409,187505
+nl_tile_x002_y004,Netherlands,nl,3.5,51.25,3.75,51.5,terrain_tiles/nl/nl_tile_x002_y004.json.gz,TRUE,18841,594996
+nl_tile_x003_y004,Netherlands,nl,3.75,51.25,4,51.5,terrain_tiles/nl/nl_tile_x003_y004.json.gz,TRUE,17923,573181
+nl_tile_x004_y004,Netherlands,nl,4,51.25,4.25,51.5,terrain_tiles/nl/nl_tile_x004_y004.json.gz,TRUE,9060,303802
+nl_tile_x005_y004,Netherlands,nl,4.25,51.25,4.5,51.5,terrain_tiles/nl/nl_tile_x005_y004.json.gz,TRUE,10472,344092
+nl_tile_x006_y004,Netherlands,nl,4.5,51.25,4.75,51.5,terrain_tiles/nl/nl_tile_x006_y004.json.gz,TRUE,2568,90415
+nl_tile_x007_y004,Netherlands,nl,4.75,51.25,5,51.5,terrain_tiles/nl/nl_tile_x007_y004.json.gz,TRUE,3825,135497
+nl_tile_x008_y004,Netherlands,nl,5,51.25,5.25,51.5,terrain_tiles/nl/nl_tile_x008_y004.json.gz,TRUE,10728,364424
+nl_tile_x009_y004,Netherlands,nl,5.25,51.25,5.5,51.5,terrain_tiles/nl/nl_tile_x009_y004.json.gz,TRUE,58264,1753844
+nl_tile_x010_y004,Netherlands,nl,5.5,51.25,5.75,51.5,terrain_tiles/nl/nl_tile_x010_y004.json.gz,TRUE,40749,1317037
+nl_tile_x011_y004,Netherlands,nl,5.75,51.25,6,51.5,terrain_tiles/nl/nl_tile_x011_y004.json.gz,TRUE,18773,646322
+nl_tile_x012_y004,Netherlands,nl,6,51.25,6.25,51.5,terrain_tiles/nl/nl_tile_x012_y004.json.gz,TRUE,29992,981648
+nl_tile_x001_y005,Netherlands,nl,3.25,51.5,3.5,51.75,terrain_tiles/nl/nl_tile_x001_y005.json.gz,TRUE,2300,74356
+nl_tile_x002_y005,Netherlands,nl,3.5,51.5,3.75,51.75,terrain_tiles/nl/nl_tile_x002_y005.json.gz,TRUE,11630,405941
+nl_tile_x003_y005,Netherlands,nl,3.75,51.5,4,51.75,terrain_tiles/nl/nl_tile_x003_y005.json.gz,TRUE,13843,448703
+nl_tile_x004_y005,Netherlands,nl,4,51.5,4.25,51.75,terrain_tiles/nl/nl_tile_x004_y005.json.gz,TRUE,12479,411402
+nl_tile_x005_y005,Netherlands,nl,4.25,51.5,4.5,51.75,terrain_tiles/nl/nl_tile_x005_y005.json.gz,TRUE,22245,685180
+nl_tile_x006_y005,Netherlands,nl,4.5,51.5,4.75,51.75,terrain_tiles/nl/nl_tile_x006_y005.json.gz,TRUE,27362,848733
+nl_tile_x007_y005,Netherlands,nl,4.75,51.5,5,51.75,terrain_tiles/nl/nl_tile_x007_y005.json.gz,TRUE,39907,1246869
+nl_tile_x008_y005,Netherlands,nl,5,51.5,5.25,51.75,terrain_tiles/nl/nl_tile_x008_y005.json.gz,TRUE,46957,1474500
+nl_tile_x009_y005,Netherlands,nl,5.25,51.5,5.5,51.75,terrain_tiles/nl/nl_tile_x009_y005.json.gz,TRUE,46175,1445267
+nl_tile_x010_y005,Netherlands,nl,5.5,51.5,5.75,51.75,terrain_tiles/nl/nl_tile_x010_y005.json.gz,TRUE,30633,987911
+nl_tile_x011_y005,Netherlands,nl,5.75,51.5,6,51.75,terrain_tiles/nl/nl_tile_x011_y005.json.gz,TRUE,26609,870552
+nl_tile_x012_y005,Netherlands,nl,6,51.5,6.25,51.75,terrain_tiles/nl/nl_tile_x012_y005.json.gz,TRUE,9093,315899
+nl_tile_x003_y006,Netherlands,nl,3.75,51.75,4,52,terrain_tiles/nl/nl_tile_x003_y006.json.gz,TRUE,4501,154892
+nl_tile_x004_y006,Netherlands,nl,4,51.75,4.25,52,terrain_tiles/nl/nl_tile_x004_y006.json.gz,TRUE,31004,1006309
+nl_tile_x005_y006,Netherlands,nl,4.25,51.75,4.5,52,terrain_tiles/nl/nl_tile_x005_y006.json.gz,TRUE,85718,2487076
+nl_tile_x006_y006,Netherlands,nl,4.5,51.75,4.75,52,terrain_tiles/nl/nl_tile_x006_y006.json.gz,TRUE,88716,2631050
+nl_tile_x007_y006,Netherlands,nl,4.75,51.75,5,52,terrain_tiles/nl/nl_tile_x007_y006.json.gz,TRUE,27584,853365
+nl_tile_x008_y006,Netherlands,nl,5,51.75,5.25,52,terrain_tiles/nl/nl_tile_x008_y006.json.gz,TRUE,27630,865645
+nl_tile_x009_y006,Netherlands,nl,5.25,51.75,5.5,52,terrain_tiles/nl/nl_tile_x009_y006.json.gz,TRUE,24972,821716
+nl_tile_x010_y006,Netherlands,nl,5.5,51.75,5.75,52,terrain_tiles/nl/nl_tile_x010_y006.json.gz,TRUE,41241,1291116
+nl_tile_x011_y006,Netherlands,nl,5.75,51.75,6,52,terrain_tiles/nl/nl_tile_x011_y006.json.gz,TRUE,73892,2256144
+nl_tile_x012_y006,Netherlands,nl,6,51.75,6.25,52,terrain_tiles/nl/nl_tile_x012_y006.json.gz,TRUE,19598,639121
+nl_tile_x013_y006,Netherlands,nl,6.25,51.75,6.5,52,terrain_tiles/nl/nl_tile_x013_y006.json.gz,TRUE,20444,657840
+nl_tile_x014_y006,Netherlands,nl,6.5,51.75,6.75,52,terrain_tiles/nl/nl_tile_x014_y006.json.gz,TRUE,12483,418477
+nl_tile_x015_y006,Netherlands,nl,6.75,51.75,7,52,terrain_tiles/nl/nl_tile_x015_y006.json.gz,TRUE,838,33512
+nl_tile_x004_y007,Netherlands,nl,4,52,4.25,52.25,terrain_tiles/nl/nl_tile_x004_y007.json.gz,TRUE,10419,307798
+nl_tile_x005_y007,Netherlands,nl,4.25,52,4.5,52.25,terrain_tiles/nl/nl_tile_x005_y007.json.gz,TRUE,117608,3382976
+nl_tile_x006_y007,Netherlands,nl,4.5,52,4.75,52.25,terrain_tiles/nl/nl_tile_x006_y007.json.gz,TRUE,72766,2106718
+nl_tile_x007_y007,Netherlands,nl,4.75,52,5,52.25,terrain_tiles/nl/nl_tile_x007_y007.json.gz,TRUE,36552,1077384
+nl_tile_x008_y007,Netherlands,nl,5,52,5.25,52.25,terrain_tiles/nl/nl_tile_x008_y007.json.gz,TRUE,94422,2803703
+nl_tile_x009_y007,Netherlands,nl,5.25,52,5.5,52.25,terrain_tiles/nl/nl_tile_x009_y007.json.gz,TRUE,57298,1876046
+nl_tile_x010_y007,Netherlands,nl,5.5,52,5.75,52.25,terrain_tiles/nl/nl_tile_x010_y007.json.gz,TRUE,36836,1239878
+nl_tile_x011_y007,Netherlands,nl,5.75,52,6,52.25,terrain_tiles/nl/nl_tile_x011_y007.json.gz,TRUE,31657,1144964
+nl_tile_x012_y007,Netherlands,nl,6,52,6.25,52.25,terrain_tiles/nl/nl_tile_x012_y007.json.gz,TRUE,34608,1178820
+nl_tile_x013_y007,Netherlands,nl,6.25,52,6.5,52.25,terrain_tiles/nl/nl_tile_x013_y007.json.gz,TRUE,15863,602509
+nl_tile_x014_y007,Netherlands,nl,6.5,52,6.75,52.25,terrain_tiles/nl/nl_tile_x014_y007.json.gz,TRUE,18842,660689
+nl_tile_x015_y007,Netherlands,nl,6.75,52,7,52.25,terrain_tiles/nl/nl_tile_x015_y007.json.gz,TRUE,26787,805253
+nl_tile_x016_y007,Netherlands,nl,7,52,7.25,52.25,terrain_tiles/nl/nl_tile_x016_y007.json.gz,TRUE,960,29280
+nl_tile_x005_y008,Netherlands,nl,4.25,52.25,4.5,52.5,terrain_tiles/nl/nl_tile_x005_y008.json.gz,TRUE,2914,100108
+nl_tile_x006_y008,Netherlands,nl,4.5,52.25,4.75,52.5,terrain_tiles/nl/nl_tile_x006_y008.json.gz,TRUE,72346,2232638
+nl_tile_x007_y008,Netherlands,nl,4.75,52.25,5,52.5,terrain_tiles/nl/nl_tile_x007_y008.json.gz,TRUE,136656,3823043
+nl_tile_x008_y008,Netherlands,nl,5,52.25,5.25,52.5,terrain_tiles/nl/nl_tile_x008_y008.json.gz,TRUE,42728,1318277
+nl_tile_x009_y008,Netherlands,nl,5.25,52.25,5.5,52.5,terrain_tiles/nl/nl_tile_x009_y008.json.gz,TRUE,19829,653116
+nl_tile_x010_y008,Netherlands,nl,5.5,52.25,5.75,52.5,terrain_tiles/nl/nl_tile_x010_y008.json.gz,TRUE,22513,788019
+nl_tile_x011_y008,Netherlands,nl,5.75,52.25,6,52.5,terrain_tiles/nl/nl_tile_x011_y008.json.gz,TRUE,17979,677908
+nl_tile_x012_y008,Netherlands,nl,6,52.25,6.25,52.5,terrain_tiles/nl/nl_tile_x012_y008.json.gz,TRUE,29327,965065
+nl_tile_x013_y008,Netherlands,nl,6.25,52.25,6.5,52.5,terrain_tiles/nl/nl_tile_x013_y008.json.gz,TRUE,25712,860034
+nl_tile_x014_y008,Netherlands,nl,6.5,52.25,6.75,52.5,terrain_tiles/nl/nl_tile_x014_y008.json.gz,TRUE,30654,987881
+nl_tile_x015_y008,Netherlands,nl,6.75,52.25,7,52.5,terrain_tiles/nl/nl_tile_x015_y008.json.gz,TRUE,34276,1073553
+nl_tile_x016_y008,Netherlands,nl,7,52.25,7.25,52.5,terrain_tiles/nl/nl_tile_x016_y008.json.gz,TRUE,6498,183308
+nl_tile_x006_y009,Netherlands,nl,4.5,52.5,4.75,52.75,terrain_tiles/nl/nl_tile_x006_y009.json.gz,TRUE,26933,897049
+nl_tile_x007_y009,Netherlands,nl,4.75,52.5,5,52.75,terrain_tiles/nl/nl_tile_x007_y009.json.gz,TRUE,41562,1212883
+nl_tile_x008_y009,Netherlands,nl,5,52.5,5.25,52.75,terrain_tiles/nl/nl_tile_x008_y009.json.gz,TRUE,27537,789002
+nl_tile_x009_y009,Netherlands,nl,5.25,52.5,5.5,52.75,terrain_tiles/nl/nl_tile_x009_y009.json.gz,TRUE,10426,312791
+nl_tile_x010_y009,Netherlands,nl,5.5,52.5,5.75,52.75,terrain_tiles/nl/nl_tile_x010_y009.json.gz,TRUE,30410,757847
+nl_tile_x011_y009,Netherlands,nl,5.75,52.5,6,52.75,terrain_tiles/nl/nl_tile_x011_y009.json.gz,TRUE,26853,733493
+nl_tile_x012_y009,Netherlands,nl,6,52.5,6.25,52.75,terrain_tiles/nl/nl_tile_x012_y009.json.gz,TRUE,33912,988314
+nl_tile_x013_y009,Netherlands,nl,6.25,52.5,6.5,52.75,terrain_tiles/nl/nl_tile_x013_y009.json.gz,TRUE,23612,806007
+nl_tile_x014_y009,Netherlands,nl,6.5,52.5,6.75,52.75,terrain_tiles/nl/nl_tile_x014_y009.json.gz,TRUE,17338,572686
+nl_tile_x015_y009,Netherlands,nl,6.75,52.5,7,52.75,terrain_tiles/nl/nl_tile_x015_y009.json.gz,TRUE,9093,297116
+nl_tile_x016_y009,Netherlands,nl,7,52.5,7.25,52.75,terrain_tiles/nl/nl_tile_x016_y009.json.gz,TRUE,1199,40936
+nl_tile_x006_y010,Netherlands,nl,4.5,52.75,4.75,53,terrain_tiles/nl/nl_tile_x006_y010.json.gz,TRUE,7876,249791
+nl_tile_x007_y010,Netherlands,nl,4.75,52.75,5,53,terrain_tiles/nl/nl_tile_x007_y010.json.gz,TRUE,15159,455213
+nl_tile_x008_y010,Netherlands,nl,5,52.75,5.25,53,terrain_tiles/nl/nl_tile_x008_y010.json.gz,TRUE,4838,157615
+nl_tile_x009_y010,Netherlands,nl,5.25,52.75,5.5,53,terrain_tiles/nl/nl_tile_x009_y010.json.gz,TRUE,4751,147956
+nl_tile_x010_y010,Netherlands,nl,5.5,52.75,5.75,53,terrain_tiles/nl/nl_tile_x010_y010.json.gz,TRUE,12027,369374
+nl_tile_x011_y010,Netherlands,nl,5.75,52.75,6,53,terrain_tiles/nl/nl_tile_x011_y010.json.gz,TRUE,19164,577234
+nl_tile_x012_y010,Netherlands,nl,6,52.75,6.25,53,terrain_tiles/nl/nl_tile_x012_y010.json.gz,TRUE,30103,874145
+nl_tile_x013_y010,Netherlands,nl,6.25,52.75,6.5,53,terrain_tiles/nl/nl_tile_x013_y010.json.gz,TRUE,15248,568717
+nl_tile_x014_y010,Netherlands,nl,6.5,52.75,6.75,53,terrain_tiles/nl/nl_tile_x014_y010.json.gz,TRUE,23343,793150
+nl_tile_x015_y010,Netherlands,nl,6.75,52.75,7,53,terrain_tiles/nl/nl_tile_x015_y010.json.gz,TRUE,24566,807073
+nl_tile_x016_y010,Netherlands,nl,7,52.75,7.25,53,terrain_tiles/nl/nl_tile_x016_y010.json.gz,TRUE,5659,197449
+nl_tile_x006_y011,Netherlands,nl,4.5,53,4.75,53.25,terrain_tiles/nl/nl_tile_x006_y011.json.gz,TRUE,899,41289
+nl_tile_x007_y011,Netherlands,nl,4.75,53,5,53.25,terrain_tiles/nl/nl_tile_x007_y011.json.gz,TRUE,5829,207380
+nl_tile_x008_y011,Netherlands,nl,5,53,5.25,53.25,terrain_tiles/nl/nl_tile_x008_y011.json.gz,TRUE,71,2471
+nl_tile_x009_y011,Netherlands,nl,5.25,53,5.5,53.25,terrain_tiles/nl/nl_tile_x009_y011.json.gz,TRUE,8553,269649
+nl_tile_x010_y011,Netherlands,nl,5.5,53,5.75,53.25,terrain_tiles/nl/nl_tile_x010_y011.json.gz,TRUE,23214,739819
+nl_tile_x011_y011,Netherlands,nl,5.75,53,6,53.25,terrain_tiles/nl/nl_tile_x011_y011.json.gz,TRUE,38184,1082774
+nl_tile_x012_y011,Netherlands,nl,6,53,6.25,53.25,terrain_tiles/nl/nl_tile_x012_y011.json.gz,TRUE,17164,573729
+nl_tile_x013_y011,Netherlands,nl,6.25,53,6.5,53.25,terrain_tiles/nl/nl_tile_x013_y011.json.gz,TRUE,18995,640975
+nl_tile_x014_y011,Netherlands,nl,6.5,53,6.75,53.25,terrain_tiles/nl/nl_tile_x014_y011.json.gz,TRUE,45240,1435621
+nl_tile_x015_y011,Netherlands,nl,6.75,53,7,53.25,terrain_tiles/nl/nl_tile_x015_y011.json.gz,TRUE,16205,511705
+nl_tile_x016_y011,Netherlands,nl,7,53,7.25,53.25,terrain_tiles/nl/nl_tile_x016_y011.json.gz,TRUE,15986,473504
+nl_tile_x007_y012,Netherlands,nl,4.75,53.25,5,53.5,terrain_tiles/nl/nl_tile_x007_y012.json.gz,TRUE,100,6884
+nl_tile_x008_y012,Netherlands,nl,5,53.25,5.25,53.5,terrain_tiles/nl/nl_tile_x008_y012.json.gz,TRUE,1721,75123
+nl_tile_x009_y012,Netherlands,nl,5.25,53.25,5.5,53.5,terrain_tiles/nl/nl_tile_x009_y012.json.gz,TRUE,2183,92421
+nl_tile_x010_y012,Netherlands,nl,5.5,53.25,5.75,53.5,terrain_tiles/nl/nl_tile_x010_y012.json.gz,TRUE,3214,116418
+nl_tile_x011_y012,Netherlands,nl,5.75,53.25,6,53.5,terrain_tiles/nl/nl_tile_x011_y012.json.gz,TRUE,9115,315404
+nl_tile_x012_y012,Netherlands,nl,6,53.25,6.25,53.5,terrain_tiles/nl/nl_tile_x012_y012.json.gz,TRUE,9964,361548
+nl_tile_x013_y012,Netherlands,nl,6.25,53.25,6.5,53.5,terrain_tiles/nl/nl_tile_x013_y012.json.gz,TRUE,5651,216935
+nl_tile_x014_y012,Netherlands,nl,6.5,53.25,6.75,53.5,terrain_tiles/nl/nl_tile_x014_y012.json.gz,TRUE,11493,382370
+nl_tile_x015_y012,Netherlands,nl,6.75,53.25,7,53.5,terrain_tiles/nl/nl_tile_x015_y012.json.gz,TRUE,8624,300211
+nl_tile_x016_y012,Netherlands,nl,7,53.25,7.25,53.5,terrain_tiles/nl/nl_tile_x016_y012.json.gz,TRUE,602,22697
+nl_tile_x012_y013,Netherlands,nl,6,53.5,6.25,53.75,terrain_tiles/nl/nl_tile_x012_y013.json.gz,TRUE,4,806
+nl_tile_x013_y013,Netherlands,nl,6.25,53.5,6.5,53.75,terrain_tiles/nl/nl_tile_x013_y013.json.gz,TRUE,9,1327
+nl_tile_x014_y013,Netherlands,nl,6.5,53.5,6.75,53.75,terrain_tiles/nl/nl_tile_x014_y013.json.gz,TRUE,9,521

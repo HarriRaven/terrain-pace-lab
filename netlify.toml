@@ -1,0 +1,4 @@
+[[headers]]
+  for = "/terrain_tiles/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="data:,">
-  <title>Terrain Pace Lab v2.3</title>
+  <title>Terrain Pace Lab v2.4 Static Terrain Beta</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
   <link rel="stylesheet" href="terrain-pace-lab.css">
 </head>
@@ -14,7 +14,7 @@
   <main class="shell">
     <div class="layout">
       <aside class="panel controls">
-        <h2>Terrain Pace Lab <span class="version-pill">v2.3</span></h2>
+        <h2>Terrain Pace Lab <span class="version-pill">v2.4 static</span></h2>
         <label for="analysisMode">Choose analysis mode</label>
         <select id="analysisMode">
           <option value="fit" selected>Analyse completed FIT run</option>
@@ -53,19 +53,8 @@
           <option value="mile">Imperial: min/mile and miles</option>
         </select>
 
-        <label for="fallbackTerrain">Fallback terrain if map lookup is partial</label>
-        <select id="fallbackTerrain">
-          <option value="tarmac">Mostly road / paved</option>
-          <option value="gravel">Mostly gravel / compact paths</option>
-          <option value="hard_trail" selected>Mixed road and trail</option>
-          <option value="wet_grass">Mostly grass / soft trail</option>
-          <option value="mud">Mostly muddy / rough trail</option>
-          <option value="sand">Mostly sand</option>
-        </select>
-        <p class="note">Used only where OpenStreetMap lookup fails or when running the page directly from a local file.</p>
-
         <div class="privacy-box">
-          <strong>Privacy:</strong> FIT/GPX parsing happens in your browser. OpenStreetMap/Overpass requests may include small route-area bounding boxes, but your activity file itself is not uploaded by this tool. Public Overpass services can be slow or rate-limited, so long routes may use fallback terrain for some sections.
+          <strong>Privacy:</strong> FIT/GPX parsing happens in your browser. For Great Britain and the Netherlands, terrain is looked up from static OpenStreetMap-derived tiles hosted with the app. If a route falls outside tile coverage, optional Overpass fallback may include small route-area bounding boxes.
         </div>
 
         <label class="checkbox-line" for="contributeData">
@@ -85,7 +74,7 @@
           <span id="statusText"></span>
           <div class="progress" hidden><div id="progressBar"></div></div>
         </div>
-        <p class="note">Your activity or route file stays on your device. An internet connection loads the analysis libraries, map tiles and OpenStreetMap terrain lookup.</p>
+        <p class="note">Your activity or route file stays on your device. An internet connection loads the analysis libraries, map tiles and static OpenStreetMap-derived terrain tiles for supported regions.</p>
         <button id="aboutModelButton" class="about-model-button" type="button">About the model</button>
       </aside>
 
@@ -110,7 +99,7 @@
             <h2>Terrain map</h2>
             <div id="terrainMap" class="terrain-map"></div>
             <div id="surfaceLegend" class="legend"></div>
-            <p class="note">The route is highlighted by inferred surface over OpenStreetMap. Hover for terrain and grade; click for pace and confidence details.</p>
+            <p class="note">The route is highlighted by inferred surface from static OpenStreetMap-derived terrain tiles where available. Hover for terrain and grade; click for pace and confidence details.</p>
           </section>
 
           <section class="panel section">
@@ -152,7 +141,7 @@
     </div>
 
     <footer>
-      Model: model_20260610_multiuser_delta_100m_gam_v1, browser package v2.3. OSM data © OpenStreetMap contributors.
+      Model: model_20260610_multiuser_delta_100m_gam_v1, browser package v2.4 static-terrain beta. Terrain data derived from OpenStreetMap © OpenStreetMap contributors.
       FIT decoding includes fit-file-parser, Copyright © 2015 Pierre Jacquier, used under the MIT License.
       Mapping uses Leaflet under a permissive licence. Predictions are estimates, not medical or safety advice.
     </footer>
