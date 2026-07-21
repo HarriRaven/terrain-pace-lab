@@ -1,8 +1,20 @@
-# Terrain Pace Lab v2
+# Terrain Pace Lab v2.1
 
 Terrain Pace Lab is a browser-based running terrain analysis and route prediction tool.
 
-## What is new in v2
+## What is new in v2.1
+
+This is a reliability patch for the hosted Netlify/GitHub Pages version.
+
+- Fewer OpenStreetMap/Overpass lookup windows for long routes.
+- Bounded Overpass geometry output to reduce response size.
+- Slower retry/backoff after Overpass timeouts or rate limits.
+- Additional Overpass endpoint fallback.
+- Clearer terrain lookup quality summary in the Data quality panel.
+- Fallback terrain selector for sections where OpenStreetMap lookup fails.
+- Cleaner v2.1 labels in the app, footer and downloaded JSON.
+
+## What was added in v2
 
 - FIT and FIT.GZ upload support.
 - GPX route prediction with headline route metrics, route modifier, slowdown estimate and difficulty score.
@@ -45,13 +57,28 @@ Then open:
 http://localhost:8000/
 ```
 
-## Privacy
+Do not open `index.html` directly from the file browser if you want automatic OpenStreetMap terrain lookup. A local server is required.
 
-Activity and route files are parsed in your browser. They are not uploaded to a Terrain Pace Lab server. The app does contact public online services for browser libraries, map tiles and OpenStreetMap/Overpass terrain lookup. Overpass requests can include small route-area bounding boxes, so avoid analysing private routes if that concerns you.
+## Hosted use
 
-The optional data contribution checkbox does not send anything. It only records interest in your downloaded JSON/report.
+This app can be deployed as a static site on Netlify or GitHub Pages. No build command is required; the publish directory is the repository root.
 
-## Included files
+For Netlify:
+
+```text
+Build command: leave blank
+Publish directory: .
+```
+
+When deployed, FIT/GPX parsing happens in the browser. The activity or route file is not uploaded by this tool. OpenStreetMap/Overpass requests may include small route-area bounding boxes so that terrain can be inferred.
+
+## Overpass / OpenStreetMap limitations
+
+Terrain lookup uses public Overpass endpoints. These services can be slow, rate-limited, or temporarily unavailable. Terrain Pace Lab v2.1 retries more slowly and uses fallback terrain where needed, but long or complex routes may still show a partial lookup warning.
+
+Use the fallback terrain selector before analysis if you know the route is mostly road, gravel, trail, grass, mud or sand. This is used only where automatic terrain lookup is unavailable or incomplete.
+
+## Files
 
 Keep these files together in the same folder:
 
@@ -65,4 +92,4 @@ Keep these files together in the same folder:
 
 ## Notes
 
-Predictions are estimates. They are intended for training and route-planning insight, not safety, medical or race-critical decision-making.
+Predictions are estimates. They are not safety, coaching or medical advice. Route conditions, weather, fatigue, navigation, footwear, descent skill and surface wetness can all change real performance.
