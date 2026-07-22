@@ -240,6 +240,75 @@
       background: repeating-linear-gradient(90deg, #111827 0 8px, transparent 8px 13px) !important;
     }
     .model-explanation { margin: 18px 0 0; color: #475569; line-height: 1.6; }
+
+    .label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 15px 0 6px; }
+    .label-row label { margin: 0; }
+    .info-icon {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 auto;
+      color: #0f766e;
+      background: #ecfdf5;
+      border: 1px solid #99f6e4;
+      border-radius: 50%;
+      font-size: .76rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: help;
+      user-select: none;
+    }
+    .info-icon::after {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 9px);
+      z-index: 50;
+      width: min(340px, calc(100vw - 44px));
+      padding: 11px 12px;
+      color: #172033;
+      background: rgba(255,255,255,.98);
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      box-shadow: 0 14px 34px rgba(15,23,42,.18);
+      font-size: .78rem;
+      font-weight: 600;
+      line-height: 1.45;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity .12s ease, transform .12s ease;
+      content: attr(data-tooltip);
+    }
+    .info-icon:hover::after,
+    .info-icon:focus::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .terrain-cost-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .terrain-cost-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1fr) minmax(120px, 1.2fr) minmax(85px, auto);
+      gap: 12px;
+      align-items: center;
+      padding: 11px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+    .terrain-cost-row strong { color: #172033; }
+    .terrain-cost-row small { display: block; margin-top: 3px; color: #64748b; line-height: 1.35; }
+    .terrain-cost-bar-track { height: 9px; overflow: hidden; background: #e2e8f0; border-radius: 999px; }
+    .terrain-cost-bar { height: 100%; min-width: 2px; border-radius: 999px; background: #0f766e; }
+    .terrain-cost-bar.negative { background: #2563eb; }
+    .terrain-cost-value { text-align: right; font-weight: 900; white-space: nowrap; }
+    .terrain-cost-note { margin-top: 10px; color: #64748b; font-size: .82rem; line-height: 1.5; }
+    .app-version { white-space: nowrap; }
+
     [hidden] { display: none !important; }
     @media (max-width: 1000px) {
       .layout { grid-template-columns: 1fr; }

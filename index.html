@@ -6,16 +6,19 @@
   <meta name="color-scheme" content="light">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="icon" href="data:,">
-  <title>Terrain Pace Lab v2.4 Static Terrain Beta</title>
+  <title>Terrain Pace Lab v0.2 Beta</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-  <link rel="stylesheet" href="terrain-pace-lab.css">
+  <link rel="stylesheet" href="terrain-pace-lab.css?v=0.2-beta-static-tiles">
 </head>
 <body>
   <main class="shell">
     <div class="layout">
       <aside class="panel controls">
-        <h2>Terrain Pace Lab <span class="version-pill">v2.4 static</span></h2>
-        <label for="analysisMode">Choose analysis mode</label>
+        <h2>Terrain Pace Lab <span class="version-pill">v0.2 beta</span></h2>
+        <div class="label-row">
+          <label for="analysisMode">Choose analysis mode</label>
+          <span class="info-icon" tabindex="0" aria-label="Analysis mode guidance" data-tooltip="Use FIT/FIT.GZ analysis for a completed run exported from your watch, Garmin Connect, Strava or another training platform. Use GPX route prediction for a planned route exported from route planners such as Strava Routes, Garmin Courses, Komoot, OS Maps or similar.">i</span>
+        </div>
         <select id="analysisMode">
           <option value="fit" selected>Analyse completed FIT run</option>
           <option value="route">Predict GPX route</option>
@@ -39,7 +42,10 @@
           </div>
         </div>
 
-        <label for="shoeType">What shoes did you wear?</label>
+        <div class="label-row">
+          <label for="shoeType">What shoes did you wear?</label>
+          <span class="info-icon" tabindex="0" aria-label="Shoe type guidance" data-tooltip="Choose the closest shoe category. Road trainers are normal daily road shoes; carbon road shoes are plated racing shoes; trail shoes are standard off-road shoes; aggressive trail shoes are fell/mountain shoes with deeper lugs. Shoe choice affects the terrain-adjusted estimate.">i</span>
+        </div>
         <select id="shoeType">
           <option value="road_trainer">Road trainer</option>
           <option value="carbon_road">Carbon road</option>
@@ -117,6 +123,12 @@
             <div id="details"></div>
           </section>
 
+          <section id="terrainCostSection" class="panel section">
+            <h2>Terrain cost breakdown</h2>
+            <div id="terrainCostBreakdown"></div>
+            <p class="note">This is an approximate model decomposition. Gradient, surface and technicality effects are separated relative to smooth flat tarmac, then compared with the final clamped/predicted terrain cost.</p>
+          </section>
+
           <section class="panel section">
             <h2>Data quality</h2>
             <ul id="warnings" class="warnings"></ul>
@@ -141,7 +153,7 @@
     </div>
 
     <footer>
-      Model: model_20260610_multiuser_delta_100m_gam_v1, browser package v2.4 static-terrain beta. Terrain data derived from OpenStreetMap © OpenStreetMap contributors.
+      Model: model_20260610_multiuser_delta_100m_gam_v1, browser package v0.2-beta-static-tiles. Terrain data derived from OpenStreetMap © OpenStreetMap contributors.
       FIT decoding includes fit-file-parser, Copyright © 2015 Pierre Jacquier, used under the MIT License.
       Mapping uses Leaflet under a permissive licence. Predictions are estimates, not medical or safety advice.
     </footer>
@@ -182,7 +194,7 @@
     </section>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
-  <script src="terrain-pace-model.js" defer></script>
-  <script src="terrain-pace-lab.js" defer></script>
+  <script src="terrain-pace-model.js?v=0.2-beta-static-tiles" defer></script>
+  <script src="terrain-pace-lab.js?v=0.2-beta-static-tiles" defer></script>
 </body>
 </html>
