@@ -1,200 +1,481 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="icon" href="data:,">
-  <title>Terrain Pace Lab v0.2 Beta</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-  <link rel="stylesheet" href="terrain-pace-lab.css?v=0.2-beta-static-tiles">
-</head>
-<body>
-  <main class="shell">
-    <div class="layout">
-      <aside class="panel controls">
-        <h2>Terrain Pace Lab <span class="version-pill">v0.2 beta</span></h2>
-        <div class="label-row">
-          <label for="analysisMode">Choose analysis mode</label>
-          <span class="info-icon" tabindex="0" aria-label="Analysis mode guidance" data-tooltip="Use FIT/FIT.GZ analysis for a completed run exported from your watch, Garmin Connect, Strava or another training platform. Use GPX route prediction for a planned route exported from route planners such as Strava Routes, Garmin Courses, Komoot, OS Maps or similar.">i</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="icon" href="data:," />
+    <title>Terrain Pace Lab v0.3 Beta</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="terrain-pace-lab.css?v=0.3.1-v3-beta"
+    />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="app-header">
+        <div>
+          <h1>
+            Terrain Pace Lab
+            <span class="version-pill">v0.3 beta</span>
+          </h1>
+          <p>Terrain-aware running analysis and route prediction</p>
         </div>
-        <select id="analysisMode">
-          <option value="fit" selected>Analyse completed FIT run</option>
-          <option value="route">Predict GPX route</option>
-        </select>
-
-        <div id="fitModeControls" class="mode-block">
-          <label for="fitFile">Choose your completed run file</label>
-          <input id="fitFile" type="file" accept=".fit,.fit.gz,.gz,application/octet-stream">
-        </div>
-
-        <div id="routeModeControls" class="mode-block" hidden>
-          <label for="gpxFile">Choose your planned route</label>
-          <input id="gpxFile" type="file" accept=".gpx,application/gpx+xml,text/xml">
-
-          <label>Target flat-road pace</label>
-          <div class="pace-inputs">
-            <input id="targetPaceMin" type="number" min="2" max="15" step="1" value="5" aria-label="Target pace minutes per kilometre">
-            <span>min</span>
-            <input id="targetPaceSec" type="number" min="0" max="59" step="1" value="0" aria-label="Target pace seconds per kilometre">
-            <span>sec / km</span>
+        <button id="demoRouteButton" class="demo-button" type="button">
+          Load demo route
+        </button>
+      </header>
+      <div class="layout">
+        <aside class="panel controls">
+          <div class="label-row">
+            <label for="analysisMode">Choose analysis mode</label>
+            <span
+              class="info-icon"
+              tabindex="0"
+              aria-label="Analysis mode guidance"
+              data-tooltip="Use FIT/FIT.GZ analysis for a completed run exported from your watch, Garmin Connect, Strava or another training platform. Use GPX route prediction for a planned route exported from route planners such as Strava Routes, Garmin Courses, Komoot, OS Maps or similar."
+              >i</span
+            >
           </div>
-        </div>
+          <select id="analysisMode">
+            <option value="fit" selected>Analyse completed FIT run</option>
+            <option value="route">Predict GPX route</option>
+          </select>
 
-        <div class="label-row">
-          <label for="shoeType">What shoes did you wear?</label>
-          <span class="info-icon" tabindex="0" aria-label="Shoe type guidance" data-tooltip="Choose the closest shoe category. Road trainers are normal daily road shoes; carbon road shoes are plated racing shoes; trail shoes are standard off-road shoes; aggressive trail shoes are fell/mountain shoes with deeper lugs. Shoe choice affects the terrain-adjusted estimate.">i</span>
-        </div>
-        <select id="shoeType">
-          <option value="road_trainer">Road trainer</option>
-          <option value="carbon_road">Carbon road</option>
-          <option value="trail_shoe" selected>Trail shoe</option>
-          <option value="aggressive_trail">Aggressive trail</option>
-        </select>
-
-        <label for="displayUnit">Display units</label>
-        <select id="displayUnit">
-          <option value="km" selected>Metric: min/km and kilometres</option>
-          <option value="mile">Imperial: min/mile and miles</option>
-        </select>
-
-        <div class="privacy-box">
-          <strong>Privacy:</strong> FIT/GPX parsing happens in your browser. For Great Britain and the Netherlands, terrain is looked up from static OpenStreetMap-derived tiles hosted with the app. If a route falls outside tile coverage, optional Overpass fallback may include small route-area bounding boxes.
-        </div>
-
-        <label class="checkbox-line" for="contributeData">
-          <input id="contributeData" type="checkbox">
-          I may be willing to contribute anonymised activity data to improve the model later.
-        </label>
-        <p id="contributeNote" class="note" hidden>No data is sent automatically. This just marks your downloaded report/JSON so you can choose to contact the project owner separately.</p>
-
-        <button id="demoRouteButton" class="about-model-button" type="button">Load demo route</button>
-
-        <div class="actions">
-          <button id="analyseButton" class="primary">Analyse run</button>
-          <button id="cancelButton" class="secondary" disabled>Cancel</button>
-        </div>
-
-        <div id="status" role="status" aria-live="polite">
-          <span id="statusText"></span>
-          <div class="progress" hidden><div id="progressBar"></div></div>
-        </div>
-        <p class="note">Your activity or route file stays on your device. An internet connection loads the analysis libraries, map tiles and static OpenStreetMap-derived terrain tiles for supported regions.</p>
-        <button id="aboutModelButton" class="about-model-button" type="button">About the model</button>
-      </aside>
-
-      <div class="content">
-        <div id="results" hidden>
-          <div class="section-head">
-            <h2>Results</h2>
-            <div class="download-actions">
-              <button id="downloadButton" class="download" disabled>Download JSON</button>
-              <button id="downloadCsvButton" class="download secondary-download" disabled>Download CSV</button>
-              <button id="downloadReportButton" class="download secondary-download" disabled>Download report</button>
-            </div>
+          <div id="fitModeControls" class="mode-block">
+            <label for="fitFile">Choose your completed run file</label>
+            <input
+              id="fitFile"
+              type="file"
+              accept=".fit,.fit.gz,.gz,application/octet-stream"
+            />
           </div>
-          <section id="metrics" class="metrics"></section>
 
-          <section id="routePredictionPanel" class="panel section" hidden>
-            <h2>Route prediction summary</h2>
-            <div id="routePredictionDetails"></div>
-          </section>
+          <div id="routeModeControls" class="mode-block" hidden>
+            <label for="gpxFile">Choose your planned route</label>
+            <input
+              id="gpxFile"
+              type="file"
+              accept=".gpx,application/gpx+xml,text/xml"
+            />
 
-          <section class="panel section">
-            <h2>Terrain map</h2>
-            <div id="terrainMap" class="terrain-map"></div>
-            <div id="surfaceLegend" class="legend"></div>
-            <p class="note">The route is highlighted by inferred surface from static OpenStreetMap-derived terrain tiles where available. Hover for terrain and grade; click for pace and confidence details.</p>
-          </section>
-
-          <section class="panel section">
-            <h2 id="paceSectionTitle">Actual vs terrain-adjusted pace</h2>
-            <div class="chart-legend">
-              <span><i style="background:#2563eb"></i><span id="paceLegendPrimary">Actual pace</span></span>
-              <span><i style="background:#f97316"></i><span id="paceLegendSecondary">Terrain-adjusted pace</span></span>
+            <label>Target flat-road pace</label>
+            <div class="pace-inputs">
+              <input
+                id="targetPaceMin"
+                type="number"
+                min="2"
+                max="15"
+                step="1"
+                value="5"
+                aria-label="Target pace minutes per kilometre"
+              />
+              <span>min</span>
+              <input
+                id="targetPaceSec"
+                type="number"
+                min="0"
+                max="59"
+                step="1"
+                value="0"
+                aria-label="Target pace seconds per kilometre"
+              />
+              <span>sec / km</span>
             </div>
-            <div id="paceChart"></div>
-            <p id="paceNote" class="note">Pace is shown in minutes per kilometre. Terrain-adjusted pace estimates the equivalent effort on flat ground.</p>
-          </section>
 
-          <section class="panel section">
-            <h2>Route summary</h2>
-            <div id="details"></div>
-          </section>
+            <fieldset class="mode-picker">
+              <legend>Downhill pacing</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="descentMode"
+                  value="Typical"
+                  checked
+                />
+                <span>
+                  <strong>Typical</strong>
+                  <small>Median observed descending; recommended default</small>
+                </span>
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="descentMode"
+                  value="Performance"
+                />
+                <span>
+                  <strong>Performance</strong>
+                  <small>Faster, race-oriented downhill estimate</small>
+                </span>
+              </label>
+            </fieldset>
+          </div>
 
-          <section id="terrainCostSection" class="panel section">
-            <h2>Terrain cost breakdown</h2>
-            <div id="terrainCostBreakdown"></div>
-            <p class="note">This is an approximate model decomposition. Gradient, surface and technicality effects are separated relative to smooth flat tarmac, then compared with the final clamped/predicted terrain cost.</p>
-          </section>
+          <div class="label-row">
+            <label for="shoeType">What shoes did you wear?</label>
+            <span
+              class="info-icon"
+              tabindex="0"
+              aria-label="Shoe type guidance"
+              data-tooltip="Choose the closest shoe category for the activity record. Shoe choice is saved in downloads but does not currently change the v3 prediction because no independent shoe effect has been established."
+              >i</span
+            >
+          </div>
+          <select id="shoeType">
+            <option value="road_trainer">Road trainer</option>
+            <option value="carbon_road">Carbon road</option>
+            <option value="trail_shoe" selected>Trail shoe</option>
+            <option value="aggressive_trail">Aggressive trail</option>
+          </select>
 
-          <section class="panel section">
-            <h2>Data quality</h2>
-            <ul id="warnings" class="warnings"></ul>
-          </section>
+          <label for="displayUnit">Display units</label>
+          <select id="displayUnit">
+            <option value="km" selected>Metric: min/km and kilometres</option>
+            <option value="mile">Imperial: min/mile and miles</option>
+          </select>
 
-          <section id="routeSplitSection" class="panel section" hidden>
-            <h2>Kilometre-by-kilometre predicted splits</h2>
-            <div id="routeSplitTable" class="table-wrap"></div>
-          </section>
+          <details class="privacy-box">
+            <summary>Privacy</summary>
+            <p>
+              FIT/GPX parsing happens in your browser. For Great Britain and the
+              Netherlands, terrain is looked up from static
+              OpenStreetMap-derived tiles hosted with the app. If a route falls
+              outside tile coverage, optional Overpass fallback may include
+              small route-area bounding boxes.
+            </p>
+          </details>
 
-          <section class="panel section">
-            <h2>Detailed breakdown</h2>
-            <div id="chunkTable" class="table-wrap"></div>
-          </section>
+          <label class="checkbox-line" for="contributeData">
+            <input id="contributeData" type="checkbox" />
+            I may be willing to contribute anonymised activity data to improve
+            the model later.
+          </label>
+          <p id="contributeNote" class="note" hidden>
+            No data is sent automatically. This just marks your downloaded
+            report/JSON so you can choose to contact the project owner
+            separately.
+          </p>
 
-          <section id="lapSection" class="panel section">
-            <h2>Laps and intervals</h2>
-            <div id="lapTable" class="table-wrap"></div>
-          </section>
+          <div class="actions">
+            <button id="analyseButton" class="primary">Analyse run</button>
+            <button id="cancelButton" class="secondary" disabled>Cancel</button>
+          </div>
+
+          <div id="status" role="status" aria-live="polite">
+            <span id="statusText"></span>
+            <div class="progress" hidden><div id="progressBar"></div></div>
+          </div>
+          <p class="note">
+            Your activity or route file stays on your device. An internet
+            connection loads the analysis libraries, map tiles and static
+            OpenStreetMap-derived terrain tiles for supported regions.
+          </p>
+          <button
+            id="aboutModelButton"
+            class="about-model-button"
+            type="button"
+          >
+            About the model
+          </button>
+        </aside>
+
+        <div class="content">
+          <div id="results" hidden>
+            <div class="section-head">
+              <h2>Results</h2>
+              <div class="download-actions">
+                <button id="downloadButton" class="download" disabled>
+                  Download JSON
+                </button>
+                <button
+                  id="downloadCsvButton"
+                  class="download secondary-download"
+                  disabled
+                >
+                  Download CSV
+                </button>
+                <button
+                  id="downloadReportButton"
+                  class="download secondary-download"
+                  disabled
+                >
+                  Download report
+                </button>
+              </div>
+            </div>
+            <section id="metrics" class="metrics"></section>
+
+            <section id="routePredictionPanel" class="panel section" hidden>
+              <h2>Route prediction summary</h2>
+              <div id="routePredictionDetails"></div>
+            </section>
+
+            <section class="panel section">
+              <div class="section-title-row">
+                <h2>Terrain map</h2>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Terrain map guidance"
+                  data-tooltip="The route is coloured by inferred surface. Hover over a route section for surface and gradient; select it for pace and confidence details."
+                  >i</span
+                >
+              </div>
+              <div id="terrainMap" class="terrain-map"></div>
+              <div id="surfaceLegend" class="legend"></div>
+              <p class="note">
+                The route is highlighted by inferred surface from static
+                OpenStreetMap-derived terrain tiles where available. Hover for
+                terrain and grade; click for pace and confidence details.
+              </p>
+              <div class="elevation-heading">
+                <h3>Elevation profile</h3>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Elevation profile guidance"
+                  data-tooltip="Elevation is plotted against cumulative route distance using the altitude records in the uploaded FIT or GPX file."
+                  >i</span
+                >
+              </div>
+              <div id="elevationChart" class="elevation-chart"></div>
+            </section>
+
+            <section class="panel section">
+              <div class="section-title-row">
+                <h2 id="paceSectionTitle">Actual vs terrain-adjusted pace</h2>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Pace chart guidance"
+                  data-tooltip="The chart compares recorded or target flat pace with the terrain-adjusted or predicted pace along the route."
+                  >i</span
+                >
+              </div>
+              <div class="chart-legend">
+                <span
+                  ><i style="background: #2563eb"></i
+                  ><span id="paceLegendPrimary">Actual pace</span></span
+                >
+                <span
+                  ><i style="background: #f97316"></i
+                  ><span id="paceLegendSecondary"
+                    >Terrain-adjusted pace</span
+                  ></span
+                >
+              </div>
+              <div id="paceChart"></div>
+              <p id="paceNote" class="note">
+                Pace is shown in minutes per kilometre. Terrain-adjusted pace
+                estimates the equivalent effort on flat ground.
+              </p>
+            </section>
+
+            <section class="panel section">
+              <h2>Route summary</h2>
+              <div id="details"></div>
+            </section>
+
+            <section id="terrainCostSection" class="panel section">
+              <div class="section-title-row">
+                <h2>Terrain cost breakdown</h2>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Terrain cost guidance"
+                  data-tooltip="This separates the estimated time effect of gradient and supported surfaces relative to smooth, flat tarmac. It is a model decomposition, not a direct measurement."
+                  >i</span
+                >
+              </div>
+              <div id="terrainCostBreakdown"></div>
+              <p class="note">
+                This is an approximate model decomposition. Gradient and
+                supported surface effects are separated relative to smooth flat
+                tarmac. Technicality and shoes are recorded but do not
+                currently alter the v3 estimate.
+              </p>
+            </section>
+
+            <section class="panel section">
+              <div class="section-title-row">
+                <h2>Data quality</h2>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Data quality guidance"
+                  data-tooltip="Warnings identify missing or weak terrain coverage, unsupported conditions, extrapolation, and GPS points removed before analysis."
+                  >i</span
+                >
+              </div>
+              <ul id="warnings" class="warnings"></ul>
+            </section>
+
+            <section id="routeSplitSection" class="panel section" hidden>
+              <h2>Kilometre-by-kilometre predicted splits</h2>
+              <div id="routeSplitTable" class="table-wrap"></div>
+            </section>
+
+            <section id="lapSection" class="panel section">
+              <h2>Laps and intervals</h2>
+              <div id="lapTable" class="table-wrap"></div>
+            </section>
+
+            <details id="detailedBreakdownSection" class="panel section breakdown-disclosure">
+              <summary>
+                <span>Detailed breakdown</span>
+                <span
+                  class="info-icon"
+                  tabindex="0"
+                  aria-label="Detailed breakdown guidance"
+                  data-tooltip="Open this table for the model inputs and estimates for each approximately 100 metre route section."
+                  >i</span
+                >
+              </summary>
+              <div id="chunkTable" class="table-wrap"></div>
+            </details>
+          </div>
         </div>
       </div>
+
+      <footer>
+        Model: tpl_independent_effort_v3_8athlete_uphill_context_20260729,
+        browser package v0.3-v3-beta. Terrain data derived from OpenStreetMap ©
+        OpenStreetMap contributors. FIT decoding includes fit-file-parser,
+        Copyright © 2015 Pierre Jacquier, used under the MIT License. Mapping
+        uses Leaflet under a permissive licence. Predictions are estimates, not
+        medical or safety advice.
+      </footer>
+    </main>
+    <div id="modelOverlay" class="model-overlay" hidden>
+      <section
+        class="model-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modelDialogTitle"
+      >
+        <div class="model-dialog-head">
+          <div>
+            <h2 id="modelDialogTitle">About the model</h2>
+            <p>
+              How gradient and terrain change the modelled pace relative to
+              running on smooth, flat tarmac.
+            </p>
+          </div>
+          <button
+            id="closeModelButton"
+            class="model-close"
+            type="button"
+            aria-label="Close about the model"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="model-controls">
+          <div>
+            <span class="model-control-label">Terrain</span>
+            <div
+              id="modelSurfacePicker"
+              class="terrain-picker"
+              role="group"
+              aria-label="Terrain"
+            >
+              <button
+                class="terrain-choice"
+                style="--terrain-color: #4b5563"
+                type="button"
+                data-surface="tarmac"
+                aria-pressed="false"
+              >
+                Tarmac
+              </button>
+              <button
+                class="terrain-choice"
+                style="--terrain-color: #d69e2e"
+                type="button"
+                data-surface="gravel"
+                aria-pressed="false"
+              >
+                Gravel
+              </button>
+              <button
+                class="terrain-choice is-active"
+                style="--terrain-color: #8b5e3c"
+                type="button"
+                data-surface="hard_trail"
+                aria-pressed="true"
+              >
+                Hard trail
+              </button>
+              <button
+                class="terrain-choice"
+                style="--terrain-color: #3d9970"
+                type="button"
+                data-surface="wet_grass"
+                aria-pressed="false"
+              >
+                Grass
+              </button>
+              <button
+                class="terrain-choice"
+                style="--terrain-color: #5b3a29"
+                type="button"
+                data-surface="mud"
+                disabled
+                title="No validated v3 multiplier is available for mud."
+                aria-pressed="false"
+              >
+                Mud — unsupported
+              </button>
+              <button
+                class="terrain-choice"
+                style="--terrain-color: #e5c07b"
+                type="button"
+                data-surface="sand"
+                disabled
+                title="No validated v3 multiplier is available for sand."
+                aria-pressed="false"
+              >
+                Sand — unsupported
+              </button>
+            </div>
+          </div>
+          <p class="model-control-note">
+            Chart reference: 5:00/km flat pace and a 1.2 km continuous climb.
+            The route-page toggle changes downhill behaviour only. Technicality
+            and shoes are not predictive inputs in v3.
+          </p>
+        </div>
+        <div id="modelChart"></div>
+        <p class="model-explanation">
+          <strong>Plain English:</strong> the model splits an activity or route
+          into 100 m chunks, combines grade physics with a climb-length-aware
+          uphill layer, supported surface multipliers and learned downhill
+          control, then recombines the chunks into flat-equivalent pace or
+          predicted route pace.
+        </p>
+        <p class="model-explanation">
+          <strong>How to read this chart:</strong> the dashed line is smooth
+          tarmac. The solid line uses your selected supported terrain. Zero is
+          the model's estimate for 0% smooth tarmac; positive values mean extra
+          seconds per kilometre and negative values mean a faster pace.
+        </p>
+      </section>
     </div>
-
-    <footer>
-      Model: model_20260610_multiuser_delta_100m_gam_v1, browser package v0.2-beta-static-tiles. Terrain data derived from OpenStreetMap © OpenStreetMap contributors.
-      FIT decoding includes fit-file-parser, Copyright © 2015 Pierre Jacquier, used under the MIT License.
-      Mapping uses Leaflet under a permissive licence. Predictions are estimates, not medical or safety advice.
-    </footer>
-  </main>
-  <div id="modelOverlay" class="model-overlay" hidden>
-    <section class="model-dialog" role="dialog" aria-modal="true" aria-labelledby="modelDialogTitle">
-      <div class="model-dialog-head">
-        <div>
-          <h2 id="modelDialogTitle">About the model</h2>
-          <p>How gradient and terrain change the modelled pace relative to running on smooth, flat tarmac.</p>
-        </div>
-        <button id="closeModelButton" class="model-close" type="button" aria-label="Close about the model">&times;</button>
-      </div>
-      <div class="model-controls">
-        <div>
-          <span class="model-control-label">Terrain</span>
-          <div id="modelSurfacePicker" class="terrain-picker" role="group" aria-label="Terrain">
-            <button class="terrain-choice" style="--terrain-color:#4b5563" type="button" data-surface="tarmac" aria-pressed="false">Tarmac</button>
-            <button class="terrain-choice" style="--terrain-color:#d69e2e" type="button" data-surface="gravel" aria-pressed="false">Gravel</button>
-            <button class="terrain-choice is-active" style="--terrain-color:#8b5e3c" type="button" data-surface="hard_trail" aria-pressed="true">Hard trail</button>
-            <button class="terrain-choice" style="--terrain-color:#3d9970" type="button" data-surface="wet_grass" aria-pressed="false">Wet grass</button>
-            <button class="terrain-choice" style="--terrain-color:#5b3a29" type="button" data-surface="mud" aria-pressed="false">Mud</button>
-            <button class="terrain-choice" style="--terrain-color:#e5c07b" type="button" data-surface="sand" aria-pressed="false">Sand</button>
-          </div>
-        </div>
-        <label class="technicality-control" for="modelTechnicalitySlider">
-          <span class="technicality-heading">
-            <span class="model-control-label">Technicality (roughness underfoot)</span>
-            <output id="modelTechnicalityValue" for="modelTechnicalitySlider">Typical trail (0.9)</output>
-          </span>
-          <input id="modelTechnicalitySlider" type="range" min="0" max="2" step="0.1" value="0.9">
-          <span class="slider-scale"><span>Smooth</span><span>Extreme</span></span>
-        </label>
-      </div>
-      <div id="modelChart"></div>
-      <p class="model-explanation"><strong>Plain English:</strong> the model splits an activity or route into 100 m chunks, estimates the effect of gradient, surface, roughness, shoe type and effort, then recombines the chunks into flat-equivalent pace or predicted route pace.</p>
-      <p class="model-explanation"><strong>How to read this chart:</strong> the dashed line is smooth tarmac. The solid line uses your selected terrain and technicality. Zero is the model's estimate for 0% smooth tarmac; positive values mean extra seconds per kilometre and negative values mean a faster pace.</p>
-    </section>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" defer></script>
-  <script src="terrain-pace-model.js?v=0.2-beta-static-tiles" defer></script>
-  <script src="terrain-pace-lab.js?v=0.2-beta-static-tiles" defer></script>
-</body>
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="terrain-pace-model.js?v=0.3.1-v3-beta" defer></script>
+    <script src="tpl-engine-v3.js?v=0.3.1-v3-beta" defer></script>
+    <script src="terrain-pace-lab.js?v=0.3.1-v3-beta" defer></script>
+  </body>
 </html>
