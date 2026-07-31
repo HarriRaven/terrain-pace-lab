@@ -3,15 +3,18 @@
   if (!T) throw new Error("The Harri model data failed to load.");
   if (!window.TPLV3Engine)
     throw new Error("The Terrain Pace Lab v3 engine failed to load.");
-  var V3_MODEL = await fetch("tpl-independent-model-v3.json", {
-      cache: "force-cache",
-    }).then((response) => {
+  var V3_MODEL = await fetch(
+      "tpl-independent-model-v3.json?v=0.3.2.1-fit-uphill-cachefix",
+      {
+        cache: "no-cache",
+      },
+    ).then((response) => {
       if (!response.ok)
         throw new Error("The Terrain Pace Lab v3 model data failed to load.");
       return response.json();
     }),
     V3 = window.TPLV3Engine.create(V3_MODEL),
-    APP_VERSION = "v0.3.2-fit-uphill-beta";
+    APP_VERSION = "v0.3.2.1-fit-uphill-cachefix";
   var X = window.L,
     de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
     ue = import(de).then((e) => e.default),
@@ -2841,4 +2844,15 @@ out tags geom;`;
   });
   b("#analysisMode")?.addEventListener("change", vt);
   vt();
-})();
+})().catch((error) => {
+  console.error(error);
+  const status = document.querySelector("#status");
+  const statusText = document.querySelector("#statusText");
+  const analyseButton = document.querySelector("#analyseButton");
+  if (status) status.dataset.kind = "error";
+  if (statusText) {
+    statusText.textContent =
+      error?.message || "Terrain Pace Lab failed to initialise. Reload the page.";
+  }
+  if (analyseButton) analyseButton.disabled = true;
+});
