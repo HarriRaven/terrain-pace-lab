@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="icon" href="data:," />
-    <title>Terrain Pace Lab v0.3 Beta</title>
+    <title>Terrain Pace Lab v0.3.2 Beta</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
@@ -15,7 +15,7 @@
     />
     <link
       rel="stylesheet"
-      href="terrain-pace-lab.css?v=0.3.1-v3-beta"
+      href="terrain-pace-lab.css?v=0.3.2-fit-uphill-beta"
     />
   </head>
   <body>
@@ -24,7 +24,7 @@
         <div>
           <h1>
             Terrain Pace Lab
-            <span class="version-pill">v0.3 beta</span>
+            <span class="version-pill">v0.3.2 beta</span>
           </h1>
           <p>Terrain-aware running analysis and route prediction</p>
         </div>
@@ -345,8 +345,9 @@
       </div>
 
       <footer>
-        Model: tpl_independent_effort_v3_8athlete_uphill_context_20260729,
-        browser package v0.3-v3-beta. Terrain data derived from OpenStreetMap ©
+        Route model: tpl_independent_effort_v3_8athlete_uphill_context_20260729.
+        Completed-run model: tpl_completed_fit_uphill_v1_20260731. Browser
+        package v0.3.2 beta. Terrain data derived from OpenStreetMap ©
         OpenStreetMap contributors. FIT decoding includes fit-file-parser,
         Copyright © 2015 Pierre Jacquier, used under the MIT License. Mapping
         uses Leaflet under a permissive licence. Predictions are estimates, not
@@ -455,10 +456,10 @@
         <div id="modelChart"></div>
         <p class="model-explanation">
           <strong>Plain English:</strong> the model splits an activity or route
-          into 100 m chunks, combines grade physics with a climb-length-aware
-          uphill layer, supported surface multipliers and learned downhill
-          control, then recombines the chunks into flat-equivalent pace or
-          predicted route pace.
+          into 100 m chunks. Route prediction uses climb-context pacing;
+          completed FIT analysis instead uses a separately calibrated energetic
+          uphill adjustment so every climb counts. Supported surface
+          multipliers and learned downhill control are retained in both modes.
         </p>
         <p class="model-explanation">
           <strong>How to read this chart:</strong> the dashed line is smooth
@@ -474,8 +475,8 @@
       crossorigin="anonymous"
       defer
     ></script>
-    <script src="terrain-pace-model.js?v=0.3.1-v3-beta" defer></script>
-    <script src="tpl-engine-v3.js?v=0.3.1-v3-beta" defer></script>
-    <script src="terrain-pace-lab.js?v=0.3.1-v3-beta" defer></script>
+    <script src="terrain-pace-model.js?v=0.3.2-fit-uphill-beta" defer></script>
+    <script src="tpl-engine-v3.js?v=0.3.2-fit-uphill-beta" defer></script>
+    <script src="terrain-pace-lab.js?v=0.3.2-fit-uphill-beta" defer></script>
   </body>
 </html>

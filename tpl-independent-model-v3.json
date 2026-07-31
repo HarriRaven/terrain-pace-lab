@@ -8380,6 +8380,32 @@
     "longerClimbPolicy": "Log-distance extrapolation toward the full steady-state penalty; show low-confidence warning beyond 2400 m.",
     "toggleEffect": "Identical in Typical and Performance. The q50/q75 toggle changes downhill control only."
   },
+  "completedRunAdjustment": {
+    "modelVersion": "tpl_completed_fit_uphill_v1_20260731",
+    "status": "heldout_validated_beta",
+    "scope": "Completed FIT analysis only; prospective GPX prediction is unchanged.",
+    "positiveGradeMethod": "C0 + uphillScale * (Minetti(grade) - C0)",
+    "uphillScale": 0.8,
+    "climbLengthUsed": false,
+    "gradeDomainPct": [
+      0.0,
+      15.0
+    ],
+    "selectionMetric": "Activity-weighted five-fold CV mean per-activity log-HR RMSE on chunks at least 2% uphill.",
+    "selectionActivities": 1962,
+    "temporalHeldoutActivities": 446,
+    "temporalHeldoutMeanActivityRmseLogHr": 0.06433168147907624,
+    "oldClimbContextMeanActivityRmseLogHr": 0.06615906616804347,
+    "relativeRmseImprovementVsOldPct": 2.7621077424607083,
+    "bootstrapScaleMedian": 0.8,
+    "bootstrapScaleInterval95Pct": [
+      0.7,
+      1.2
+    ],
+    "garminPowerUsed": false,
+    "downhillPolicy": "Retain the existing Typical q50 downhill control.",
+    "surfacePolicy": "Retain the existing supported surface multipliers."
+  },
   "rollingOriginValidation": {
     "developmentCohort": 2024,
     "confirmationCohorts": [

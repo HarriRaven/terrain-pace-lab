@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "routePredictionParity": {
+    "checks": 800,
+    "maximumAbsoluteDifferenceSecPerKm": 0
+  },
+  "completedRunDownhillParityChecks": 4,
+  "completedRunModelVersion": "tpl_completed_fit_uphill_v1_20260731",
+  "completedRunUphillScale": 0.8,
+  "mundaydeanTarmacGradeOnly": {
+    "distanceKm": 15.39029,
+    "elapsedTimeS": 4538,
+    "oldClimbContext": {
+      "terrainCostS": 147.67192877895712,
+      "actualPaceSecPerKm": 294.86124043146685,
+      "adjustedPaceSecPerKm": 285.2661042268237
+    },
+    "newFitEnergetic": {
+      "terrainCostS": 557.6153528468236,
+      "actualPaceSecPerKm": 294.86124043146685,
+      "adjustedPaceSecPerKm": 258.6296065345862
+    },
+    "note": "Surface factors are intentionally tarmac-only here so the uphill-engine change is isolated. The browser retains its separate mapped-surface correction."
+  }
+}

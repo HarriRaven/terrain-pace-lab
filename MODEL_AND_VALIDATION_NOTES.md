@@ -59,4 +59,15 @@ collection from the existing hosted platform. It retains the existing static
 tile loader and Overpass fallback. Copy the production `terrain_tiles`
 directory into `public/tpl/terrain_tiles` before replacing the established
 hosted beta if static coverage must be preserved.
+# v0.3.2 completed-run FIT uphill change
+
+Completed FIT analysis now uses a separate energetic uphill model with a
+positive-grade scale of 0.8 and no climb-length attenuation. The existing
+climb-context layer remains unchanged for prospective GPX route prediction.
+
+The FIT scale was selected using activity-weighted five-fold cross-validation
+on earlier activities and checked on 446 later held-out activities. Mean
+per-activity log-HR RMSE on meaningful uphill chunks was 0.06433, compared with
+0.06616 for the previous climb-context FIT inversion. Garmin power was not
+used. See `FIT_UPHILL_VALIDATION_REPORT.md` for limitations and full details.
 

@@ -1,43 +1,38 @@
-# Terrain Pace Lab v0.3.1 — GitHub overlay
+# Terrain Pace Lab v0.3.2 — FIT uphill beta overlay
 
-These are the final tested application files from the v0.3.1 beta.
+This overlay adds the separately calibrated completed-run FIT uphill model.
+It does not change prospective GPX route prediction.
 
-## Copy into the cloned repository
+## Scientific change
 
-Copy all files from this folder into:
+- Positive-grade FIT chunks use 0.8 of the Minetti energetic increment above
+  flat running cost.
+- The FIT adjustment is independent of contiguous climb length: every uphill
+  chunk counts.
+- Downhill Typical q50 control and supported surface multipliers are unchanged.
+- Selection used activity-weighted five-fold CV on earlier activities; the
+  final comparison used the athlete-specific later temporal split.
+- Garmin power was not used.
 
-`C:\Users\exet4339\terrain-pace-lab`
+See `FIT_UPHILL_VALIDATION_REPORT.md` and
+`tpl_completed_fit_uphill_v1.json` for the audit.
 
-Choose **Replace the files in the destination** when Windows asks.
+## Safe repository update
 
-This overlay deliberately contains no `terrain_tiles` folder. Copying it over
-the repository therefore preserves the existing large static terrain-tile
-collection. Do not delete or replace the cloned repository itself.
+Copy these files over the cloned `HarriRaven/terrain-pace-lab` repository.
+Do not delete the existing repository or its `terrain_tiles` directory.
 
-## Confirm and publish
-
-Open PowerShell and run:
+Then run:
 
 ```powershell
-cd C:\Users\exet4339\terrain-pace-lab
 git status
-```
-
-You should see modified application files and several new v3 model files. Then:
-
-```powershell
-git add index.html terrain-pace-lab.css terrain-pace-lab.js terrain-pace-model.js tpl-engine-v3.js tpl-independent-model-v3.json OSM_ATTRIBUTION.md MODEL_AND_VALIDATION_NOTES.md README_FIRST.md SHA256SUMS.txt
-git commit -m "Release Terrain Pace Lab v0.3.1"
+git add index.html terrain-pace-lab.css terrain-pace-lab.js terrain-pace-model.js tpl-engine-v3.js tpl-independent-model-v3.json OSM_ATTRIBUTION.md MODEL_AND_VALIDATION_NOTES.md FIT_UPHILL_VALIDATION_REPORT.md tpl_completed_fit_uphill_v1.json browser_fit_uphill_test.json README_FIRST.md SHA256SUMS.txt
+git commit -m "Add calibrated completed-run FIT uphill model"
 git push origin main
 ```
 
-The GitHub-linked Netlify project should start a deploy automatically. Check
-Netlify's **Deploys** page and then test the live application.
-
 ## Release identity
 
-- Application release: v0.3.1
-- Model: `tpl_independent_effort_v3_8athlete_uphill_context_20260729`
-- Authoritative tested source commit: `575a848`
-- Static terrain tiles: preserved from the existing GitHub repository
-
+- Application beta: v0.3.2
+- Route model: `tpl_independent_effort_v3_8athlete_uphill_context_20260729`
+- Completed-run model: `tpl_completed_fit_uphill_v1_20260731`

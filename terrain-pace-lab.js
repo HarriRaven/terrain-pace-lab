@@ -11,7 +11,7 @@
       return response.json();
     }),
     V3 = window.TPLV3Engine.create(V3_MODEL),
-    APP_VERSION = "v0.3.1-v3-beta";
+    APP_VERSION = "v0.3.2-fit-uphill-beta";
   var X = window.L,
     de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
     ue = import(de).then((e) => e.default),
@@ -1160,12 +1160,11 @@ out tags geom;`;
   function qe(e) {
     const mode = "Typical";
     return V3.annotateClimbContext(e).map((chunk) => {
-      const inversion = V3.invertFlatPace(
+      const inversion = V3.invertCompletedRunFlatPace(
         chunk.observedPaceSecPerKm,
         chunk.gradePct,
         chunk,
         mode,
-        chunk.positiveClimbDistanceM,
       );
       const flatPace = inversion.flatPaceSecPerKm;
       const prediction = inversion.prediction;

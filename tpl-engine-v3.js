@@ -45,10 +45,19 @@
     const power = model.independentPower;
     const downhill = model.downhillControl;
     const uphill = model.uphillPacingControl;
+    const completedRun = model.completedRunAdjustment;
     const gradeDomain = model.gradePaceLookup.gradeDomainPct;
     const paceGrid = downhill.flatPaceGridSecPerKm;
     const descentGrid = downhill.downhillMagnitudeGridPct;
     const supportedSurfaceKeys = ["tarmac", "gravel", "hard_trail", "wet_grass"];
+
+    if (
+      !completedRun ||
+      !Number.isFinite(completedRun.uphillScale) ||
+      completedRun.uphillScale < 0
+    ) {
+      throw new Error("The completed-run FIT adjustment is missing or invalid.");
+    }
 
     function minettiCost(gradeFraction) {
       const [a5, a4, a3, a2, a1, a0] =
@@ -81,6 +90,38 @@
       for (let iteration = 0; iteration < 64; iteration += 1) {
         const midpoint = (lower + upper) / 2;
         if (componentPower(midpoint, gradePct) > targetPower) {
+          upper = midpoint;
+        } else {
+          lower = midpoint;
+        }
+      }
+      return (lower + upper) / 2;
+    }
+
+    function completedRunComponentPower(speedMS, gradePct) {
+      const flatCost = minettiCost(0);
+      const rawCost = minettiCost(gradePct / 100);
+      const metabolicCost =
+        gradePct > 0
+          ? flatCost + completedRun.uphillScale * (rawCost - flatCost)
+          : rawCost;
+      const metabolic = metabolicCost * speedMS;
+      const aerodynamic =
+        0.5 *
+        power.airDensityKgM3 *
+        power.CdAPerKgM2Kg *
+        Math.max(speedMS, 0) ** 3;
+      return Math.max(metabolic + aerodynamic, 0.25);
+    }
+
+    function completedRunPhysicsLimitedSpeed(flatPaceSecPerKm, gradePct) {
+      const flatSpeed = 1000 / flatPaceSecPerKm;
+      const targetPower = completedRunComponentPower(flatSpeed, 0);
+      let lower = 0.05;
+      let upper = 20;
+      for (let iteration = 0; iteration < 64; iteration += 1) {
+        const midpoint = (lower + upper) / 2;
+        if (completedRunComponentPower(midpoint, gradePct) > targetPower) {
           upper = midpoint;
         } else {
           lower = midpoint;
@@ -169,6 +210,76 @@
       return supportedSurfaceKeys.includes(key)
         ? model.surfaceEffortMultipliers[key]
         : 1;
+    }
+
+    function completedRunGradeMultiplier(
+      flatPaceSecPerKm,
+      gradePct,
+      mode = "Typical",
+    ) {
+      const boundedGrade = clamp(gradePct, gradeDomain[0], gradeDomain[1]);
+      if (boundedGrade <= 0) {
+        const inherited = gradeMultiplier(
+          flatPaceSecPerKm,
+          boundedGrade,
+          mode,
+          0,
+        );
+        return {
+          ...inherited,
+          fitEnergeticUphill: false,
+          fitUphillScale: null,
+          climbScale: null,
+          longClimb: false,
+        };
+      }
+      const flatSpeed = 1000 / flatPaceSecPerKm;
+      const gradeSpeed = completedRunPhysicsLimitedSpeed(
+        flatPaceSecPerKm,
+        boundedGrade,
+      );
+      return {
+        multiplier: flatSpeed / gradeSpeed,
+        gradePct: boundedGrade,
+        gradeClamped: boundedGrade !== gradePct,
+        paceClamped:
+          flatPaceSecPerKm < paceGrid[0] ||
+          flatPaceSecPerKm > paceGrid[paceGrid.length - 1],
+        gridClamped: false,
+        downhillControlBinding: false,
+        climbScale: null,
+        longClimb: false,
+        fitEnergeticUphill: true,
+        fitUphillScale: completedRun.uphillScale,
+      };
+    }
+
+    function predictCompletedRun(
+      flatPaceSecPerKm,
+      gradePct,
+      chunk,
+      mode = "Typical",
+    ) {
+      const grade = completedRunGradeMultiplier(
+        flatPaceSecPerKm,
+        gradePct,
+        mode,
+      );
+      const surface = surfaceFactor(chunk);
+      const predictedPaceSecPerKm =
+        flatPaceSecPerKm * grade.multiplier * surface;
+      return {
+        ...grade,
+        mode,
+        surfaceFactor: surface,
+        predictedPaceSecPerKm,
+        totalMultiplier: grade.multiplier * surface,
+        gradeCostSecPerKm:
+          flatPaceSecPerKm * (grade.multiplier - 1),
+        surfaceCostSecPerKm:
+          predictedPaceSecPerKm -
+          flatPaceSecPerKm * grade.multiplier,
+      };
     }
 
     function predict(
@@ -270,6 +381,70 @@
       };
     }
 
+    function invertCompletedRunFlatPace(
+      observedPaceSecPerKm,
+      gradePct,
+      chunk,
+      mode = "Typical",
+    ) {
+      let lower = paceGrid[0];
+      let upper = paceGrid[paceGrid.length - 1];
+      const lowerPrediction = predictCompletedRun(
+        lower,
+        gradePct,
+        chunk,
+        mode,
+      );
+      const upperPrediction = predictCompletedRun(
+        upper,
+        gradePct,
+        chunk,
+        mode,
+      );
+      let boundary = null;
+      if (observedPaceSecPerKm <= lowerPrediction.predictedPaceSecPerKm) {
+        boundary = "fast";
+        return {
+          flatPaceSecPerKm: lower,
+          boundary,
+          prediction: lowerPrediction,
+        };
+      }
+      if (observedPaceSecPerKm >= upperPrediction.predictedPaceSecPerKm) {
+        boundary = "slow";
+        return {
+          flatPaceSecPerKm: upper,
+          boundary,
+          prediction: upperPrediction,
+        };
+      }
+      for (let iteration = 0; iteration < 48; iteration += 1) {
+        const midpoint = (lower + upper) / 2;
+        const current = predictCompletedRun(
+          midpoint,
+          gradePct,
+          chunk,
+          mode,
+        );
+        if (current.predictedPaceSecPerKm > observedPaceSecPerKm) {
+          upper = midpoint;
+        } else {
+          lower = midpoint;
+        }
+      }
+      const flatPaceSecPerKm = (lower + upper) / 2;
+      return {
+        flatPaceSecPerKm,
+        boundary,
+        prediction: predictCompletedRun(
+          flatPaceSecPerKm,
+          gradePct,
+          chunk,
+          mode,
+        ),
+      };
+    }
+
     function annotateClimbContext(chunks) {
       const annotated = chunks.map((chunk) => ({
         ...chunk,
@@ -306,10 +481,15 @@
       gradeDomainPct: gradeDomain,
       supportedClimbDistanceM: uphill.wellSupportedThroughClimbDistanceM,
       surfaceMultipliers: model.surfaceEffortMultipliers,
+      completedRunModelVersion: completedRun.modelVersion,
+      completedRunUphillScale: completedRun.uphillScale,
       predict,
       invertFlatPace,
+      predictCompletedRun,
+      invertCompletedRunFlatPace,
       annotateClimbContext,
       gradeMultiplier,
+      completedRunGradeMultiplier,
       surfaceFactor,
     };
   }
