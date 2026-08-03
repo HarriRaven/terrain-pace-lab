@@ -20,7 +20,7 @@
       ),
     ]),
     V3 = window.TPLV51Engine.create(V3_MODEL, COMPLETED_FIT_MODEL),
-    APP_VERSION = "v0.3.3-model-v5.1";
+    APP_VERSION = "v0.3.4-pilot-model-v5.1";
   var X = window.L,
     de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
     ue = import(de).then((e) => e.default),
@@ -2085,10 +2085,6 @@ out tags geom;`;
       t.push(
         `Confidence is ${ci.label.toLowerCase()} because of ${ci.reasons.join(", ")}.`,
       );
-    if (b("#contributeData")?.checked)
-      t.push(
-        "Data contribution interest marked in downloads only. No data has been sent automatically.",
-      );
     let n = t.length
       ? t.map((i) => `<li>${I(i)}</li>`).join("")
       : "<li>No data quality issues found.</li>";
@@ -2100,6 +2096,11 @@ out tags geom;`;
       },
     );
     requestAnimationFrame(() => Ue(e));
+    window.dispatchEvent(
+      new CustomEvent("tpl:analysis-complete", {
+        detail: { mode: e.summary?.mode || null },
+      }),
+    );
   }
   function et(e) {
     return {
@@ -2113,7 +2114,6 @@ out tags geom;`;
       technicalityEffectApplied: false,
       descentMode: e.descentMode || "Typical",
       displayUnit: currentUnit(),
-      contributionInterest: !!b("#contributeData")?.checked,
       summary: e.summary,
       osm: e.osm,
       warnings: e.warnings,
@@ -2777,10 +2777,6 @@ out tags geom;`;
     b("#analysisMode").value = "route";
     vt();
     runDemoRoute();
-  });
-  b("#contributeData")?.addEventListener("change", (e) => {
-    let t = b("#contributeNote");
-    t && (t.hidden = !e.target.checked);
   });
   b("#displayUnit")?.addEventListener("change", () => {
     N.result && Qe(N.result);

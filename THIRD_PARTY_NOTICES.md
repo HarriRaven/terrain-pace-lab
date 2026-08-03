@@ -1,8 +1,19 @@
 # Third-party notices
 
 This notice reflects the direct browser dependencies in Terrain Pace Lab
-v0.3.3, audited on 3 August 2026. Re-run the dependency audit whenever a
+v0.3.4, audited on 3 August 2026. Re-run the dependency audit whenever a
 deployed version changes.
+
+## Supabase JavaScript client 2.112.0
+
+SPDX: MIT  
+Copyright © Supabase, Inc. and contributors
+
+The browser contribution flow vendors the upstream UMD distribution and the
+Netlify functions use the pinned npm package. Permission is granted under the
+MIT Licence to use, copy, modify, merge, publish, distribute, sublicense and/or
+sell copies, provided that the copyright and permission notice are retained.
+Upstream: https://github.com/supabase/supabase-js
 
 ## Leaflet 1.9.4
 

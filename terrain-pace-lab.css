@@ -1101,6 +1101,135 @@ body.modal-open {
 .checkbox-line input {
   margin-top: 2px;
 }
+.contribution-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-color: #99f6e4;
+  background: #f0fdfa;
+}
+.contribution-panel[hidden] {
+  display: none;
+}
+.contribution-panel h2,
+.contribution-panel p {
+  margin: 0;
+}
+.contribution-panel p {
+  margin-top: 6px;
+  color: #475569;
+}
+.contribution-dialog {
+  max-width: 760px;
+}
+.contribution-copy {
+  padding: 14px;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #334155;
+}
+.contribution-copy p {
+  margin: 0 0 10px;
+}
+.contribution-copy p:last-child {
+  margin-bottom: 0;
+}
+.contribution-confirmations {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+}
+.contribution-confirmations legend {
+  padding: 0 6px;
+  font-weight: 800;
+}
+.contribution-confirmations label {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.contribution-confirmations input {
+  margin-top: 3px;
+}
+.contribution-status {
+  min-height: 1.5em;
+  margin-top: 14px;
+  color: #334155;
+  font-weight: 700;
+}
+.contribution-status.error {
+  color: #b91c1c;
+}
+.contribution-status.success {
+  color: #047857;
+}
+@media (max-width: 700px) {
+  .contribution-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+.management-shell {
+  max-width: 900px;
+}
+.management-card {
+  display: grid;
+  gap: 12px;
+}
+.management-card input[type="text"],
+.management-card input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+.management-result {
+  overflow: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  white-space: pre-wrap;
+}
+.danger-button {
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+.button-link {
+  display: inline-block;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 800;
+  text-decoration: none;
+}
+.legal-page {
+  max-width: 900px;
+  padding-top: 30px;
+  padding-bottom: 40px;
+  line-height: 1.6;
+}
+.legal-page h2 {
+  margin-top: 28px;
+}
+.draft-banner {
+  padding: 14px;
+  border: 1px solid #f59e0b;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #92400e;
+}
 .download-actions {
   display: flex;
   gap: 8px;

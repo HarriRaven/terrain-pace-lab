@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.3 — model v5.1 deployment
+# Terrain Pace Lab v0.3.4 — model v5.1 closed pilot deployment
 
 This folder is a deployment-ready update for the Terrain Pace Lab GitHub
 repository and Netlify deployment. It includes the integrated v5.1 route and
@@ -16,7 +16,12 @@ files. Extract it over the current repository so the existing
   repairs provenance, role separation and release metadata.
 - Visible version wording, dependency notices, OSM attribution and checksums
   are current.
-- The optional future-data wording now says `pseudonymised`, not `anonymised`.
+- Adds invitation-only contribution, receipt, status, withdrawal and scheduled
+  retention functions while leaving collection closed in Supabase.
+- Adds explicit, unticked contribution confirmations after a completed FIT
+  analysis. Ordinary analysis still uploads nothing.
+- Adds a private one-file signed-upload flow and keeps the Supabase service-role
+  key server-side.
 
 ## Publish safely
 
@@ -27,22 +32,22 @@ files. Extract it over the current repository so the existing
 3. Confirm that `index.html` remains at the repository root.
    Also confirm that `terrain_tiles/gb` and `terrain_tiles/nl` still contain
    the existing `.json.gz` files.
-4. Commit on a branch such as `integrate-model-v5.1`.
-5. Preview the branch deployment and test one GPX prediction and one completed
-   FIT analysis.
-6. Merge to the Netlify production branch only after those checks pass.
+4. Add the required Netlify environment variables listed in
+   `PILOT_DEPLOYMENT_CHECKLIST.md`; mark the service-role key as secret.
+5. Push the update and verify that ordinary GPX/FIT analysis still works and
+   that the contribution panel remains hidden while collection is disabled.
 
 Suggested command-line commit:
 
 ```text
 git add -A
-git commit -m "Integrate Terrain Pace Lab model v5.1"
-git push -u origin integrate-model-v5.1
+git commit -m "Add closed v0.3.4 FIT contribution pilot"
+git push origin main
 ```
 
 ## Release identity
 
-- Browser package: `v0.3.3-model-v5.1`
+- Browser package: `v0.3.4-pilot-model-v5.1`
 - Route model: `tpl_route_v5_1_8athlete_20260803`
 - Completed-FIT model: `tpl_completed_fit_v5_1_6athlete_20260803`
 - Terrain coverage: Great Britain and Netherlands, 797 static tiles
@@ -50,10 +55,10 @@ git push -u origin integrate-model-v5.1
 
 ## Scope and privacy
 
-This release does not upload or retain FIT files. Analysis remains in the
-browser. The future contribution checkbox records interest only and is not a
-consent or upload mechanism. The separate FIT-contribution service must not be
-enabled until its governance, security, deletion and ICO launch gates are met.
+Ordinary analysis remains in the browser. The contribution interface appears
+only when the database switch is enabled and a controller-approved consent
+version is active. The supplied project remains closed, so deploying these
+files alone cannot accept a contribution.
 
 No RDS files, FIT files, athlete-level rows, private lineage registers or
 private validation inputs are included.

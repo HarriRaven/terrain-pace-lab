@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrain Pace Lab FIT contribution privacy notice — development draft</title>
+    <link rel="stylesheet" href="terrain-pace-lab.css?v=0.3.4-pilot" />
+  </head>
+  <body>
+    <main class="shell legal-page">
+      <h1>Privacy notice for FIT model contributions</h1>
+      <p class="draft-banner"><strong>Development draft.</strong> FIT collection remains disabled. This wording must be approved and version-registered before any real contribution is accepted.</p>
+      <p><strong>Controller:</strong> Harri Ravenscroft · <a href="mailto:harri.ravenscroft@hotmail.co.uk">harri.ravenscroft@hotmail.co.uk</a></p>
+      <h2>Scope and choice</h2>
+      <p>This notice covers optional, invitation-only contribution of a FIT activity by a UK adult aged 18 or over for Terrain Pace Lab model development. Ordinary in-browser analysis does not upload the FIT. Declining does not prevent analysis.</p>
+      <h2>Information processed</h2>
+      <p>A contributed FIT may contain route coordinates, timestamps, elevation, pace, cadence, heart rate, running dynamics, power and device metadata. The service also records active consent confirmations, random contribution and participant identifiers, a file checksum, processing status and hashed deletion credentials. It does not require a name, account or email address.</p>
+      <p>These records are pseudonymised, not anonymous. Location, time and physiological information may identify a person or reveal health-related information.</p>
+      <h2>Purposes and legal basis</h2>
+      <p>The information is used to validate FIT parsing, derive minimised model inputs, assess model bias and calibration, train and validate Terrain Pace Lab models, maintain model lineage, handle withdrawal and deletion, secure the pilot and investigate failures. Model development may support a future commercial product.</p>
+      <p>The intended lawful basis is consent under UK GDPR Article 6(1)(a). Where physiological or inferred information is data concerning health, the intended condition is explicit consent under Article 9(2)(a). Consent is voluntary and may be withdrawn at any time.</p>
+      <h2>Storage and processors</h2>
+      <p>Raw FIT files are held in private Supabase Storage in the London region. Restricted metadata is held in the associated Supabase Postgres project. The application and server-side contribution functions are hosted by Netlify. Provider processing, support, security, backups and subprocessors may involve locations outside the UK; the final approved notice will identify the applicable safeguards and signed data-processing arrangements.</p>
+      <h2>Retention and minimisation</h2>
+      <ul>
+        <li>Raw FIT and exact extracted route/timestamp data: deleted no later than 30 days after upload.</li>
+        <li>Pseudonymous derived activity records: deleted no later than three years after upload.</li>
+        <li>Derived training records exclude names, email addresses, original filenames, device serial numbers, exact coordinates and absolute activity timestamps.</li>
+        <li>Withdrawal stops future training use and triggers deletion or exclusion under the retention and model-lineage process.</li>
+      </ul>
+      <h2>Rights and withdrawal</h2>
+      <p>Use the private deletion credential supplied in the downloadable receipt at the <a href="manage-contribution.html">contribution management page</a>, or contact the controller. Subject to applicable law, contributors may request access, correction, deletion, restriction, portability or withdrawal of consent and may complain to the Information Commissioner’s Office.</p>
+      <p><a href="/">Return to Terrain Pace Lab</a></p>
+    </main>
+  </body>
+</html>

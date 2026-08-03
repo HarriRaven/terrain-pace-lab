@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.3 model and validation notes
+# Terrain Pace Lab v0.3.4 model and validation notes
 
 ## Release decision
 
@@ -73,4 +73,3 @@ The machine-readable summary is in `MODEL_V5_1_BROWSER_PARITY.json`.
   Netherlands; fallback terrain lookup can fail or be rate-limited elsewhere.
 - New prospective routes are still required before making a production-
   validation claim.
-

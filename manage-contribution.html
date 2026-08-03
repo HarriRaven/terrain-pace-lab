@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Manage a Terrain Pace Lab contribution</title>
+    <link rel="stylesheet" href="terrain-pace-lab.css?v=0.3.4-pilot" />
+  </head>
+  <body>
+    <main class="shell management-shell">
+      <header class="app-header">
+        <div>
+          <h1>Manage a FIT contribution</h1>
+          <p>Check its status or withdraw consent and request deletion.</p>
+        </div>
+        <a class="button-link" href="/">Back to Terrain Pace Lab</a>
+      </header>
+      <section class="panel section management-card">
+        <p>
+          Upload your private receipt to fill these fields locally, or paste the
+          contribution ID and deletion credential. The credential is sent only
+          when you request status or deletion and is never placed in the URL.
+        </p>
+        <label for="receiptFile">Private receipt (optional)</label>
+        <input id="receiptFile" type="file" accept=".json,application/json" />
+        <label for="manageContributionId">Contribution ID</label>
+        <input id="manageContributionId" type="text" autocomplete="off" />
+        <label for="manageDeletionToken">Deletion credential</label>
+        <input id="manageDeletionToken" type="password" autocomplete="off" />
+        <label class="checkbox-line">
+          <input id="confirmWithdrawal" type="checkbox" />
+          I understand that withdrawal deletes the raw FIT and derived activity
+          records and prevents future use, subject to the published notice.
+        </label>
+        <div class="actions">
+          <button id="checkContributionButton" class="secondary" type="button">Check status</button>
+          <button id="withdrawContributionButton" class="danger-button" type="button">Withdraw and delete</button>
+        </div>
+        <div id="managementStatus" class="contribution-status" role="status" aria-live="polite"></div>
+        <pre id="managementResult" class="management-result" hidden></pre>
+      </section>
+      <footer>
+        Privacy contact: <a href="mailto:harri.ravenscroft@hotmail.co.uk">harri.ravenscroft@hotmail.co.uk</a>.
+        See the <a href="PRIVACY_NOTICE_FIT_CONTRIBUTIONS.html">FIT contribution privacy notice</a>.
+      </footer>
+    </main>
+    <script src="manage-contribution.js?v=0.3.4-pilot" defer></script>
+  </body>
+</html>
