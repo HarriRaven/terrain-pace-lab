@@ -14,6 +14,11 @@
     Cache-Control = "no-cache"
 
 [[headers]]
+  for = "/*.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
   for = "/terrain_tiles/tile_index.json"
   [headers.values]
     Cache-Control = "no-cache"

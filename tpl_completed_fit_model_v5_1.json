@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 2,
+  "modelVersion": "tpl_completed_fit_v5_1_6athlete_20260803",
+  "status": "heldout_validated_browser_beta",
+  "scope": "completed FIT analysis positive grades only",
+  "prospectiveGpxModelChanged": false,
+  "method": {
+    "positiveGradeCost": "C0 + scale * (Minetti(grade) - C0)",
+    "selectedScale": 0.8,
+    "climbLengthUsed": false,
+    "selectionMetric": "mean per-activity RMSE of within-activity log HR on chunks >=2% grade with >=3 eligible uphill chunks",
+    "selectionData": "earlier activities only; activity-weighted five-fold CV",
+    "confirmationData": "athlete-specific later temporal test split",
+    "garminPowerUsed": false,
+    "hrEffortLagsM": [
+      0,
+      100,
+      200
+    ],
+    "gradeDomainPct": [
+      0,
+      15
+    ],
+    "surfaceMultipliersRetained": {
+      "tarmac": 1.0,
+      "gravel": 1.0110439438922347,
+      "hard_trail": 1.0413953312041442,
+      "wet_grass": 1.0164560278996122
+    },
+    "unsupportedSurfaceKeys": [
+      "mud",
+      "sand"
+    ],
+    "minettiPolynomialCoefficientsDescendingPower": [
+      155.4,
+      -30.4,
+      -43.3,
+      46.3,
+      19.5,
+      3.6
+    ],
+    "airDensityKgM3": 1.225,
+    "CdAPerKgM2Kg": 0.0035
+  },
+  "trainingCounts": {
+    "athletes": 6,
+    "activities": 3121,
+    "chunks": 240374
+  },
+  "crossValidation": {
+    "selectedScale": 0.8,
+    "selected": {
+      "uphill_scale": 0.8,
+      "n_activities": 1962.0,
+      "mean_activity_rmse_log_hr": 0.06232856233238619,
+      "median_activity_rmse_log_hr": 0.04881075795698005,
+      "mean_activity_bias_log_hr": 0.003949347414838656
+    },
+    "currentClimbContext": {
+      "n_activities": 1962,
+      "mean_activity_rmse_log_hr": 0.06274106970499575,
+      "median_activity_rmse_log_hr": 0.05010870998676721,
+      "mean_activity_bias_log_hr": -0.001810548558307549
+    },
+    "bootstrap": {
+      "iterations": 1000,
+      "seed": 42,
+      "n_common_activities": 1962,
+      "selection_median": 0.8,
+      "selection_interval_95_pct": [
+        0.7,
+        1.2
+      ],
+      "selection_counts": {
+        "0.7": 274,
+        "0.8": 375,
+        "0.9": 194,
+        "1.0": 100,
+        "1.1": 29,
+        "1.2": 15,
+        "1.3": 6,
+        "1.4": 1,
+        "1.5": 6
+      }
+    }
+  },
+  "temporalHeldout": {
+    "selected": {
+      "model": "selected_fit_energetic",
+      "n_activities": 446,
+      "mean_activity_rmse_log_hr": 0.06433168147907624,
+      "median_activity_rmse_log_hr": 0.05695468526064041,
+      "mean_activity_bias_log_hr": -0.005760680283847542
+    },
+    "currentClimbContext": {
+      "model": "current_climb_context",
+      "n_activities": 446,
+      "mean_activity_rmse_log_hr": 0.06615906616804347,
+      "median_activity_rmse_log_hr": 0.05854570117916918,
+      "mean_activity_bias_log_hr": -0.011974019549558356
+    },
+    "relativeRmseImprovementVsCurrentPct": 2.7621077424607083,
+    "comparisonTable": [
+      {
+        "model": "selected_fit_energetic",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.06433168147907624,
+        "median_activity_rmse_log_hr": 0.05695468526064041,
+        "mean_activity_bias_log_hr": -0.005760680283847542
+      },
+      {
+        "model": "full_minetti",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.06411957584132182,
+        "median_activity_rmse_log_hr": 0.056680967984737415,
+        "mean_activity_bias_log_hr": -0.0047688954617466
+      },
+      {
+        "model": "current_climb_context",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.06615906616804347,
+        "median_activity_rmse_log_hr": 0.05854570117916918,
+        "mean_activity_bias_log_hr": -0.011974019549558356
+      },
+      {
+        "model": "no_uphill_cost",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.0679086984672231,
+        "median_activity_rmse_log_hr": 0.06120273621333349,
+        "mean_activity_bias_log_hr": -0.014516271359971071
+      }
+    ]
+  },
+  "limitations": [
+    "The calibration uses six athletes with eligible HR and terrain data; the attached v5 inputs do not contain all eight athletes used by the route model.",
+    "The scale is only validated for positive grades from 0% to 15% and should be clamped outside that range.",
+    "The bootstrap selection interval is broad because nearby scales have similar HR error; 0.8 is a beta point estimate, not a physiological constant.",
+    "Downhill control and surface factors are inherited unchanged from the validated route model."
+  ],
+  "modelRole": "completed_fit_flat_equivalent_estimation",
+  "generatedAt": "2026-08-03T08:00:00+00:00",
+  "scientificSeparation": {
+    "prospectiveGpxModelChanged": false,
+    "garminUsedInFit": false,
+    "legacyCircularTargetsUsed": false,
+    "routeModelEmbedded": false,
+    "calibrationAppliesTo": "positive-grade completed-FIT inversion only"
+  },
+  "parameters": {
+    "modelVersion": "tpl_completed_fit_v5_1_6athlete_20260803",
+    "uphillScale": 0.8,
+    "gradeDomainPct": [
+      0,
+      15
+    ],
+    "climbLengthUsed": false
+  },
+  "training": {
+    "cohort": "six pseudonymous athletes with eligible HR and terrain data",
+    "unit": "100 m activity chunks",
+    "counts": {
+      "athletes": 6,
+      "activities": 3121,
+      "chunks": 240374
+    },
+    "inputSnapshots": [
+      {
+        "file": "01-v5_terrain_hr_correction.rds",
+        "sha256": "ec32554fc0ff472376c0ccc8008761c312443606e8fdc72ee7448d4c9d76577c",
+        "rows": 240374,
+        "athletes": 6,
+        "activities": 3121,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "02-v5_chunks_combined_clean.rds",
+        "sha256": "f6a4decbf8c9948461bb5fb97561f7d560fc95cdbe831c0089906630f97eba85",
+        "rows": 260712,
+        "athletes": 6,
+        "activities": 3256,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "03-v5_power_emulator_core.rds",
+        "sha256": "3db6f3d961242d5bd4784baba0fd511c7312e04ddb0db671885fbb5243d54474",
+        "rows": 104301,
+        "athletes": 6,
+        "activities": 1105,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "04-v5_power_emulator_tarmac_broad_sensitivity.rds",
+        "sha256": "4748d761fefd0ca829b110be3fb8fde8160e75da9cba5bfd096b590bb8c54507",
+        "rows": 31632,
+        "athletes": 6,
+        "activities": 1049,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "05-v5_known_shoe_subset.rds",
+        "sha256": "2d30ee7972f592751d0f2badd3b9d0d47a955c7f7468e8feb750c863d5414745",
+        "rows": 117872,
+        "athletes": 4,
+        "activities": 1212,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "06-v5_power_emulator_dynamics.rds",
+        "sha256": "c9b55b191857e03d43058b141cc4999178fddcf5cfd213d28845b151d6dc5750",
+        "rows": 48557,
+        "athletes": 5,
+        "activities": 518,
+        "classification": "private_pseudonymised_model_input"
+      },
+      {
+        "file": "07-v5_power_emulator_tarmac_primary.rds",
+        "sha256": "d45865b1b73e11c5f8f49c24b889ca2b7e3fdb8a803e79ae5ab3e2d0711fb65f",
+        "rows": 12189,
+        "athletes": 4,
+        "activities": 371,
+        "classification": "private_pseudonymised_model_input"
+      }
+    ],
+    "selectionSplit": "activity-weighted five-fold grouped CV on earlier activities",
+    "confirmationSplit": "athlete-specific later temporal activities"
+  },
+  "validation": {
+    "splitUnit": "whole activity",
+    "crossValidation": {
+      "selectedScale": 0.8,
+      "selected": {
+        "uphill_scale": 0.8,
+        "n_activities": 1962.0,
+        "mean_activity_rmse_log_hr": 0.06232856233238619,
+        "median_activity_rmse_log_hr": 0.04881075795698005,
+        "mean_activity_bias_log_hr": 0.003949347414838656
+      },
+      "currentClimbContext": {
+        "n_activities": 1962,
+        "mean_activity_rmse_log_hr": 0.06274106970499575,
+        "median_activity_rmse_log_hr": 0.05010870998676721,
+        "mean_activity_bias_log_hr": -0.001810548558307549
+      },
+      "bootstrap": {
+        "iterations": 1000,
+        "seed": 42,
+        "n_common_activities": 1962,
+        "selection_median": 0.8,
+        "selection_interval_95_pct": [
+          0.7,
+          1.2
+        ],
+        "selection_counts": {
+          "0.7": 274,
+          "0.8": 375,
+          "0.9": 194,
+          "1.0": 100,
+          "1.1": 29,
+          "1.2": 15,
+          "1.3": 6,
+          "1.4": 1,
+          "1.5": 6
+        }
+      }
+    },
+    "temporalHeldout": {
+      "selected": {
+        "model": "selected_fit_energetic",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.06433168147907624,
+        "median_activity_rmse_log_hr": 0.05695468526064041,
+        "mean_activity_bias_log_hr": -0.005760680283847542
+      },
+      "currentClimbContext": {
+        "model": "current_climb_context",
+        "n_activities": 446,
+        "mean_activity_rmse_log_hr": 0.06615906616804347,
+        "median_activity_rmse_log_hr": 0.05854570117916918,
+        "mean_activity_bias_log_hr": -0.011974019549558356
+      },
+      "relativeRmseImprovementVsCurrentPct": 2.7621077424607083,
+      "comparisonTable": [
+        {
+          "model": "selected_fit_energetic",
+          "n_activities": 446,
+          "mean_activity_rmse_log_hr": 0.06433168147907624,
+          "median_activity_rmse_log_hr": 0.05695468526064041,
+          "mean_activity_bias_log_hr": -0.005760680283847542
+        },
+        {
+          "model": "full_minetti",
+          "n_activities": 446,
+          "mean_activity_rmse_log_hr": 0.06411957584132182,
+          "median_activity_rmse_log_hr": 0.056680967984737415,
+          "mean_activity_bias_log_hr": -0.0047688954617466
+        },
+        {
+          "model": "current_climb_context",
+          "n_activities": 446,
+          "mean_activity_rmse_log_hr": 0.06615906616804347,
+          "median_activity_rmse_log_hr": 0.05854570117916918,
+          "mean_activity_bias_log_hr": -0.011974019549558356
+        },
+        {
+          "model": "no_uphill_cost",
+          "n_activities": 446,
+          "mean_activity_rmse_log_hr": 0.0679086984672231,
+          "median_activity_rmse_log_hr": 0.06120273621333349,
+          "mean_activity_bias_log_hr": -0.014516271359971071
+        }
+      ]
+    },
+    "interpretation": "Scale 0.8 is retained because it was selected in grouped CV. Full Minetti was slightly better in the later temporal comparison, so 0.8 remains a beta point estimate and not a settled physiological constant."
+  },
+  "dependencies": {
+    "routeModelVersion": "tpl_route_v5_1_8athlete_20260803",
+    "routeModelSha256": "6ec6ceec75aba2686706e005e4ecd9a070aa12af091c16e999a6a0cf6026cbb8",
+    "sharedAtRuntime": [
+      "Minetti coefficients",
+      "aerodynamic constants",
+      "surface multipliers",
+      "Typical q50 downhill control"
+    ]
+  },
+  "provenance": {
+    "releaseDate": "2026-08-03",
+    "sourceModelVersion": "tpl_completed_fit_uphill_v1_20260731",
+    "sourceModelSha256": "33ace65a4c8bcc9019a54055d09f90ca4c4ba8cc507f97ff50ed3a0116cafcce",
+    "calibrationScript": "fit_completed_run_uphill_model.py",
+    "releaseBuilder": "build_model_release_v5_1.py",
+    "bootstrapSeed": 42,
+    "sourceValidationReportSha256": "b89453527f37f4a47207dd4110c134c61cdb59b6e6e65eefad0545f6a4ebddd3",
+    "coefficientPolicy": "Selected uphill scale copied unchanged; validation and dependency lineage made explicit."
+  }
+}

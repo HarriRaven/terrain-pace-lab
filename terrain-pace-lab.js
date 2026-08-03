@@ -1,20 +1,26 @@
 (async () => {
   var T = window.HARRI_MODEL;
   if (!T) throw new Error("The Harri model data failed to load.");
-  if (!window.TPLV3Engine)
-    throw new Error("The Terrain Pace Lab v3 engine failed to load.");
-  var V3_MODEL = await fetch(
-      "tpl-independent-model-v3.json?v=0.3.2.1-fit-uphill-cachefix",
-      {
-        cache: "no-cache",
-      },
-    ).then((response) => {
+  if (!window.TPLV51Engine)
+    throw new Error("The Terrain Pace Lab v5.1 engine failed to load.");
+  var fetchModelJson = async (url, label) => {
+      const response = await fetch(url, { cache: "no-cache" });
       if (!response.ok)
-        throw new Error("The Terrain Pace Lab v3 model data failed to load.");
+        throw new Error(`${label} failed to load (${response.status}).`);
       return response.json();
-    }),
-    V3 = window.TPLV3Engine.create(V3_MODEL),
-    APP_VERSION = "v0.3.2.1-fit-uphill-cachefix";
+    },
+    [V3_MODEL, COMPLETED_FIT_MODEL] = await Promise.all([
+      fetchModelJson(
+        "tpl_route_model_v5_1.json?v=20260803",
+        "The Terrain Pace Lab v5.1 route model",
+      ),
+      fetchModelJson(
+        "tpl_completed_fit_model_v5_1.json?v=20260803",
+        "The Terrain Pace Lab v5.1 completed-FIT model",
+      ),
+    ]),
+    V3 = window.TPLV51Engine.create(V3_MODEL, COMPLETED_FIT_MODEL),
+    APP_VERSION = "v0.3.3-model-v5.1";
   var X = window.L,
     de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
     ue = import(de).then((e) => e.default),
@@ -900,7 +906,7 @@ out tags geom;`;
       if (n.aborted)
         throw new DOMException("Analysis cancelled.", "AbortError");
       let d = xe(r[o]),
-        u = `v3:${Pe(d)}`,
+        u = `v5.1:${Pe(d)}`,
         m = await Te(u);
       if (m) l += 1;
       else {
@@ -2049,7 +2055,7 @@ out tags geom;`;
         : "Terrain-adjusted pace";
     if (note)
       note.textContent = routeMode
-        ? "Predicted pace is estimated from the GPX route, target flat-road pace, gradient, supported surface and the selected downhill mode. Shoes and technicality are recorded but do not alter v3."
+        ? "Predicted pace is estimated from the GPX route, target flat-road pace, gradient, supported surface and the selected downhill mode. Shoes and technicality are recorded but do not alter v5.1."
         : "Pace is shown in your selected units. Terrain-adjusted pace estimates the equivalent effort on flat ground.";
     if (lapSec) lapSec.hidden = routeMode;
     if (splitSec) {

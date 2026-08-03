@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="icon" href="data:," />
-    <title>Terrain Pace Lab v0.3.2.1 Beta</title>
+    <title>Terrain Pace Lab v0.3.3 Beta</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
@@ -15,7 +15,7 @@
     />
     <link
       rel="stylesheet"
-      href="terrain-pace-lab.css?v=0.3.2.1-fit-uphill-cachefix"
+      href="terrain-pace-lab.css?v=0.3.3-model-v5.1"
     />
   </head>
   <body>
@@ -24,7 +24,7 @@
         <div>
           <h1>
             Terrain Pace Lab
-            <span class="version-pill">v0.3.2.1 beta</span>
+            <span class="version-pill">v0.3.3 beta · model v5.1</span>
           </h1>
           <p>Terrain-aware running analysis and route prediction</p>
         </div>
@@ -124,7 +124,7 @@
               class="info-icon"
               tabindex="0"
               aria-label="Shoe type guidance"
-              data-tooltip="Choose the closest shoe category for the activity record. Shoe choice is saved in downloads but does not currently change the v3 prediction because no independent shoe effect has been established."
+              data-tooltip="Choose the closest shoe category for the activity record. Shoe choice is saved in downloads but does not currently change the v5.1 prediction because no independent shoe effect has been established."
               >i</span
             >
           </div>
@@ -154,7 +154,7 @@
 
           <label class="checkbox-line" for="contributeData">
             <input id="contributeData" type="checkbox" />
-            I may be willing to contribute anonymised activity data to improve
+            I may be willing to contribute pseudonymised activity data to improve
             the model later.
           </label>
           <p id="contributeNote" class="note" hidden>
@@ -299,7 +299,7 @@
                 This is an approximate model decomposition. Gradient and
                 supported surface effects are separated relative to smooth flat
                 tarmac. Technicality and shoes are recorded but do not
-                currently alter the v3 estimate.
+                currently alter the v5.1 estimate.
               </p>
             </section>
 
@@ -345,13 +345,16 @@
       </div>
 
       <footer>
-        Route model: tpl_independent_effort_v3_8athlete_uphill_context_20260729.
-        Completed-run model: tpl_completed_fit_uphill_v1_20260731. Browser
-        package v0.3.2.1 beta. Terrain data derived from OpenStreetMap ©
-        OpenStreetMap contributors. FIT decoding includes fit-file-parser,
-        Copyright © 2015 Pierre Jacquier, used under the MIT License. Mapping
-        uses Leaflet under a permissive licence. Predictions are estimates, not
-        medical or safety advice.
+        Route model: tpl_route_v5_1_8athlete_20260803. Completed-run model:
+        tpl_completed_fit_v5_1_6athlete_20260803. Browser package v0.3.3 beta.
+        © 2026 Harri Ravenscroft. Terrain data derived from OpenStreetMap ©
+        OpenStreetMap contributors under ODbL. FIT decoding uses
+        fit-file-parser 3.0.2; compressed terrain decoding uses pako 2.1.0;
+        mapping uses Leaflet 1.9.4. See the
+        <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>,
+        <a href="OSM_ATTRIBUTION.md">OSM notice</a> and
+        <a href="LICENSE">project licence</a> for full terms. Predictions are
+        estimates, not medical or safety advice.
       </footer>
     </main>
     <div id="modelOverlay" class="model-overlay" hidden>
@@ -429,7 +432,7 @@
                 type="button"
                 data-surface="mud"
                 disabled
-                title="No validated v3 multiplier is available for mud."
+                title="No validated v5.1 multiplier is available for mud."
                 aria-pressed="false"
               >
                 Mud — unsupported
@@ -440,7 +443,7 @@
                 type="button"
                 data-surface="sand"
                 disabled
-                title="No validated v3 multiplier is available for sand."
+                title="No validated v5.1 multiplier is available for sand."
                 aria-pressed="false"
               >
                 Sand — unsupported
@@ -450,7 +453,7 @@
           <p class="model-control-note">
             Chart reference: 5:00/km flat pace and a 1.2 km continuous climb.
             The route-page toggle changes downhill behaviour only. Technicality
-            and shoes are not predictive inputs in v3.
+            and shoes are not predictive inputs in v5.1.
           </p>
         </div>
         <div id="modelChart"></div>
@@ -476,15 +479,15 @@
       defer
     ></script>
     <script
-      src="terrain-pace-model.js?v=0.3.2.1-fit-uphill-cachefix"
+      src="terrain-pace-model.js?v=0.3.3-model-v5.1"
       defer
     ></script>
     <script
-      src="tpl-engine-v3.js?v=0.3.2.1-fit-uphill-cachefix"
+      src="tpl-engine-v5.1.js?v=0.3.3-model-v5.1"
       defer
     ></script>
     <script
-      src="terrain-pace-lab.js?v=0.3.2.1-fit-uphill-cachefix"
+      src="terrain-pace-lab.js?v=0.3.3-model-v5.1"
       defer
     ></script>
   </body>

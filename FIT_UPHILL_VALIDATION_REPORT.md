@@ -1,4 +1,9 @@
-# Completed-run FIT uphill calibration v1
+# Completed-run FIT uphill calibration retained in model v5.1
+
+This report documents the calibration retained unchanged in
+`tpl_completed_fit_model_v5_1.json`. The v5.1 release separates it from the
+prospective route model and adds lineage metadata; it does not refit the 0.8
+coefficient.
 
 ## Decision
 

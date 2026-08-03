@@ -1,38 +1,59 @@
-# Terrain Pace Lab v0.3.2 — FIT uphill beta overlay
+# Terrain Pace Lab v0.3.3 — model v5.1 deployment
 
-This overlay adds the separately calibrated completed-run FIT uphill model.
-It does not change prospective GPX route prediction.
+This folder is a deployment-ready update for the Terrain Pace Lab GitHub
+repository and Netlify deployment. It includes the integrated v5.1 route and
+completed-FIT models but deliberately omits the 797 large `.json.gz` terrain
+files. Extract it over the current repository so the existing
+`terrain_tiles/gb` and `terrain_tiles/nl` folders remain in place.
 
-## Scientific change
+## What changed
 
-- Positive-grade FIT chunks use 0.8 of the Minetti energetic increment above
-  flat running cost.
-- The FIT adjustment is independent of contiguous climb length: every uphill
-  chunk counts.
-- Downhill Typical q50 control and supported surface multipliers are unchanged.
-- Selection used activity-weighted five-fold CV on earlier activities; the
-  final comparison used the athlete-specific later temporal split.
-- Garmin power was not used.
+- The prospective GPX route model and completed-FIT model are separate,
+  independently versioned artefacts.
+- The browser now loads `tpl_route_model_v5_1.json` and
+  `tpl_completed_fit_model_v5_1.json` through `tpl-engine-v5.1.js`.
+- The validated numerical behaviour is unchanged from the source models; v5.1
+  repairs provenance, role separation and release metadata.
+- Visible version wording, dependency notices, OSM attribution and checksums
+  are current.
+- The optional future-data wording now says `pseudonymised`, not `anonymised`.
 
-See `FIT_UPHILL_VALIDATION_REPORT.md` and
-`tpl_completed_fit_uphill_v1.json` for the audit.
+## Publish safely
 
-## Safe repository update
+1. Back up or commit the current repository state.
+2. Extract or copy the contents of this folder over the current repository,
+   allowing files to be overwritten. Do not delete the repository first, and
+   do not add the enclosing update folder as an extra level.
+3. Confirm that `index.html` remains at the repository root.
+   Also confirm that `terrain_tiles/gb` and `terrain_tiles/nl` still contain
+   the existing `.json.gz` files.
+4. Commit on a branch such as `integrate-model-v5.1`.
+5. Preview the branch deployment and test one GPX prediction and one completed
+   FIT analysis.
+6. Merge to the Netlify production branch only after those checks pass.
 
-Copy these files over the cloned `HarriRaven/terrain-pace-lab` repository.
-Do not delete the existing repository or its `terrain_tiles` directory.
+Suggested command-line commit:
 
-Then run:
-
-```powershell
-git status
-git add index.html terrain-pace-lab.css terrain-pace-lab.js terrain-pace-model.js tpl-engine-v3.js tpl-independent-model-v3.json OSM_ATTRIBUTION.md MODEL_AND_VALIDATION_NOTES.md FIT_UPHILL_VALIDATION_REPORT.md tpl_completed_fit_uphill_v1.json browser_fit_uphill_test.json README_FIRST.md SHA256SUMS.txt
-git commit -m "Add calibrated completed-run FIT uphill model"
-git push origin main
+```text
+git add -A
+git commit -m "Integrate Terrain Pace Lab model v5.1"
+git push -u origin integrate-model-v5.1
 ```
 
 ## Release identity
 
-- Application beta: v0.3.2
-- Route model: `tpl_independent_effort_v3_8athlete_uphill_context_20260729`
-- Completed-run model: `tpl_completed_fit_uphill_v1_20260731`
+- Browser package: `v0.3.3-model-v5.1`
+- Route model: `tpl_route_v5_1_8athlete_20260803`
+- Completed-FIT model: `tpl_completed_fit_v5_1_6athlete_20260803`
+- Terrain coverage: Great Britain and Netherlands, 797 static tiles
+- Release date: 3 August 2026
+
+## Scope and privacy
+
+This release does not upload or retain FIT files. Analysis remains in the
+browser. The future contribution checkbox records interest only and is not a
+consent or upload mechanism. The separate FIT-contribution service must not be
+enabled until its governance, security, deletion and ICO launch gates are met.
+
+No RDS files, FIT files, athlete-level rows, private lineage registers or
+private validation inputs are included.

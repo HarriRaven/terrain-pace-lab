@@ -1,73 +1,76 @@
-# Terrain Pace Lab v0.3 browser beta
+# Terrain Pace Lab v0.3.3 model and validation notes
 
-This is the controlled browser integration of the independently validated
-eight-athlete v3 Terrain Pace Lab engine:
+## Release decision
 
-`tpl_independent_effort_v3_8athlete_uphill_context_20260729`
+Model v5.1 is suitable for controlled browser-beta integration. It is a
+corrected release, not a fresh refit and not a claim of production validation.
+The fitted numerical behaviour of both source models is unchanged.
 
-## What changed
+## Separate model roles
 
-- Replaced the legacy circular browser model with the independent v3 engine.
-- Removed the universal 120-second-per-kilometre pace floor.
-- Added **Typical** (q50) and **Performance** (q75) downhill modes.
-- Added the validated climb-length-aware uphill pacing layer.
-- Applied the supported surface multipliers:
-  - Tarmac: 1.000×
-  - Gravel: 1.011×
-  - Hard trail: 1.041×
-  - Grass: 1.016×
-- Retained `wet_grass` as the stable internal data key while displaying
-  **Grass** to users.
-- Removed shoe and technicality effects from prediction. Both may still be
-  recorded in downloads.
-- Treats mud and sand as unsupported rather than inventing penalties.
-- Rejects invalid coordinates, exact `(0,0)` records, and isolated
-  multi-kilometre GPS teleports before distance or terrain processing.
-- Moved **Load demo route** to the top-right page header.
-- Updated model metadata, downloads, reports, explanations and confidence
-  warnings.
+### Prospective GPX route prediction
 
-## Scientific support boundaries
+- Artefact: `tpl_route_model_v5_1.json`
+- Model ID: `tpl_route_v5_1_8athlete_20260803`
+- Cohort: eight pseudonymous athletes
+- Role: predict route pace from target flat pace, gradient, supported surface,
+  climb context and the selected downhill mode
+- Status: rolling-origin validated browser beta
 
-- Validated flat-pace range: 3:00–10:00/km.
-- Grade values outside −15% to +15% use the nearest supported boundary and
-  produce a warning.
-- The climb-length correction is best supported through 2.4 km of continuous
-  positive-grade climbing. Longer climbs are extrapolated and produce a
-  warning.
-- Typical q50 is the recommended default.
-- Performance q75 changes downhill control only.
+The retained history-only Typical-mode validation covered 1,285 activities:
+median absolute percentage error 5.67%, mean bias −0.02%, and 90th-percentile
+absolute error 19.93%. Whole activities were held out. Earlier validation also
+passed the per-athlete median-error gate.
 
-## Validation completed
+### Completed-FIT flat-equivalent estimation
 
-- Production build and artifact validation passed.
-- Browser engine checked against 2,666 offline q50/q75 downhill lookup points.
-  Maximum numerical difference: approximately
-  `1.05e-10 seconds per kilometre`.
-- Typical and Performance are numerically identical on climbs.
-- Performance is faster on supported descents.
-- No legacy pace-floor, shoe-offset or technicality-offset code remains in the
-  prediction path.
-- Browser demo route completed in both modes.
-- A synthetic GPX containing one `(0,0)` coordinate was analysed successfully;
-  the point was removed and reported in Data quality.
+- Artefact: `tpl_completed_fit_model_v5_1.json`
+- Model ID: `tpl_completed_fit_v5_1_6athlete_20260803`
+- Cohort: six pseudonymous athletes
+- Role: infer flat-equivalent pace from an already completed FIT activity
+- Status: held-out validated browser beta
 
-## Important deployment note
+The completed-run layer uses a separately calibrated positive-grade energetic
+scale of 0.8. On 446 later activities its mean per-activity log-HR RMSE was
+0.06433, compared with 0.06616 for the former climb-context inversion. The
+bootstrap interval was broad (0.7–1.2), so the value remains a beta point
+estimate rather than a universal physiological constant.
 
-This bundle does not include the large static OpenStreetMap terrain-tile
-collection from the existing hosted platform. It retains the existing static
-tile loader and Overpass fallback. Copy the production `terrain_tiles`
-directory into `public/tpl/terrain_tiles` before replacing the established
-hosted beta if static coverage must be preserved.
-# v0.3.2 completed-run FIT uphill change
+Garmin power was not used as a model target for either independent model role.
 
-Completed FIT analysis now uses a separate energetic uphill model with a
-positive-grade scale of 0.8 and no climb-length attenuation. The existing
-climb-context layer remains unchanged for prospective GPX route prediction.
+## v5.1 release corrections
 
-The FIT scale was selected using activity-weighted five-fold cross-validation
-on earlier activities and checked on 446 later held-out activities. Mean
-per-activity log-HR RMSE on meaningful uphill chunks was 0.06433, compared with
-0.06616 for the previous climb-context FIT inversion. Garmin power was not
-used. See `FIT_UPHILL_VALIDATION_REPORT.md` for limitations and full details.
+- Removed the completed-FIT calibration from the prospective route artefact.
+- Added explicit training, validation, provenance, support and dependency
+  metadata.
+- Preserved the validated eight-athlete route model rather than replacing it
+  with the available six-athlete private snapshot.
+- Marked the legacy circular `delta_vs_flat` / `relative_power` fitting path as
+  non-production in the private model release.
+- Corrected future input-building logic so missing body mass excludes only
+  Garmin-power comparator rows, not independent HR, surface or downhill rows.
+
+## Browser parity
+
+The v5.1 engine was compared against the source behaviour over flat paces from
+3:00 to 10:00/km, grades from −15% to +15%, all four supported surfaces, both
+downhill modes and multiple climb lengths.
+
+| Test | Comparisons | Maximum difference |
+|---|---:|---:|
+| Prospective route predictions | 146,888 | 0 s/km |
+| Completed-FIT predictions | 20,984 | 0 s/km |
+
+The machine-readable summary is in `MODEL_V5_1_BROWSER_PARITY.json`.
+
+## Supported inputs and limitations
+
+- Supported surface effects: tarmac, gravel, hard trail and grass.
+- Mud and sand are recorded but do not receive fitted multipliers.
+- Model grade support is clamped at the published boundaries.
+- Shoe choice and technicality are recorded but are not predictive inputs.
+- Static OSM-derived terrain coverage is currently Great Britain and the
+  Netherlands; fallback terrain lookup can fail or be rate-limited elsewhere.
+- New prospective routes are still required before making a production-
+  validation claim.
 
