@@ -3,6 +3,9 @@
   if (!T) throw new Error("The Harri model data failed to load.");
   if (!window.TPLV51Engine)
     throw new Error("The Terrain Pace Lab v5.1 engine failed to load.");
+  var SharedProcessor = await window.TPLSharedProcessorReady;
+  if (!SharedProcessor)
+    throw new Error("The shared FIT and terrain processor failed to load.");
   var fetchModelJson = async (url, label) => {
       const response = await fetch(url, { cache: "no-cache" });
       if (!response.ok)
@@ -20,10 +23,8 @@
       ),
     ]),
     V3 = window.TPLV51Engine.create(V3_MODEL, COMPLETED_FIT_MODEL),
-    APP_VERSION = "v0.3.4.2-pilot-model-v5.1";
+    APP_VERSION = "v0.3.5-shared-processor-pilot-model-v5.1";
   var X = window.L,
-    de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
-    ue = import(de).then((e) => e.default),
     pakoUrl = "https://cdn.jsdelivr.net/npm/pako@2.1.0/+esm",
     pakoModule = import(pakoUrl).then((e) => e.default || e),
     q = ["tarmac", "gravel", "hard_trail", "wet_grass", "mud", "sand"],
@@ -2177,14 +2178,35 @@ out tags geom;`;
       });
     try {
       O("Reading and decoding FIT file\u2026", 5);
-      let r = await we(e);
+      const fitBytes = await SharedProcessor.fileToBytes(e);
+      const r = await SharedProcessor.parseFitActivityBytes(fitBytes);
       await ie(), O("Normalising route records\u2026", 15);
-      let a = $e(r.records),
-        s = Se(a, T.chunkDistanceM);
+      const normalised = SharedProcessor.normaliseRouteRecordsWithReport(r.records);
+      let a = normalised.route,
+        s = SharedProcessor.buildDistanceChunks(a, T.chunkDistanceM);
       if (!s.length)
         throw new Error(
           "No valid 100 m chunks remained after grade and pace filtering.",
         );
+      N.spatialWarnings = [];
+      if (normalised.report.invalidCoordinateCount) {
+        const count = normalised.report.invalidCoordinateCount;
+        N.spatialWarnings.push(
+          `Removed ${count} record${count === 1 ? "" : "s"} with invalid coordinates.`,
+        );
+      }
+      if (normalised.report.nullIslandCount) {
+        const count = normalised.report.nullIslandCount;
+        N.spatialWarnings.push(
+          `Removed ${count} impossible 0° latitude/0° longitude record${count === 1 ? "" : "s"}.`,
+        );
+      }
+      if (normalised.report.isolatedCoordinateCount) {
+        const count = normalised.report.isolatedCoordinateCount;
+        N.spatialWarnings.push(
+          `Removed ${count} isolated GPS point${count === 1 ? "" : "s"} that jumped several kilometres away from the surrounding route.`,
+        );
+      }
       let c = [...N.spatialWarnings];
       r.records.filter((f) => Number.isFinite(f.altitudeM)).length < 2 &&
         c.push("The FIT file contains insufficient elevation data.");
@@ -2194,18 +2216,42 @@ out tags geom;`;
             `Automatic terrain lookup is unavailable when this page is opened directly from a file. ${j[n]} terrain was used instead.`,
           )
         : (O("Looking up the route terrain\u2026", 25),
-          (o = await Le(a, i, N.abortController.signal, (f, y, v) => {
-            let C = 25 + (40 * f) / y;
-            O(`Looking up terrain ${f} of ${y}\u2026`, C);
-          })),
-          c.push(...o.warnings),
-          o.ways.length ||
-            c.push(
-              `Map terrain data was unavailable, so ${j[n].toLowerCase()} terrain was used.`,
-            )),
-        O("Matching terrain to your route\u2026", 70),
+          await (async () => {
+            try {
+              const terrain = await SharedProcessor.loadStaticTerrainWays(
+                a,
+                SharedProcessor.createBrowserTerrainSource(new URL("./", location.href)),
+              );
+              o = {
+                ways: terrain.ways,
+                warnings: [],
+                windowCount: terrain.selectedTiles.length,
+                cacheHits: 0,
+                endpointsUsed: ["static terrain tiles"],
+                source: "shared_static",
+              };
+              O("Matching terrain to your route\u2026", 70);
+              s = SharedProcessor.matchTerrainToChunks(s, a, terrain.ways, n);
+            } catch (error) {
+              if (!["terrain_unavailable", "terrain_tile_load_failed", "terrain_inference_empty"].includes(error?.code)) {
+                throw error;
+              }
+              o = await Le(a, i, N.abortController.signal, (f, y) => {
+                let C = 25 + (40 * f) / y;
+                O(`Looking up terrain ${f} of ${y}\u2026`, C);
+              });
+              c.push(...o.warnings);
+              if (!o.ways.length) {
+                c.push(
+                  `Map terrain data was unavailable, so ${j[n].toLowerCase()} terrain was used.`,
+                );
+              }
+              O("Matching terrain to your route\u2026", 70);
+              s = Re(s, a, o.ways, n);
+            }
+          })()),
+        location.protocol === "file:" && (s = Re(s, a, o.ways, n)),
         await ie(),
-        (s = Re(s, a, o.ways, n)),
         O("Calculating terrain-adjusted pace\u2026", 82),
         (s = qe(s));
       let d = Be(r.laps, s),

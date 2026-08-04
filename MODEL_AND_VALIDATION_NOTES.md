@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4.2 model and validation notes
+# Terrain Pace Lab v0.3.4 model and validation notes
 
 ## Release decision
 

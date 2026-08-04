@@ -1170,28 +1170,6 @@ body.modal-open {
 .contribution-status.success {
   color: #047857;
 }
-.post-upload-management {
-  display: grid;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 16px;
-  border: 1px solid #86efac;
-  border-radius: 12px;
-  background: #f0fdf4;
-  color: #14532d;
-}
-.post-upload-management[hidden] {
-  display: none;
-}
-.button-link.management-button {
-  justify-self: start;
-  margin-top: 4px;
-  color: #fff;
-  background: #0f766e;
-}
-.button-link.management-button:hover {
-  background: #115e59;
-}
 @media (max-width: 700px) {
   .contribution-panel {
     align-items: stretch;

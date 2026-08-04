@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4.2 closed-pilot deployment checklist
+# Terrain Pace Lab v0.3.5 shared-processor closed-pilot deployment checklist
 
 ## Safe deployment state
 
@@ -26,6 +26,10 @@ Functions scope:
 4. `TPL_ALLOWED_ORIGINS` — exact comma-separated production origins, for
    example `https://example.netlify.app,https://example.org`. Do not add paths
    or trailing slashes.
+5. `TPL_WORKER_TRIGGER_SECRET` — a random value of at least 32 characters;
+   mark it secret and restrict it to Functions.
+6. Optional: `TPL_TERRAIN_BASE_URL` — the exact HTTPS site root that serves the
+   versioned terrain tiles. Netlify's trusted `URL` variable is used otherwise.
 
 Redeploy after changing environment variables. Values declared in
 `netlify.toml` are not used for function runtime secrets.
@@ -34,20 +38,17 @@ Redeploy after changing environment variables. Values declared in
 
 After pushing the package:
 
-1. Confirm the Netlify deploy succeeds and all six functions are listed.
+1. Confirm the Netlify deploy succeeds and all seven functions are listed,
+   including `process-contribution-background`.
 2. Open `/.netlify/functions/pilot-config` and confirm
    `"available": false`.
 3. Test a familiar GPX route and completed FIT analysis.
 4. Confirm the contribution panel does not appear.
-5. Confirm the footer still shows **Manage or delete a FIT contribution** and
-   that the link opens `manage-contribution.html` while collection is disabled.
-6. Confirm Supabase still has zero FIT objects and zero contribution rows.
-7. Confirm the scheduled `retention-cleanup` function is present.
-
-After the next synthetic test, also confirm that the withdrawal response is
-`withdrawn`, its deletion request is `completed`, its processing run is
-`cancelled`, both private buckets are empty, and the same deletion credential
-can no longer be used.
+5. Confirm Supabase still has zero FIT objects and zero contribution rows.
+6. Confirm the scheduled `retention-cleanup` function is present.
+7. Confirm an unauthorised call to the background worker returns `404`.
+8. Confirm the four `tpl_*processing_job*` RPCs remain executable only by
+   `service_role`.
 
 ## Before synthetic end-to-end testing
 

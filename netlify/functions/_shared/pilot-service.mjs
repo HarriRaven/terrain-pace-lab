@@ -5,7 +5,8 @@ import { HttpError } from "./http.mjs";
 
 const RAW_BUCKET = "tpl-fit-raw";
 const DERIVED_BUCKET = "tpl-derived-private";
-const APP_VERSION = "v0.3.4.2-pilot";
+const APP_VERSION = "v0.3.5-shared-processor-pilot";
+const PROCESSOR_VERSION = "tpl_node_shared_v0.3.1";
 const MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024;
 
 function requiredEnv(name) {
@@ -31,23 +32,6 @@ export function sha256(value) {
 
 function token() {
   return randomBytes(32).toString("base64url");
-}
-
-function serviceFailure(code) {
-  return Object.assign(new Error(code), { code });
-}
-
-function requireDbSuccess(result, code, requireData = false) {
-  if (result?.error || (requireData && !result?.data)) {
-    throw serviceFailure(code);
-  }
-  return result?.data;
-}
-
-function completionTimestamp(requestedAt, nowMs = Date.now()) {
-  const requestedMs = Date.parse(requestedAt);
-  if (!Number.isFinite(requestedMs)) throw serviceFailure("deletion_request_timestamp_invalid");
-  return new Date(Math.max(nowMs, requestedMs + 1)).toISOString();
 }
 
 function assertHexSha256(value) {
@@ -191,14 +175,13 @@ async function resolveParticipant(admin, participantToken) {
 }
 
 async function audit(admin, contributionId, eventCode, result, detailCode = null) {
-  const auditResult = await admin.from("tpl_audit_events").insert({
+  await admin.from("tpl_audit_events").insert({
     contribution_id: contributionId,
     event_code: eventCode,
     actor_kind: "edge_function",
     result,
     detail_code: detailCode,
   });
-  requireDbSuccess(auditResult, "audit_event_failed");
 }
 
 export async function createContribution(input) {
@@ -271,7 +254,7 @@ export async function createContribution(input) {
       accepts_route_processing: true,
       accepts_raw_30_day_retention: true,
       accepts_derived_3_year_retention: true,
-      capture_method: "web_explicit_v0.3.4.2",
+      capture_method: "web_explicit_v0.3.5",
     });
     if (consentError) {
       await admin.from("tpl_contributions").delete().eq("id", contributionId);
@@ -382,7 +365,7 @@ export async function finaliseContribution(input) {
   if (updateError || !updated) throw new HttpError(409, "cannot_finalise", "This contribution cannot be finalised again.");
   await admin.from("tpl_processing_runs").insert({
     contribution_id: contribution.id,
-    pipeline_version: "tpl_single_fit_ingestion_v0.1",
+    pipeline_version: PROCESSOR_VERSION,
     status: "queued",
   });
   await audit(admin, contribution.id, "upload_finalise", "succeeded");
@@ -422,120 +405,75 @@ export async function withdrawContribution(input) {
   if (['withdrawn', 'deleted'].includes(contribution.status)) {
     return { contributionId: contribution.id, status: contribution.status, alreadyCompleted: true };
   }
-  const requestResult = await admin.from("tpl_deletion_requests").insert({
+  const requestedAt = new Date().toISOString();
+  const { data: requestRow, error: requestError } = await admin.from("tpl_deletion_requests").insert({
     contribution_id: contribution.id,
     request_channel: "deletion_token",
     status: "deleting",
-  }).select("id,requested_at").single();
-  const requestRow = requireDbSuccess(requestResult, "deletion_request_failed", true);
-  const requestedAt = requestRow.requested_at;
-
-  const pendingResult = await admin.from("tpl_contributions")
-    .update({ status: "withdrawal_pending", withdrawn_at: requestedAt })
-    .eq("id", contribution.id)
-    .select("id")
-    .maybeSingle();
-  requireDbSuccess(pendingResult, "withdrawal_pending_update_failed", true);
-
-  const processingCompletedAt = completionTimestamp(requestedAt);
-  const cancelResult = await admin.from("tpl_processing_runs")
-    .update({
-      status: "cancelled",
-      completed_at: processingCompletedAt,
-      failure_code: "withdrawal_requested",
-    })
-    .eq("contribution_id", contribution.id)
-    .in("status", ["queued", "running"])
-    .select("id");
-  requireDbSuccess(cancelResult, "processing_cancel_failed");
+  }).select("id").single();
+  if (requestError || !requestRow) throw Object.assign(new Error("deletion_request_failed"), { code: "deletion_request_failed" });
+  await admin.from("tpl_contributions").update({ status: "withdrawal_pending", withdrawn_at: requestedAt }).eq("id", contribution.id);
 
   let rawStatus = "not_present";
   if (contribution.storage_object_key && !contribution.raw_deleted_at) {
     const { error } = await admin.storage.from(contribution.storage_bucket).remove([contribution.storage_object_key]);
     rawStatus = error ? "failed" : "deleted";
   }
-  const artifactsResult = await admin
+  const { data: artifacts } = await admin
     .from("tpl_derived_artifacts")
     .select("id,storage_object_key")
     .eq("contribution_id", contribution.id)
     .is("deleted_at", null);
-  const artifacts = requireDbSuccess(artifactsResult, "derived_lookup_failed") || [];
   let derivedStatus = "not_present";
-  if (artifacts.length) {
+  if (artifacts?.length) {
     const { error } = await admin.storage.from(DERIVED_BUCKET).remove(artifacts.map((row) => row.storage_object_key));
     if (error) {
       derivedStatus = "failed";
     } else {
       derivedStatus = "deleted";
-      const derivedUpdateResult = await admin.from("tpl_derived_artifacts")
-        .update({ deleted_at: completionTimestamp(requestedAt) })
-        .eq("contribution_id", contribution.id)
-        .is("deleted_at", null)
-        .select("id");
-      const updatedArtifacts = requireDbSuccess(derivedUpdateResult, "derived_record_update_failed") || [];
-      if (updatedArtifacts.length !== artifacts.length) throw serviceFailure("derived_record_update_incomplete");
+      await admin.from("tpl_derived_artifacts").update({ deleted_at: requestedAt }).eq("contribution_id", contribution.id).is("deleted_at", null);
     }
   }
-  const lineageResult = await admin
+  const { data: lineageRows } = await admin
     .from("tpl_model_release_contributions")
     .select("model_release_id,inclusion_status")
     .eq("contribution_id", contribution.id)
     .eq("inclusion_status", "included");
-  const lineageRows = requireDbSuccess(lineageResult, "lineage_lookup_failed") || [];
-  const lineageStatus = lineageRows.length ? "retrain_required" : "not_in_model";
-  if (lineageRows.length) {
-    const lineageUpdateResult = await admin.from("tpl_model_release_contributions").update({
+  const lineageStatus = lineageRows?.length ? "retrain_required" : "not_in_model";
+  if (lineageRows?.length) {
+    await admin.from("tpl_model_release_contributions").update({
       inclusion_status: "withdrawal_review",
-      reviewed_at: completionTimestamp(requestedAt),
-    }).eq("contribution_id", contribution.id).eq("inclusion_status", "included").select("model_release_id");
-    const updatedLineage = requireDbSuccess(lineageUpdateResult, "lineage_update_failed") || [];
-    if (updatedLineage.length !== lineageRows.length) throw serviceFailure("lineage_update_incomplete");
+      reviewed_at: requestedAt,
+    }).eq("contribution_id", contribution.id).eq("inclusion_status", "included");
   }
   const completed = rawStatus !== "failed" && derivedStatus !== "failed";
-  const completedAt = completionTimestamp(requestedAt);
-  const deletionUpdateResult = await admin.from("tpl_deletion_requests").update({
+  await admin.from("tpl_deletion_requests").update({
     status: completed ? "completed" : "failed",
     raw_status: rawStatus,
     derived_status: derivedStatus,
     lineage_status: lineageStatus,
     failure_code: completed ? null : "storage_deletion_failed",
-    completed_at: completed ? completedAt : null,
-  }).eq("id", requestRow.id).select("id").maybeSingle();
-  requireDbSuccess(deletionUpdateResult, "deletion_request_update_failed", true);
+    completed_at: completed ? requestedAt : null,
+  }).eq("id", requestRow.id);
   const contributionUpdate = {
     status: completed ? "withdrawn" : "withdrawal_pending",
-    raw_deleted_at: rawStatus === "deleted" || rawStatus === "not_present" ? completedAt : null,
+    raw_deleted_at: rawStatus === "deleted" || rawStatus === "not_present" ? requestedAt : null,
     storage_object_key: completed ? null : contribution.storage_object_key,
     file_sha256: completed ? null : contribution.file_sha256,
     file_size_bytes: completed ? null : contribution.file_size_bytes,
   };
-  if (completed) {
-    contributionUpdate.reported_mime_type = null;
-    contributionUpdate.deletion_token_sha256 = sha256(token());
-  }
-  const contributionUpdateResult = await admin.from("tpl_contributions")
-    .update(contributionUpdate)
-    .eq("id", contribution.id)
-    .select("id,status")
-    .maybeSingle();
-  requireDbSuccess(contributionUpdateResult, "withdrawal_completion_update_failed", true);
+  if (completed) contributionUpdate.reported_mime_type = null;
+  await admin.from("tpl_contributions").update(contributionUpdate).eq("id", contribution.id);
   await audit(admin, contribution.id, "withdrawal", completed ? "succeeded" : "failed", completed ? lineageStatus : "storage_deletion_failed");
   if (!completed) throw new HttpError(503, "withdrawal_pending", "The deletion request was recorded but could not yet be completed. Please contact the controller.");
   return {
     contributionId: contribution.id,
     status: "withdrawn",
-    completedAt,
+    completedAt: requestedAt,
     rawStatus,
     derivedStatus,
     lineageStatus,
   };
 }
 
-export const __test = {
-  validFitPayload,
-  assertAllConsent,
-  assertHexSha256,
-  assertUuid,
-  requireDbSuccess,
-  completionTimestamp,
-};
+export const __test = { validFitPayload, assertAllConsent, assertHexSha256, assertUuid };

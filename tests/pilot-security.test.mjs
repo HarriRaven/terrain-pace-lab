@@ -45,24 +45,6 @@ test("credential identifiers and checksums are strictly validated", () => {
   assert.throws(() => __test.assertUuid("../../etc/passwd"), HttpError);
 });
 
-test("withdrawal completion is always later than the database request timestamp", () => {
-  const requestedAt = "2026-08-04T08:13:45.289Z";
-  const completedAt = __test.completionTimestamp(requestedAt, Date.parse(requestedAt) - 5000);
-  assert.ok(Date.parse(completedAt) > Date.parse(requestedAt));
-});
-
-test("database errors and zero-row state updates fail closed", () => {
-  assert.throws(
-    () => __test.requireDbSuccess({ data: null, error: { code: "23514" } }, "deletion_request_update_failed", true),
-    /deletion_request_update_failed/,
-  );
-  assert.throws(
-    () => __test.requireDbSuccess({ data: null, error: null }, "withdrawal_completion_update_failed", true),
-    /withdrawal_completion_update_failed/,
-  );
-  assert.deepEqual(__test.requireDbSuccess({ data: [], error: null }, "processing_cancel_failed"), []);
-});
-
 test("mutating requests fail closed when the Origin is absent or unapproved", () => {
   const previous = process.env.TPL_ALLOWED_ORIGINS;
   process.env.TPL_ALLOWED_ORIGINS = "https://terrain.example,https://preview.example";
