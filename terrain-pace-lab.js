@@ -20,7 +20,7 @@
       ),
     ]),
     V3 = window.TPLV51Engine.create(V3_MODEL, COMPLETED_FIT_MODEL),
-    APP_VERSION = "v0.3.4.1-pilot-model-v5.1";
+    APP_VERSION = "v0.3.4.2-pilot-model-v5.1";
   var X = window.L,
     de = "https://cdn.jsdelivr.net/npm/fit-file-parser@3.0.2/+esm",
     ue = import(de).then((e) => e.default),

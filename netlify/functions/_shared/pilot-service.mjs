@@ -5,7 +5,7 @@ import { HttpError } from "./http.mjs";
 
 const RAW_BUCKET = "tpl-fit-raw";
 const DERIVED_BUCKET = "tpl-derived-private";
-const APP_VERSION = "v0.3.4.1-pilot";
+const APP_VERSION = "v0.3.4.2-pilot";
 const MAX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024;
 
 function requiredEnv(name) {
@@ -271,7 +271,7 @@ export async function createContribution(input) {
       accepts_route_processing: true,
       accepts_raw_30_day_retention: true,
       accepts_derived_3_year_retention: true,
-      capture_method: "web_explicit_v0.3.4.1",
+      capture_method: "web_explicit_v0.3.4.2",
     });
     if (consentError) {
       await admin.from("tpl_contributions").delete().eq("id", contributionId);

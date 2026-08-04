@@ -94,7 +94,7 @@
         fileSha256: checksum,
         fileSizeBytes: file.size,
         fileKind,
-        appVersion: "v0.3.4.1-pilot-model-v5.1",
+        appVersion: "v0.3.4.2-pilot-model-v5.1",
         engineVersion: "v5.1",
         consentVersion: state.config.consentVersion,
         consent: {
@@ -145,14 +145,20 @@
         rawDeleteAfter: finalised.rawDeleteAfter,
         derivedDeleteAfter: finalised.derivedDeleteAfter,
         managementUrl: new URL(state.config.managementUrl, location.origin).href,
-        instruction: "Keep this file private. It contains the credentials needed to check or withdraw this contribution.",
+        instruction: "Keep this file private. To check status or withdraw and delete the contribution, open managementUrl and upload this receipt there.",
       };
       state.lastReceipt = receipt;
       downloadReceipt(receipt);
-      setStatus("Contribution received. Your private deletion receipt has been downloaded.", "success");
+      setStatus("Contribution received. Your private deletion receipt has been downloaded. Use the button below at any time to check its status or withdraw and delete it.", "success");
       $("#invitationToken").value = "";
       button.textContent = "Download receipt again";
       button.onclick = () => downloadReceipt(state.lastReceipt);
+      const managementPanel = $("#postUploadManagement");
+      const managementLink = $("#postUploadManagementLink");
+      if (managementPanel && managementLink) {
+        managementLink.href = receipt.managementUrl;
+        managementPanel.hidden = false;
+      }
     } catch (error) {
       if (created?.contributionId && created?.deletionToken) {
         await api("withdraw-contribution", {

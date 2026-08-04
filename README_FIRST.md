@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4.1 — model v5.1 closed pilot hotfix
+# Terrain Pace Lab v0.3.4.2 — contribution-management usability patch
 
 This folder is a deployment-ready update for the Terrain Pace Lab GitHub
 repository and Netlify deployment. It includes the integrated v5.1 route and
@@ -8,6 +8,11 @@ files. Extract it over the current repository so the existing
 
 ## What changed
 
+- Adds a permanent contribution-management link to the main-app footer, visible
+  even while collection is disabled.
+- Shows a prominent status/withdrawal button immediately after a successful
+  contribution and gives explicit management instructions in the private
+  receipt.
 - Fixes deletion finalisation using the database-generated request timestamp.
 - Fails closed on critical deletion-state database errors, cancels outstanding
   processing runs, verifies derived/lineage updates, and rotates the one-time
@@ -46,13 +51,13 @@ Suggested command-line commit:
 
 ```text
 git add -A
-git commit -m "Apply v0.3.4.1 withdrawal hotfix"
+git commit -m "Apply v0.3.4.2 contribution management UX patch"
 git push origin main
 ```
 
 ## Release identity
 
-- Browser package: `v0.3.4.1-pilot-model-v5.1`
+- Browser package: `v0.3.4.2-pilot-model-v5.1`
 - Route model: `tpl_route_v5_1_8athlete_20260803`
 - Completed-FIT model: `tpl_completed_fit_v5_1_6athlete_20260803`
 - Terrain coverage: Great Britain and Netherlands, 797 static tiles

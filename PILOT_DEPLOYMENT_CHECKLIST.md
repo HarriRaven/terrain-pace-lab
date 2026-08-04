@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4.1 closed-pilot deployment checklist
+# Terrain Pace Lab v0.3.4.2 closed-pilot deployment checklist
 
 ## Safe deployment state
 
@@ -39,8 +39,10 @@ After pushing the package:
    `"available": false`.
 3. Test a familiar GPX route and completed FIT analysis.
 4. Confirm the contribution panel does not appear.
-5. Confirm Supabase still has zero FIT objects and zero contribution rows.
-6. Confirm the scheduled `retention-cleanup` function is present.
+5. Confirm the footer still shows **Manage or delete a FIT contribution** and
+   that the link opens `manage-contribution.html` while collection is disabled.
+6. Confirm Supabase still has zero FIT objects and zero contribution rows.
+7. Confirm the scheduled `retention-cleanup` function is present.
 
 After the next synthetic test, also confirm that the withdrawal response is
 `withdrawn`, its deletion request is `completed`, its processing run is

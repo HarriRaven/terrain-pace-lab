@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="icon" href="data:," />
-    <title>Terrain Pace Lab v0.3.4.1 Beta</title>
+    <title>Terrain Pace Lab v0.3.4.2 Beta</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
@@ -15,7 +15,7 @@
     />
     <link
       rel="stylesheet"
-      href="terrain-pace-lab.css?v=0.3.4.1-pilot"
+      href="terrain-pace-lab.css?v=0.3.4.2-pilot"
     />
   </head>
   <body>
@@ -24,7 +24,7 @@
         <div>
           <h1>
             Terrain Pace Lab
-            <span class="version-pill">v0.3.4.1 beta · model v5.1</span>
+            <span class="version-pill">v0.3.4.2 beta · model v5.1</span>
           </h1>
           <p>Terrain-aware running analysis and route prediction</p>
         </div>
@@ -352,14 +352,16 @@
 
       <footer>
         Route model: tpl_route_v5_1_8athlete_20260803. Completed-run model:
-        tpl_completed_fit_v5_1_6athlete_20260803. Browser package v0.3.4.1 beta.
+        tpl_completed_fit_v5_1_6athlete_20260803. Browser package v0.3.4.2 beta.
         © 2026 Harri Ravenscroft. Terrain data derived from OpenStreetMap ©
         OpenStreetMap contributors under ODbL. FIT decoding uses
         fit-file-parser 3.0.2; compressed terrain decoding uses pako 2.1.0;
         mapping uses Leaflet 1.9.4. See the
         <a href="THIRD_PARTY_NOTICES.md">third-party notices</a>,
         <a href="OSM_ATTRIBUTION.md">OSM notice</a> and
-        <a href="LICENSE">project licence</a> for full terms. Predictions are
+        <a href="LICENSE">project licence</a>, or
+        <a href="manage-contribution.html">manage or delete a FIT contribution</a>.
+        Predictions are
         estimates, not medical or safety advice.
       </footer>
     </main>
@@ -410,6 +412,17 @@
         <div class="actions">
           <button id="submitContributionButton" class="primary" type="button">Contribute FIT activity</button>
           <button id="cancelContributionButton" class="secondary" type="button">Cancel</button>
+        </div>
+        <div id="postUploadManagement" class="post-upload-management" hidden>
+          <strong>Your contribution remains under your control.</strong>
+          <span>Keep the downloaded private receipt, then use it on the management page to check status or withdraw and delete the contribution.</span>
+          <a
+            id="postUploadManagementLink"
+            class="button-link management-button"
+            href="manage-contribution.html"
+            target="_blank"
+            rel="noopener"
+          >Check status or withdraw contribution</a>
         </div>
       </section>
     </div>
@@ -535,18 +548,18 @@
       defer
     ></script>
     <script
-      src="terrain-pace-model.js?v=0.3.4.1-pilot"
+      src="terrain-pace-model.js?v=0.3.4.2-pilot"
       defer
     ></script>
     <script
-      src="tpl-engine-v5.1.js?v=0.3.4.1-pilot"
+      src="tpl-engine-v5.1.js?v=0.3.4.2-pilot"
       defer
     ></script>
     <script
-      src="terrain-pace-lab.js?v=0.3.4.1-pilot"
+      src="terrain-pace-lab.js?v=0.3.4.2-pilot"
       defer
     ></script>
     <script src="vendor/supabase.js?v=2.112.0" defer></script>
-    <script src="contribution-pilot.js?v=0.3.4.1-pilot" defer></script>
+    <script src="contribution-pilot.js?v=0.3.4.2-pilot" defer></script>
   </body>
 </html>
