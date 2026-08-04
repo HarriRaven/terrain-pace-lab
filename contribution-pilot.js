@@ -94,7 +94,7 @@
         fileSha256: checksum,
         fileSizeBytes: file.size,
         fileKind,
-        appVersion: "v0.3.4-pilot-model-v5.1",
+        appVersion: "v0.3.4.1-pilot-model-v5.1",
         engineVersion: "v5.1",
         consentVersion: state.config.consentVersion,
         consent: {

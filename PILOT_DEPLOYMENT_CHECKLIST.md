@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4 closed-pilot deployment checklist
+# Terrain Pace Lab v0.3.4.1 closed-pilot deployment checklist
 
 ## Safe deployment state
 
@@ -41,6 +41,11 @@ After pushing the package:
 4. Confirm the contribution panel does not appear.
 5. Confirm Supabase still has zero FIT objects and zero contribution rows.
 6. Confirm the scheduled `retention-cleanup` function is present.
+
+After the next synthetic test, also confirm that the withdrawal response is
+`withdrawn`, its deletion request is `completed`, its processing run is
+`cancelled`, both private buckets are empty, and the same deletion credential
+can no longer be used.
 
 ## Before synthetic end-to-end testing
 

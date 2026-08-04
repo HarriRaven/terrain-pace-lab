@@ -1,4 +1,4 @@
-# Terrain Pace Lab v0.3.4 — model v5.1 closed pilot deployment
+# Terrain Pace Lab v0.3.4.1 — model v5.1 closed pilot hotfix
 
 This folder is a deployment-ready update for the Terrain Pace Lab GitHub
 repository and Netlify deployment. It includes the integrated v5.1 route and
@@ -7,6 +7,11 @@ files. Extract it over the current repository so the existing
 `terrain_tiles/gb` and `terrain_tiles/nl` folders remain in place.
 
 ## What changed
+
+- Fixes deletion finalisation using the database-generated request timestamp.
+- Fails closed on critical deletion-state database errors, cancels outstanding
+  processing runs, verifies derived/lineage updates, and rotates the one-time
+  deletion credential after successful withdrawal.
 
 - The prospective GPX route model and completed-FIT model are separate,
   independently versioned artefacts.
@@ -41,17 +46,17 @@ Suggested command-line commit:
 
 ```text
 git add -A
-git commit -m "Add closed v0.3.4 FIT contribution pilot"
+git commit -m "Apply v0.3.4.1 withdrawal hotfix"
 git push origin main
 ```
 
 ## Release identity
 
-- Browser package: `v0.3.4-pilot-model-v5.1`
+- Browser package: `v0.3.4.1-pilot-model-v5.1`
 - Route model: `tpl_route_v5_1_8athlete_20260803`
 - Completed-FIT model: `tpl_completed_fit_v5_1_6athlete_20260803`
 - Terrain coverage: Great Britain and Netherlands, 797 static tiles
-- Release date: 3 August 2026
+- Release date: 4 August 2026
 
 ## Scope and privacy
 

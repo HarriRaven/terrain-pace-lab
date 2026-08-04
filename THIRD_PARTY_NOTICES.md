@@ -1,7 +1,7 @@
 # Third-party notices
 
 This notice reflects the direct browser dependencies in Terrain Pace Lab
-v0.3.4, audited on 3 August 2026. Re-run the dependency audit whenever a
+v0.3.4.1, audited on 4 August 2026. Re-run the dependency audit whenever a
 deployed version changes.
 
 ## Supabase JavaScript client 2.112.0
