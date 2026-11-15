@@ -23,7 +23,7 @@
       ),
     ]),
     V3 = window.TPLV51Engine.create(V3_MODEL, COMPLETED_FIT_MODEL),
-    APP_VERSION = "v0.3.5-shared-processor-pilot-model-v5.1";
+    APP_VERSION = "v0.3.6-run-comparison-model-v5.1";
   var X = window.L,
     pakoUrl = "https://cdn.jsdelivr.net/npm/pako@2.1.0/+esm",
     pakoModule = import(pakoUrl).then((e) => e.default || e),
@@ -77,6 +77,8 @@
     N = {
       abortController: null,
       result: null,
+      comparison: null,
+      previousMode: "fit",
       terrainMap: null,
       spatialWarnings: [],
     },
@@ -242,6 +244,8 @@
       "#analyseButton",
       "#fitFile",
       "#gpxFile",
+      "#compareFileA",
+      "#compareFileB",
       "#shoeType",
       "#analysisMode",
       "#targetPaceMin",
@@ -2795,17 +2799,72 @@ out tags geom;`;
     O("Demo route loaded.", 100, "success");
     Qe(N.result);
   }
+  async function runComparison() {
+    const files = [b("#compareFileA").files[0], b("#compareFileB").files[0]];
+    if (files.some((file) => !file)) return O("Choose both FIT or FIT.GZ files first.", null, "error");
+    if (files.some((file) => file.size > 25 * 1024 * 1024)) return O("Each comparison file must be 25 MB or smaller.", null, "error");
+    const controller = new AbortController();
+    N.abortController = controller;
+    N.comparison?.dispose();
+    N.comparison = null;
+    b("#compareResults").hidden = true;
+    oe(true);
+    try {
+      O("Reading the two FIT recordings locally…", 15);
+      const { renderComparison, compareRuns } = await import("./run-comparison-ui.mjs?v=0.3.6");
+      const recordings = [];
+      for (const [index, file] of files.entries()) {
+        controller.signal.throwIfAborted();
+        try {
+          const activity = await SharedProcessor.parseFitActivityBytes(await SharedProcessor.fileToBytes(file));
+          recordings.push(activity.records);
+        } catch {
+          throw new Error(`Run ${index === 0 ? 'A' : 'B'} could not be read. Choose an outdoor activity FIT or FIT.GZ file.`);
+        }
+        await ie();
+      }
+      O("Matching GPS checkpoints in course order…", 70);
+      await ie();
+      controller.signal.throwIfAborted();
+      const result = compareRuns(...recordings);
+      controller.signal.throwIfAborted();
+      N.comparison = renderComparison(b("#compareResults"), result, files.map((file) => file.name), currentUnit());
+      O(result.comparable ? "Run comparison ready." : "Not enough shared route for a time-gap plot. Both tracks are shown.", null, "success");
+    } catch (error) {
+      O(controller.signal.aborted ? "Comparison cancelled." : error?.message || "The comparison could not be completed.", null, controller.signal.aborted ? "ready" : "error");
+    } finally {
+      N.abortController = null;
+      oe(false);
+    }
+  }
   function vt() {
     let e = b("#analysisMode"),
       t = e ? e.value : "fit",
       n = b("#fitModeControls"),
       i = b("#routeModeControls"),
-      r = document.querySelector("#analyseButton");
+      r = document.querySelector("#analyseButton"),
+      comparison = t === "compare",
+      fromComparison = N.previousMode === "compare";
+    N.previousMode = t;
     n && (n.hidden = t !== "fit");
     i && (i.hidden = t !== "route");
-    r && (r.textContent = t === "route" ? "Predict route" : "Analyse run");
+    b("#compareModeControls").hidden = !comparison;
+    b("#shoeTypeControls").hidden = comparison;
+    b("#analysisPrivacyNote").hidden = comparison;
+    b("#aboutModelButton").hidden = comparison;
+    if (comparison) {
+      b("#results").hidden = true;
+      b("#compareResults").hidden = !N.comparison;
+      N.comparison?.refresh();
+    } else {
+      b("#compareResults").hidden = true;
+      if (fromComparison && N.result?.mode === t) Qe(N.result);
+    }
+    r && (r.textContent = comparison ? "Compare runs" : t === "route" ? "Predict route" : "Analyse run");
     O(
-      t === "route"
+      comparison
+        ? (N.comparison ? "Choose another pair of files to rerun the comparison." : "Choose the reference run and the run to compare.")
+        : t === "route"
         ? "Choose a GPX route to predict, or load the demo route."
         : "Choose a FIT or FIT.GZ file to get started.",
       null,
@@ -2814,7 +2873,16 @@ out tags geom;`;
   }
   b("#analyseButton").addEventListener("click", () => {
     let e = b("#analysisMode");
-    e && e.value === "route" ? ut() : tt();
+    if (e?.value === "compare") runComparison();
+    else if (e?.value === "route") ut();
+    else tt();
+  });
+  for (const id of ["#compareFileA", "#compareFileB"]) b(id).addEventListener("change", () => {
+    if (!N.comparison) return;
+    N.comparison.dispose();
+    N.comparison = null;
+    b("#compareResults").hidden = true;
+    O("Ready to compare the selected runs.", null, "ready");
   });
   b("#cancelButton").addEventListener("click", () =>
     N.abortController?.abort(),
@@ -2825,7 +2893,8 @@ out tags geom;`;
     runDemoRoute();
   });
   b("#displayUnit")?.addEventListener("change", () => {
-    N.result && Qe(N.result);
+    if (b("#analysisMode").value === "compare") N.comparison?.setUnit(currentUnit());
+    else if (N.result && !b("#results").hidden) Qe(N.result);
   });
   b("#downloadButton").addEventListener("click", () => {
     if (!N.result) return;

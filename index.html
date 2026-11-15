@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light" />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="icon" href="data:," />
-    <title>Terrain Pace Lab v0.3.4 Beta</title>
+    <title>Terrain Pace Lab v0.3.6 Beta</title>
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
@@ -15,7 +15,7 @@
     />
     <link
       rel="stylesheet"
-      href="terrain-pace-lab.css?v=0.3.5-shared"
+      href="terrain-pace-lab.css?v=0.3.6"
     />
   </head>
   <body>
@@ -24,9 +24,9 @@
         <div>
           <h1>
             Terrain Pace Lab
-            <span class="version-pill">v0.3.4 beta · model v5.1</span>
+            <span class="version-pill">v0.3.6 beta · model v5.1</span>
           </h1>
-          <p>Terrain-aware running analysis and route prediction</p>
+          <p>Terrain-aware running analysis, route prediction and run comparison</p>
         </div>
         <button id="demoRouteButton" class="demo-button" type="button">
           Load demo route
@@ -40,13 +40,14 @@
               class="info-icon"
               tabindex="0"
               aria-label="Analysis mode guidance"
-              data-tooltip="Use FIT/FIT.GZ analysis for a completed run exported from your watch, Garmin Connect, Strava or another training platform. Use GPX route prediction for a planned route exported from route planners such as Strava Routes, Garmin Courses, Komoot, OS Maps or similar."
+              data-tooltip="Analyse one completed FIT run, predict a planned GPX route, or compare two FIT recordings over shared sections of a course."
               >i</span
             >
           </div>
           <select id="analysisMode">
             <option value="fit" selected>Analyse completed FIT run</option>
             <option value="route">Predict GPX route</option>
+            <option value="compare">Compare two runs</option>
           </select>
 
           <div id="fitModeControls" class="mode-block">
@@ -56,6 +57,14 @@
               type="file"
               accept=".fit,.fit.gz,.gz,application/octet-stream"
             />
+          </div>
+
+          <div id="compareModeControls" class="mode-block" hidden>
+            <label for="compareFileA">Run A · reference</label>
+            <input id="compareFileA" type="file" accept=".fit,.fit.gz,.gz,application/octet-stream" />
+            <label for="compareFileB">Run B · comparison</label>
+            <input id="compareFileB" type="file" accept=".fit,.fit.gz,.gz,application/octet-stream" />
+            <p class="note">Choose two outdoor FIT or FIT.GZ recordings of the same or overlapping course.</p>
           </div>
 
           <div id="routeModeControls" class="mode-block" hidden>
@@ -118,6 +127,7 @@
             </fieldset>
           </div>
 
+          <div id="shoeTypeControls" class="mode-block">
           <div class="label-row">
             <label for="shoeType">What shoes did you wear?</label>
             <span
@@ -134,6 +144,7 @@
             <option value="trail_shoe" selected>Trail shoe</option>
             <option value="aggressive_trail">Aggressive trail</option>
           </select>
+          </div>
 
           <label for="displayUnit">Display units</label>
           <select id="displayUnit">
@@ -151,7 +162,9 @@
               small route-area bounding boxes. A FIT file is uploaded only if
               an invited adult separately opens the contribution flow, reviews
               the current notice, actively consents and presses the final
-              contribution button.
+              contribution button. Run comparison uses only the two files on
+              your device; its route map does not request map tiles or send
+              route coordinates to an external service.
             </p>
           </details>
 
@@ -164,7 +177,7 @@
             <span id="statusText"></span>
             <div class="progress" hidden><div id="progressBar"></div></div>
           </div>
-          <p class="note">
+          <p id="analysisPrivacyNote" class="note">
             Your activity or route file stays on your device. An internet
             connection loads the analysis libraries, map tiles and static
             OpenStreetMap-derived terrain tiles for supported regions.
@@ -179,6 +192,32 @@
         </aside>
 
         <div class="content">
+          <section id="compareResults" class="panel section compare-results" aria-labelledby="compareResultHeading" hidden>
+            <h2 id="compareResultHeading">Run comparison</h2>
+            <div id="compareSummary" class="compare-summary"></div>
+            <p id="compareNotice" class="note"></p>
+            <div class="compare-pair">
+              <section id="compareGapPanel" aria-labelledby="compareGapHeading">
+                <h3 id="compareGapHeading">Time gap</h3>
+                <div id="comparePlot"></div>
+              </section>
+              <section aria-labelledby="compareMapHeading">
+                <h3 id="compareMapHeading">Route agreement</h3>
+                <div id="compareMap"></div>
+                <div id="compareLegend" class="compare-legend" aria-label="Map legend"></div>
+              </section>
+            </div>
+            <div id="compareSelection" hidden>
+              <label for="compareDistance">Explore course distance</label>
+              <input id="compareDistance" type="range" min="0" value="0" />
+              <p id="compareReading"></p>
+              <span id="compareAnnouncement" class="compare-sr-only" aria-live="polite"></span>
+            </div>
+            <details id="compareGapDetail" hidden>
+              <summary>Close-up of the largest unmatched stretch</summary>
+              <div id="compareInset"></div>
+            </details>
+          </section>
           <div id="results" hidden>
             <div class="section-head">
               <h2>Results</h2>
@@ -352,7 +391,7 @@
 
       <footer>
         Route model: tpl_route_v5_1_8athlete_20260803. Completed-run model:
-        tpl_completed_fit_v5_1_6athlete_20260803. Browser package v0.3.4 beta.
+        tpl_completed_fit_v5_1_6athlete_20260803. Browser package v0.3.6 beta.
         © 2026 Harri Ravenscroft. Terrain data derived from OpenStreetMap ©
         OpenStreetMap contributors under ODbL. FIT decoding uses
         fit-file-parser 3.0.2; compressed terrain decoding uses pako 2.1.0;
@@ -547,7 +586,7 @@
       defer
     ></script>
     <script
-      src="terrain-pace-lab.js?v=0.3.5-shared"
+      src="terrain-pace-lab.js?v=0.3.6"
       defer
     ></script>
     <script src="vendor/supabase.js?v=2.112.0" defer></script>
